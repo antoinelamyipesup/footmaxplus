@@ -1,0 +1,12 @@
+# Foot Max +
+
+Appli de foot : boutique de maillots originaux (flocage nom et numéro), fiches joueurs de Ligue 1 et de la Ligue des champions, scores, classements, jeux et vidéo.
+
+En ligne via GitHub Pages : https://antoinelamyipesup.github.io/footmaxplus/
+
+## Contenu
+
+- `index.html` : l'appli entière (une seule page).
+- `manifest.json`, `icon-*.png`, `logo.svg` : installation sur l'écran d'accueil du téléphone.
+- `video/` : la vidéo officielle Foot Max + et son affiche.
+- `outils/fd_fetch.py` et `.github/workflows/foot-max-donnees.yml` : un robot GitHub récupère toutes les 30 minutes les scores et classements de football-data.org et les range dans la branche `foot-max-data` (fichier `fd.json`). Il lui faut le secret `FD_KEY` (Settings › Secrets and variables › Actions).

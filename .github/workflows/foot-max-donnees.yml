@@ -1,0 +1,40 @@
+name: Foot Max + données football-data.org
+# Toutes les 30 minutes : récupère scores et classements (plan gratuit football-data.org)
+# et les range dans la branche foot-max-data (fichier fd.json). Rien n'est écrit sur main.
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: foot-max-donnees
+  cancel-in-progress: false
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Préparer la branche foot-max-data
+        run: |
+          if git fetch --depth 1 origin foot-max-data; then
+            git worktree add data FETCH_HEAD
+          else
+            git worktree add --detach data
+            git -C data checkout --orphan foot-max-data
+            git -C data rm -rf . > /dev/null
+          fi
+      - name: Récupérer scores et classements
+        env:
+          FD_KEY: ${{ secrets.FD_KEY }}
+          OUT: data
+        run: python3 outils/fd_fetch.py
+      - name: Enregistrer si ça a changé
+        working-directory: data
+        run: |
+          git add fd.json
+          if git diff --cached --quiet; then echo "pas de changement"; exit 0; fi
+          git config user.name "foot-max-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Scores et classements football-data.org"
+          git push origin HEAD:foot-max-data
