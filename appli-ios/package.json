@@ -1,0 +1,17 @@
+{
+  "name": "foot-max-plus-ios",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Foot Max + pour iPhone (Capacitor). L'appli web vient de ../index.html, voir preparer.mjs.",
+  "scripts": {
+    "preparer": "node preparer.mjs"
+  },
+  "dependencies": {
+    "@capacitor/app": "^9.0.0",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.2.0",
+    "@capacitor/local-notifications": "^9.0.0"
+  }
+}
