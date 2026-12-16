@@ -253,6 +253,36 @@ footer b{color:#fff}
 .csb{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;font-weight:700;gap:8px}.csb b{font-size:40px;background:#14234b;color:#fff;border-radius:12px;padding:2px 14px}
 .clog{margin:12px 0;max-height:300px;overflow:auto}.clog p{margin:6px 0;padding:8px 10px;background:var(--card);border-radius:10px;font-size:15px}
 .cres{text-align:center;padding:12px;border-radius:14px}.cres b{font-size:26px}.cres.V{background:#1d8a5522}.cres.D{background:#ff3d2e22}.cres.N{background:#8a8f8c22}
+.cnav{display:flex;gap:6px;overflow-x:auto;margin:12px 0 6px;padding-bottom:4px;-webkit-overflow-scrolling:touch}.cnav .chip{white-space:nowrap;flex:none}
+.cnav .chip i{font-style:normal;background:#e0262f;color:#fff;border-radius:10px;padding:0 6px;font-size:12px;margin-left:5px;font-weight:800}
+.cban{margin:10px 0;padding:12px 14px;border-radius:14px;background:#ffd40033;border:1px solid #ffd400;font-weight:600}
+.cgift{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;padding:12px 14px;border-radius:16px;background:linear-gradient(120deg,#ffd400,#ff9f1a);color:#111;animation:cpop 1.6s ease-in-out infinite}.cgift .cta{white-space:nowrap;padding:10px 16px;border-radius:12px;font-weight:800}
+@keyframes cpop{50%{transform:scale(1.02)}}
+.cbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}.cbtns button{padding:12px 18px;border-radius:12px;font-weight:800}
+.hint{margin:4px 0 10px;padding:8px 12px;border-radius:10px;background:#ffd40033;font-size:15px}
+.ccard.shn{background:linear-gradient(125deg,#ffd6f5,#c6f1ff,#fff7b8,#d5ffd6,#ffd6f5);background-size:300% 300%;animation:cshn 3s linear infinite;box-shadow:0 0 0 2px #fff,0 0 14px #c86bff}
+.ccard.shn:after{content:"✨";position:absolute;right:4px;top:2px;font-size:14px}
+@keyframes cshn{0%{background-position:0 50%}100%{background-position:300% 50%}}
+.ccard .cup{position:absolute;right:5px;top:54px;font-style:normal;font-size:10px;font-weight:800;background:#0b6b3f;color:#fff;border-radius:8px;padding:0 4px}
+.ccard.hid{background:linear-gradient(160deg,#dfe6ea,#9aa8b0)}
+.ccard.miss{background:transparent;border:2px dashed var(--line);box-shadow:none;color:var(--soft);cursor:default;min-height:104px;justify-content:center}.ccard.miss b{font-size:26px}.ccard.miss .cc{font-size:11px}
+.pkw{width:96px}.pkf{width:96px;height:112px;perspective:600px;cursor:pointer}.pkf .pin{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}.pkf.on .pin{transform:rotateY(180deg)}
+.pkf .pb,.pkf .pf{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.pkf .pf{transform:rotateY(180deg)}.pkf .pf .ccard{width:100%;height:100%;box-sizing:border-box}
+.pkf .pb{border-radius:14px;background:repeating-linear-gradient(45deg,#0b6b3f 0 10px,#0e7d4a 10px 20px);border:3px solid;display:flex;align-items:center;justify-content:center;color:#fff;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:26px;box-shadow:0 3px 10px #0004}.pkf .pb b{color:#ffd400}
+.pkf:not(.on){animation:cwig 2.4s ease-in-out infinite}@keyframes cwig{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-3deg)}90%{transform:rotate(3deg)}}
+.pkf.gold .pf .ccard{box-shadow:0 0 0 2px #fff3b0,0 0 18px #ffd400}
+.ptag{display:block;text-align:center;font-size:11px;font-weight:800;margin-top:5px;min-height:15px;line-height:1.2}
+.pkl{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.pkb{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 10px;border-radius:16px;border:0;color:#fff;font:inherit;cursor:pointer;background:linear-gradient(150deg,var(--pc),#14234b);box-shadow:0 3px 10px #0003}.pkb b{font-size:34px}.pkb span{font-weight:800}.pkb small{opacity:.9}.pkb.off{opacity:.45}
+.albl{display:grid;gap:8px;margin-top:12px}.alr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:left;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}.alr .qzb{grid-column:1/3;margin-top:4px}.alr.on{border-color:var(--pt)}
+.dfr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--card)}.dfr>div{flex:1}.dfr small{color:var(--soft)}.dfr .cta{padding:10px 14px;border-radius:12px;font-weight:800;white-space:nowrap}.dfr.done{opacity:.6}
+.tdots{display:flex;gap:5px;justify-content:center;align-items:center;margin-top:8px}.tdots span{width:36px;font-size:13px;font-weight:700}.tdots i{width:16px;height:16px;border-radius:50%;background:var(--line);display:inline-block}.tdots i.y{background:#16a34a}.tdots i.n{background:#e0262f}
+.tmsg{text-align:center;margin:12px 0 4px;min-height:24px}.tq{text-align:center;margin:8px 0}
+.goal{margin:10px auto 0;max-width:360px;height:150px;border:7px solid #fff;border-bottom:none;border-radius:6px 6px 0 0;background:repeating-linear-gradient(90deg,#ffffff26 0 2px,transparent 2px 14px),repeating-linear-gradient(0deg,#ffffff26 0 2px,transparent 2px 14px),#0b6b3f;display:grid;grid-template-columns:1fr 1fr 1fr;box-shadow:0 6px 0 #0a5a35}
+.goal button,.goal>span{background:none;border:0;border-right:1px dashed #ffffff55;color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center}.goal button:active{background:#fff3}.goal .z{font-size:34px;min-height:40px;display:block}
+.pomh{display:flex;justify-content:space-between;align-items:center}.pomh b{font-size:22px}.pomh small{color:var(--soft)}
+.pomc{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0}.pomc .ccard{width:120px;cursor:default}.pomc .ccard .cr b{font-size:26px}.pomv{font-family:"Barlow Condensed",sans-serif;font-size:28px;color:#d02818}
+.pomb{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pomb .qo{text-align:center}
 .hero,.pband{text-shadow:0 1px 3px #0009}.hero button,.pband button{text-shadow:none}
 a{color:light-dark(#0645ad,#9ccfff)}
 details.choc summary{list-style:none;cursor:pointer;display:block;position:relative;padding-right:44px}details.choc summary::-webkit-details-marker{display:none}
@@ -1313,69 +1343,164 @@ function renderVote(){const el=$("#vote");if(!el)return;const pi=Math.floor(Date
 $("#vote").addEventListener("click",e=>{const p=e.target.closest("[data-pv]"),m=e.target.closest("[data-mv]");
  if(p){VT["p"+Math.floor(Date.now()/864e5)]=p.dataset.pv}else if(m){const x=MATCHS[vm];VT["m"+x.j+x.h+x.a]=m.dataset.mv}else return;LS.set("fmvote",JSON.stringify(VT));renderVote()});
 
-/* ---- Jeu : Cartes Max (cartes joueurs + mini-matchs) ---- */
+/* ---- Jeu : Cartes Max (cartes joueurs, pochettes, championnat, tirs au but, Plus ou moins, album, défis) ---- */
 const CPOS={"Gardien":"GB","Défenseur":"DEF","Milieu":"MIL","Attaquant":"ATT"};
 const crRate=p=>{const f=formeN(p);let r=55+(f==null?(p.m?2:0):f)*2.8+Math.min(p.m||0,15)*.5;return Math.max(50,Math.min(91,Math.round(r)))};
 const CPOOL=PL.filter(p=>p.real==2&&CLUBS[p.ci][4]==1&&p.m>=1);
 const cKey=p=>p.n+"|"+p.sq,cGet=k=>{const[n,sq]=k.split("|");return PL.find(p=>p.n==n&&p.sq==sq)||null};
 const RT=new Map();const rt=p=>{if(!RT.has(p))RT.set(p,crRate(p));return RT.get(p)};
-let CG=(()=>{try{return JSON.parse(LS.get("fmcarte"))||null}catch(e){return null}})(),cMatch=null,cSlot=null,cRec=null;
+const cToday=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+let CG=(()=>{try{return JSON.parse(LS.get("fmcarte"))||null}catch(e){return null}})(),cMatch=null,cSlot=null,cTab=null,cPom=null,cOpen=null,cMode="champ",cAlb=null,cMsg="";
 const cSave=()=>LS.set("fmcarte",JSON.stringify(CG));
+const CDEF={pc:0,up:{},sh:{},pk:[],cl:{},sn:1,bpm:0,day:"",gift:false,df:[],op:0};
+function cFix(){if(!CG)return;const nv=!CG.v;for(const k in CDEF)if(CG[k]==null)CG[k]=JSON.parse(JSON.stringify(CDEF[k]));
+ if(nv){CG.v=2;CG.pk.push("or");cMsg="🎉 Nouveau dans Cartes Max : pochettes à ouvrir, cartes brillantes, tirs au but, Plus ou moins, album et défis du jour ! Cadeau : une Pochette Or t'attend dans 🎁 Pochettes."}cDay()}
 function cStart(){const by=ps=>shuffle(CPOOL.filter(p=>p.pos==ps&&rt(p)<68));const col=[...by("Gardien").slice(0,2),...by("Défenseur").slice(0,6),...by("Milieu").slice(0,5),...by("Attaquant").slice(0,5)].map(cKey);
- CG={col,xi:[],lv:0,w:0,d:0,l:0};cAuto();cSave()}
+ CG={v:2,col,xi:[],lv:0,w:0,d:0,l:0};cFix();cAuto();cSave()}
 const shuffle=a=>shuf(a);
-function cAuto(){const col=CG.col.map(cGet).filter(Boolean),used=new Set();CG.xi=XIP.map(ps=>{const b=col.filter(p=>p.pos==ps&&!used.has(cKey(p))).sort((a,b)=>rt(b)-rt(a))[0];if(b){used.add(cKey(b));return cKey(b)}return null})}
+const cRt=p=>{const k=cKey(p);return Math.min(99,rt(p)+(CG&&CG.up[k]||0)+(CG&&CG.sh[k]?2:0))};
+function cAuto(){const col=CG.col.map(cGet).filter(Boolean),used=new Set();CG.xi=XIP.map(ps=>{const b=col.filter(p=>p.pos==ps&&!used.has(cKey(p))).sort((a,b)=>cRt(b)-cRt(a))[0];if(b){used.add(cKey(b));return cKey(b)}return null})}
 const cXI=()=>CG.xi.map(k=>k&&cGet(k));
 const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:50;
-function tStr(xi){const r=i=>xi[i]?rt(xi[i]):45;return{all:Math.round(avg(xi.map((p,i)=>r(i)))),att:avg([5,6,7,8,9,10].map(r)),def:avg([0,1,2,3,4].map(r))}}
+function tStr(xi,f=rt){const r=i=>xi[i]?f(xi[i]):45;return{all:Math.round(avg(xi.map((p,i)=>r(i)))),att:avg([5,6,7,8,9,10].map(r)),def:avg([0,1,2,3,4].map(r))}}
 const OPP=(()=>{const L=CLUBS.filter(c=>c[4]).map(c=>{const sq=PL.filter(p=>p.real==2&&p.sq==c[0]),used=new Set();const xi=XIP.map(ps=>{const b=sq.filter(p=>p.pos==ps&&!used.has(p)).sort((a,b)=>rt(b)-rt(a))[0];if(b)used.add(b);return b||null});return{k:c[0],n:c[1],xi,s:tStr(xi)}});L.sort((a,b)=>a.s.all-b.s.all);const top=L[L.length-1].s.all;L.forEach((o,i)=>{const e=Math.round(60+i/(L.length-1)*(top-60));o.s={all:e,att:e,def:e}});return L})();
-function card(p,extra=""){const r=rt(p),tier=r>=80?"or":r>=70?"ar":"br";return `<div class="ccard ${tier}" ${extra}><div class="cr"><b>${r}</b><small>${CPOS[p.pos]}</small></div><span class="av kv">${kit({...p,c:CLUBS[p.ci][2]})}</span><b class="cn">${esc(lastN(p.n))}</b><small class="cc">${esc(SH&&SH[p.sq]?String(SH[p.sq]).replace(/"/g,""):CLUBS[p.ci][1])}</small></div>`}
-function renderCartes(){const el=$("#jcarte");if(!CG){el.innerHTML=`<div class="qz"><h3>🃏 Cartes Max</h3><p>Monte ton équipe de vrais joueurs de Ligue 1, chacun avec une note calculée d'après sa saison. Affronte les 18 clubs de Ligue 1, du plus faible au plus fort. Chaque victoire te permet de recruter un nouveau joueur.</p><p class="note">100 % gratuit : pas d'argent, pas de packs à acheter. Ta progression reste sur ton téléphone.</p><button class="cta" id="cGo">Recevoir mes 18 premières cartes</button></div>`;return}
- if(cMatch)return renderCMatch();
- if(cRec)return renderCRec();
- const xi=cXI(),s=tStr(xi),opp=OPP[Math.min(CG.lv,OPP.length-1)],done=CG.lv>=OPP.length;
- el.innerHTML=`<div class="chd"><div><b>Niveau ${Math.min(CG.lv+1,18)}/18</b><small>${CG.w} V · ${CG.d} N · ${CG.l} D · ${CG.col.length} cartes</small></div><div class="cst">${s.all}<small>note équipe</small></div></div>
- ${done?`<div class="qz"><h3>🏆 Tu as battu les 18 clubs !</h3><p>Ton club est le meilleur de Ligue 1. Tu peux rejouer le dernier niveau ou recommencer de zéro.</p></div>`:""}
- <div class="cvs"><div><small>Prochain adversaire</small><b>${esc(opp.n)}</b><small>note ${opp.s.all}</small></div><button class="cta" id="cPlay">⚽ Jouer le match</button></div>
- <h3 class="sec" style="font-size:21px">Ton équipe (4-3-3)</h3><div class="pitchx cpitch">${XIR.map(r=>`<div class="xr">${r.map(i=>xi[i]?card(xi[i],`data-cs="${i}"`):`<div class="ccard empty" data-cs="${i}">+<small>${CPOS[XIP[i]]}</small></div>`).join("")}</div>`).join("")}</div>
- <p class="note" style="text-align:center">Touche une carte pour la changer.</p><div class="xib"><button class="ghost" id="cAuto">Meilleure équipe auto</button><button class="ghost" id="cReset">Recommencer de zéro</button></div>
- <div id="cpick"></div>
- <details class="ff"><summary>📚 Ma collection (${CG.col.length})</summary><div class="cgrid">${CG.col.map(cGet).filter(Boolean).sort((a,b)=>rt(b)-rt(a)).map(p=>card(p)).join("")}</div></details>
- <p class="note">Les notes (50 à 91) viennent des vraies stats de la saison 2026-27 (Foot Mercato, 12 décembre 2026) : forme et temps de jeu. Les matchs sont une simulation, pas de vrais résultats.</p>`;
- if(cSlot!=null){const ps=XIP[cSlot],inXI=new Set(CG.xi.filter(Boolean)),L=CG.col.map(cGet).filter(p=>p&&p.pos==ps&&!inXI.has(cKey(p))).sort((a,b)=>rt(b)-rt(a));
-  $("#cpick").innerHTML=`<div class="xipk"><div class="xph"><b>Choisis ton ${ps.toLowerCase()}</b><button class="ghost" id="cpX">Fermer</button></div>${L.length?`<div class="cgrid">${L.map(p=>card(p,`data-cp="${esc(cKey(p))}"`)).join("")}</div>`:'<p class="empty">Pas d\'autre carte à ce poste. Gagne des matchs pour en recruter !</p>'}</div>`;$("#cpick").scrollIntoView({behavior:"smooth",block:"start"})}}
-/* match */
+function cOpp(){const o=OPP[Math.min(CG.lv,OPP.length-1)],b=(CG.sn-1)*4,e=Math.min(97,o.s.all+b);return{...o,s:{all:e,att:e,def:e}}}
+const cTier=r=>r>=80?"or":r>=70?"ar":"br";
+function card(p,extra="",o={}){const k=cKey(p),r=o.base?rt(p):cRt(p),up=!o.base&&CG&&CG.up[k],sh=!o.base&&CG&&CG.sh[k];return `<div class="ccard ${o.hide?"hid":cTier(r)}${sh?" shn":""}" ${extra}><div class="cr"><b>${o.hide?"?":r}</b><small>${CPOS[p.pos]}</small></div><span class="av kv">${kit({...p,c:CLUBS[p.ci][2]})}</span><b class="cn">${esc(lastN(p.n))}</b><small class="cc">${esc(SH&&SH[p.sq]?String(SH[p.sq]).replace(/"/g,""):CLUBS[p.ci][1])}</small>${up?`<i class="cup">★${up}</i>`:""}</div>`}
+/* pochettes */
+const PK={cla:["Pochette classique",3,0,"#2f6fd6"],jour:["Pochette du jour",5,0,"#0b6b3f"],or:["Pochette Or",4,1,"#c8921a"],max:["Pochette Max",5,2,"#7b2ff7"]};
+const BYT={or:CPOOL.filter(p=>rt(p)>=80),ar:CPOOL.filter(p=>rt(p)>=70&&rt(p)<80),br:CPOOL.filter(p=>rt(p)<70)};
+function cGain(p,shine){const k=cKey(p);let r;
+ if(!CG.col.includes(k)){CG.col.push(k);r={k,t:"new"}}else if(shine&&!CG.sh[k])r={k,t:"shine"};else if((CG.up[k]||0)<5){CG.up[k]=(CG.up[k]||0)+1;r={k,t:"up",v:CG.up[k]}}else{CG.pc+=30;r={k,t:"pc"}}
+ if(shine)CG.sh[k]=1;r.s=shine;return r}
+function cDraw(type){const[,n,g]=PK[type],out=[];for(let i=0;i<n;i++){const x=Math.random(),t=i<g||x<.13?"or":x<.45?"ar":"br";out.push(cGain(pick1(BYT[t]),Math.random()<(type=="max"?.2:.05)))}
+ CG.op++;dfHit("open");cAlbCheck();cAuto();cSave();return out}
+function cOpenPack(type){cOpen={type,r:cDraw(type),f:new Set()}}
+const cClubs=()=>CLUBS.filter(c=>c[4]==1).map(c=>{const all=CPOOL.filter(p=>p.sq==c[0]);return{sq:c[0],n:c[1],all,have:all.filter(p=>CG.col.includes(cKey(p))).length}}).filter(c=>c.all.length);
+function cAlbCheck(){for(const c of cClubs()){const v=CG.cl[c.sq]||0;if(c.have==c.all.length&&v<2){CG.cl[c.sq]=2;CG.pk.push("max");cMsg+=` 🏅 Album ${c.n} complet ! Tu gagnes une Pochette Max.`}else if(c.have*2>=c.all.length&&v<1){CG.cl[c.sq]=1;CG.pk.push("or");cMsg+=` 📚 Album ${c.n} à moitié rempli ! Tu gagnes une Pochette Or.`}}}
+/* défis du jour */
+const DFS={win:["Gagne un match de championnat",1],g3:["Marque 3 buts dans un même match",1],cs:["Gagne un match sans prendre de but",1],tab:["Gagne une séance de tirs au but",1],arr:["Fais 3 arrêts aux tirs au but",3],pom:["Fais une série de 5 au Plus ou moins",1],open:["Ouvre 3 pochettes",3],play:["Joue 3 matchs (championnat ou tirs au but)",3]};
+function cDay(){const t=cToday();if(CG.day==t)return;CG.day=t;CG.gift=false;let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;
+ CG.df=Object.keys(DFS).map((k,i)=>[k,((h^Math.imul(i+1,2654435761))>>>0)%997]).sort((a,b)=>a[1]-b[1]).slice(0,3).map(x=>({k:x[0],p:0,c:0}));cSave()}
+function dfHit(k,n=1){const d=CG.df.find(x=>x.k==k);if(d&&d.p<DFS[k][1])d.p=Math.min(DFS[k][1],d.p+n)}
+const dfReady=()=>CG.df.filter(d=>d.p>=DFS[d.k][1]&&!d.c).length;
+/* match de championnat */
 const ATK=[["🎯 Frappe","frappe"],["🎩 Dribble","dribble"],["🔁 Une-deux","passe"]],DEF=[["⚡ Pressing","pressing"],["🧱 Bloc bas","bloc"],["🚩 Piège du hors-jeu","horsjeu"]];
 const BEAT={frappe:"bloc",dribble:"pressing",passe:"horsjeu"},LOSE={frappe:"horsjeu",dribble:"bloc",passe:"pressing"};
 const DBEAT={pressing:"passe",bloc:"dribble",horsjeu:"frappe"},DLOSE={pressing:"dribble",bloc:"frappe",horsjeu:"passe"};
 const SNAME={bloc:"défendait en bloc bas",pressing:"faisait un pressing haut",horsjeu:"tentait le piège du hors-jeu",frappe:"a tenté une frappe",dribble:"a tenté un dribble",passe:"a joué un une-deux"};
-function cNewMatch(){const opp=OPP[Math.min(CG.lv,OPP.length-1)],me=tStr(cXI()),share=Math.max(.25,Math.min(.75,.5+(me.all-opp.s.all)/40));
- const ev=[];const mins=shuffle([8,14,21,29,36,44,52,58,63,71,77,84,89]).slice(0,7).sort((a,b)=>a-b);for(const m of mins)ev.push({m,us:Math.random()<share});
- cMatch={opp,me,ev,i:0,g:[0,0],log:[],wait:true}}
-function scorer(xi,att){const pool=(att?[8,9,10,8,9,10,5,6,7]:[5,6,7,8,9,10]).map(i=>xi[i]).filter(Boolean);return pool.length?pick1(pool):null}
-function cPlayMove(mv){const M=cMatch,e=M.ev[M.i],me=M.me,op=M.opp.s;let p,txt;
- if(e.us){const st=pick1(Object.keys(DBEAT));p=.32+(me.att-op.def)/45+(BEAT[mv]==st?.28:LOSE[mv]==st?-.18:0);const goal=Math.random()<Math.max(.05,Math.min(.85,p));
-  const sc=scorer(cXI(),1);txt=`${e.m}' Tu as joué « ${ATK.find(a=>a[1]==mv)[0].split(" ").slice(1).join(" ")} », ${M.opp.n} ${SNAME[st]}. `+(goal?`⚽ <b>BUT de ${esc(sc?lastN(sc.n):"ton équipe")} !</b>`:BEAT[mv]==st?"Belle action, mais le gardien sort le ballon !":"L'action est stoppée.");if(goal)M.g[0]++}
- else{const st=pick1(Object.keys(BEAT));p=.30+(op.att-me.def)/45+(DBEAT[mv]==st?-.25:DLOSE[mv]==st?.2:0);const goal=Math.random()<Math.max(.05,Math.min(.85,p));
-  const sc=scorer(M.opp.xi,1);txt=`${e.m}' ${M.opp.n} ${SNAME[st]}, tu as choisi « ${DEF.find(a=>a[1]==mv)[0].split(" ").slice(1).join(" ")} ». `+(goal?`😬 But de ${esc(sc?lastN(sc.n):M.opp.n)}.`:DBEAT[mv]==st?"✅ Parfait, ta défense récupère le ballon !":"Ouf, le tir passe à côté !");if(goal)M.g[1]++}
+const HINT={bloc:"Leurs défenseurs reculent tous devant leur but…",pressing:"Leurs joueurs foncent sur toi pour te prendre le ballon…",horsjeu:"Leur défense remonte d'un coup, tous en ligne…",frappe:"Leur attaquant lève la tête et arme sa frappe…",dribble:"Leur ailier part balle au pied, il veut dribbler…",passe:"Ils se font des petites passes rapides…"};
+function cNewMatch(){const opp=cOpp(),me=tStr(cXI(),cRt),share=Math.max(.25,Math.min(.75,.5+(me.all-opp.s.all)/40));
+ const ev=[];const mins=shuffle([8,14,21,29,36,44,52,58,63,71,77,84,89]).slice(0,7).sort((a,b)=>a-b);for(const m of mins){const us=Math.random()<share;ev.push({m,us,st:pick1(Object.keys(us?DBEAT:BEAT)),h:Math.random()<.7})}
+ cMatch={opp,me,ev,i:0,g:[0,0],log:[]}}
+function scorer(xi){const pool=[8,9,10,8,9,10,5,6,7].map(i=>xi[i]).filter(Boolean);return pool.length?pick1(pool):null}
+function cPlayMove(mv){const M=cMatch,e=M.ev[M.i],me=M.me,op=M.opp.s,st=e.st;let p,txt;
+ if(e.us){p=.32+(me.att-op.def)/45+(BEAT[mv]==st?.28:LOSE[mv]==st?-.18:0);const goal=Math.random()<Math.max(.05,Math.min(.85,p));
+  const sc=scorer(cXI());txt=`${e.m}' Tu as joué « ${ATK.find(a=>a[1]==mv)[0].split(" ").slice(1).join(" ")} », ${M.opp.n} ${SNAME[st]}. `+(goal?`⚽ <b>BUT de ${esc(sc?lastN(sc.n):"ton équipe")} !</b>`:BEAT[mv]==st?"Belle action, mais le gardien sort le ballon !":"L'action est stoppée.");if(goal)M.g[0]++}
+ else{p=.30+(op.att-me.def)/45+(DBEAT[mv]==st?-.25:DLOSE[mv]==st?.2:0);const goal=Math.random()<Math.max(.05,Math.min(.85,p));
+  const sc=scorer(M.opp.xi);txt=`${e.m}' ${M.opp.n} ${SNAME[st]}, tu as choisi « ${DEF.find(a=>a[1]==mv)[0].split(" ").slice(1).join(" ")} ». `+(goal?`😬 But de ${esc(sc?lastN(sc.n):M.opp.n)}.`:DBEAT[mv]==st?"✅ Parfait, ta défense récupère le ballon !":"Ouf, le tir passe à côté !");if(goal)M.g[1]++}
  M.log.push(txt);M.i++;if(M.i>=M.ev.length)cEnd();renderCartes()}
-function cEnd(){const M=cMatch;M.over=true;const[a,b]=M.g;if(a>b){CG.w++;M.res="V";const won=CG.lv;CG.lv=Math.min(CG.lv+1,OPP.length);
-  const have=new Set(CG.col),lvl=M.opp.s.all;cRec=shuffle(CPOOL.filter(p=>!have.has(cKey(p))&&Math.abs(rt(p)-(lvl+3))<=6)).slice(0,3).map(cKey);if(cRec.length<3)cRec=shuffle(CPOOL.filter(p=>!have.has(cKey(p)))).slice(0,3).map(cKey)}
- else if(a==b){CG.d++;M.res="N"}else{CG.l++;M.res="D"}cSave()}
+function cEnd(){const M=cMatch;M.over=true;const[a,b]=M.g;dfHit("play");if(a>=3)dfHit("g3");
+ if(a>b){CG.w++;M.res="V";dfHit("win");if(!b)dfHit("cs");CG.pc+=60;CG.pk.push("cla");M.gain="+1 Pochette classique et +60 🪙";CG.lv=Math.min(CG.lv+1,OPP.length);if(CG.lv==OPP.length){CG.pk.push("max");M.gain+=" · Saison terminée : +1 Pochette Max !"}}
+ else if(a==b){CG.d++;M.res="N";CG.pc+=25;M.gain="+25 🪙"}else{CG.l++;M.res="D";CG.pc+=10;M.gain="+10 🪙"}cSave()}
+/* tirs au but */
+const TDIR=[["g","↖️","Gauche"],["m","⬆️","Milieu"],["d","↗️","Droite"]],TDN={g:"à gauche",m:"au milieu",d:"à droite"};
+function tabNew(){const xi=cXI();cTab={o:pick1(OPP),sh:[10,9,8,7,6,5,4,3,2,1].map(i=>xi[i]).filter(Boolean),gk:xi[0],us:[],th:[],ph:"tir",last:null,over:false}}
+function tabMove(d){const T=cTab,me=T.ph=="tir",ai=pick1(["g","m","d"]),ok=ai!=d&&Math.random()>.08;
+ if(me)T.us.push(ok);else{T.th.push(ok);if(ai==d)dfHit("arr")}
+ T.last={me,d,ai,ok,who:me?T.sh[(T.us.length-1)%T.sh.length]:null};T.ph=me?"arret":"tir";
+ const n=T.us.length,m=T.th.length,gu=T.us.filter(Boolean).length,gt=T.th.filter(Boolean).length;
+ if(n<=5&&m<=5&&(gu+Math.max(0,5-n)<gt||gt+Math.max(0,5-m)<gu)||n==m&&n>=5&&gu!=gt){T.over=true;T.win=gu>gt;dfHit("play");if(T.win){dfHit("tab");CG.pc+=40;CG.pk.push("cla")}else CG.pc+=10}cSave()}
+function renderTab(){const T=cTab;if(!T)return`<div class="qz"><h3>🥅 Tirs au but</h3><p>Une séance de tirs au but contre un club de Ligue 1. Tu tires, puis tu plonges avec ton gardien. Choisis bien ton côté !</p><p>Victoire : <b>+1 Pochette classique</b> et +40 🪙.</p><button class="cta" id="tGo">Commencer la séance</button></div>`;
+ const dots=a=>{let s="";for(let i=0;i<Math.max(5,T.us.length,T.th.length);i++)s+=`<i class="${a[i]==null?"":a[i]?"y":"n"}"></i>`;return s};
+ const L=T.last,gu=T.us.filter(Boolean).length,gt=T.th.filter(Boolean).length,me=T.ph=="tir",shooter=T.sh[T.us.length%T.sh.length];
+ const zone=k=>{if(!L)return"";let s="";if(L.d==k)s+=L.me?"⚽":"🧤";if(L.ai==k)s+=L.me?"🧤":"⚽";return s};
+ const msg=L?(L.me?(L.ok?`⚽ <b>BUT !</b> ${esc(L.who?lastN(L.who.n):"Ton joueur")} tire ${TDN[L.d]}, le gardien plonge ${TDN[L.ai]}.`:L.d==L.ai?`🧤 Arrêté ! Le gardien a deviné ${TDN[L.d]}.`:`😮 Sur le poteau ! Tu as tiré ${TDN[L.d]}.`)
+  :(L.ok?`😬 But de ${esc(T.o.n)}. Il a tiré ${TDN[L.ai]}, tu as plongé ${TDN[L.d]}.`:L.d==L.ai?`🧤 <b>ARRÊT !</b> Tu as plongé ${TDN[L.d]}, pile au bon endroit !`:`😅 Ouf, sur la barre ! Il a tiré ${TDN[L.ai]}.`)):"C'est parti ! Tu tires en premier.";
+ return `<div class="cmatch"><div class="csb"><span>Toi</span><b>${gu} - ${gt}</b><span>${esc(T.o.n)}</span></div>
+ <div class="tdots"><span>Toi</span>${dots(T.us)}</div><div class="tdots"><span>Eux</span>${dots(T.th)}</div>
+ <p class="tmsg">${msg}</p>
+ ${T.over?`<div class="cres ${T.win?"V":"D"}"><b>${T.win?"🏆 Tu gagnes la séance !":"😢 Perdu, de peu !"}</b><p>${T.win?"+1 Pochette classique et +40 🪙":"+10 🪙. Retente ta chance !"}</p><div class="cbtns">${T.win?'<button class="cta" id="cOpenLast">🎁 Ouvrir ma pochette</button>':""}<button class="${T.win?"ghost":"cta"}" id="tGo">Rejouer</button></div></div>`
+ :`<p class="tq"><b>${me?`⚽ À toi de tirer${shooter?` avec ${esc(lastN(shooter.n))}`:""} ! Où vises-tu ?`:`🧤 ${esc(T.o.n)} va tirer. De quel côté plonges-tu ?`}</b></p>`}
+ <div class="goal">${TDIR.map(([k,a,l])=>T.over?`<span class="z">${zone(k)}</span>`:`<button data-td="${k}"><span class="z">${zone(k)}</span><span>${a}</span><span>${l}</span></button>`).join("")}</div></div>`}
+/* plus ou moins */
+function pomNext(a){let b;do b=pick1(CPOOL);while(b==a||rt(b)==rt(a));return cKey(b)}
+function pomNew(){const a=pick1(CPOOL);cPom={a:cKey(a),b:pomNext(a),s:0,rev:false,over:false}}
+function pomGuess(up){const P=cPom,a=cGet(P.a),b=cGet(P.b),ok=up?rt(b)>rt(a):rt(b)<rt(a);P.rev=true;P.ok=ok;P.gift=0;
+ if(ok){P.s++;CG.pc+=5;if(P.s==5)dfHit("pom");if(P.s%5==0){CG.pk.push("cla");P.gift=1}}else{P.over=true;CG.bpm=Math.max(CG.bpm,P.s)}cSave()}
+function renderPom(){const P=cPom;if(!P)return`<div class="qz"><h3>🔼 Plus ou moins</h3><p>Deux joueurs de Ligue 1. Tu vois la note du premier : la note du deuxième est-elle <b>plus</b> haute ou <b>moins</b> haute ?</p><p>+5 🪙 par bonne réponse, et <b>une pochette toutes les 5 bonnes réponses</b> d'affilée.</p>${CG.bpm?`<p class="note">Ton record : ${CG.bpm} d'affilée.</p>`:""}<button class="cta" id="pGo">Jouer</button></div>`;
+ const a=cGet(P.a),b=cGet(P.b);
+ return `<div class="qz pom"><div class="pomh"><b>Série : ${P.s}</b><small>Record : ${Math.max(CG.bpm,P.s)}</small></div>
+ <div class="pomc">${card(a,"",{base:1})}<b class="pomv">VS</b>${card(b,"",{base:1,hide:!P.rev})}</div>
+ ${!P.rev?`<p class="tq"><b>${esc(lastN(b.n))} a une note…</b></p><div class="pomb"><button class="qo" data-pm="1">⬆️ Plus haute</button><button class="qo" data-pm="0">⬇️ Moins haute</button></div>`
+ :P.ok?`<p class="tq"><b>✅ Bravo ! ${esc(lastN(b.n))} a ${rt(b)}.</b>${P.gift?"<br>🎁 5 d'affilée : +1 Pochette classique !":""}</p><button class="cta" id="pNext">Suivant ➜</button>`
+ :`<div class="cres D"><b>❌ Raté !</b><p>${esc(lastN(b.n))} a ${rt(b)}. Ta série : ${P.s}${P.s>=CG.bpm&&P.s?" (record !)":""}</p><button class="cta" id="pGo">Rejouer</button></div>`}
+ <p class="note">Les notes viennent des vraies stats de la saison (forme et temps de jeu).</p></div>`}
+/* affichage */
+function renderOpen(){const O=cOpen,[nm,,,col]=PK[O.type],all=O.f.size>=O.r.length;
+ const tag=r=>r.t=="new"?(r.s?"✨ NOUVELLE BRILLANTE":"🆕 Nouvelle !"):r.t=="shine"?"✨ Devient brillante !":r.t=="up"?`⬆️ Déjà eue : niveau ★${r.v}`:"Déjà au max : +30 🪙";
+ $("#jcarte").innerHTML=`<div class="qz copen" style="--pc:${col}"><h3>🎁 ${nm}</h3><p>${all?"Super ! Les nouvelles cartes sont dans ton album.":"Touche les cartes pour les retourner !"}</p>
+ <div class="cgrid">${O.r.map((r,i)=>{const p=cGet(r.k);return`<div class="pkw"><div class="pkf${O.f.has(i)?" on":""}${O.f.has(i)&&cRt(p)>=80?" gold":""}" data-fl="${i}"><div class="pin"><div class="pb" style="border-color:${col}">FM<b>+</b></div><div class="pf">${card(p)}</div></div></div><small class="ptag">${O.f.has(i)?tag(r):""}</small></div>`}).join("")}</div>
+ <div class="cbtns">${all?'<button class="cta" id="oDone">Continuer</button>':'<button class="ghost" id="oAll">Tout retourner</button>'}</div></div>`}
+function renderPacks(){const s=CG.pk.map((t,i)=>{const[nm,n,,col]=PK[t];return`<button class="pkb" data-po="${i}" style="--pc:${col}"><b>🎁</b><span>${nm}</span><small>${n} cartes${PK[t][2]?` · ${PK[t][2]} Or sûre${PK[t][2]>1?"s":""}`:""}</small></button>`}).join("");
+ return `${s?`<h3 class="sec" style="font-size:21px">À ouvrir (${CG.pk.length})</h3><div class="pkl">${s}</div>`:'<div class="qz"><p>Pas de pochette à ouvrir pour l\'instant. Gagne des matchs, des tirs au but, réussis les défis du jour ou utilise tes pièces !</p></div>'}
+ <h3 class="sec" style="font-size:21px">🛒 Échange tes pièces</h3><div class="pkl">${[["cla",100],["or",250]].map(([t,c])=>`<button class="pkb${CG.pc<c?" off":""}" data-buy="${t}" data-c="${c}" style="--pc:${PK[t][3]}"><b>🎁</b><span>${PK[t][0]}</span><small>${c} 🪙</small></button>`).join("")}</div>
+ <p class="note">Les 🪙 pièces se gagnent en jouant. Ce sont des pièces de jeu : pas de vrai argent, rien à acheter.</p>
+ <details class="ff"><summary>❔ Les raretés</summary><p class="note">🟫 Bronze : note sous 70 · ⬜ Argent : 70 à 79 · 🟨 Or : 80 et plus · ✨ Brillante : très rare (1 carte sur 20), +2 à la note. Si tu reçois une carte que tu as déjà, elle monte d'un niveau (★, +1 à la note, jusqu'à ★5).</p></details>`}
+function renderAlbum(){const C=cClubs(),tot=CPOOL.length,have=CG.col.filter(k=>CPOOL.some(p=>cKey(p)==k)).length;
+ return `<div class="qz"><b>📚 Album Ligue 1 : ${have} / ${tot} cartes</b><i class="qzb"><u style="width:${have/tot*100}%"></u></i><p class="note" style="margin:8px 0 0">Remplis la moitié d'un club : Pochette Or. Le club complet : Pochette Max !</p></div>
+ <div class="albl">${C.map(c=>`<button class="alr${cAlb==c.sq?" on":""}" data-al="${esc(c.sq)}"><b>${esc(c.n)}${CG.cl[c.sq]==2?" 🏅":""}</b><small>${c.have}/${c.all.length}</small><i class="qzb"><u style="width:${c.have/c.all.length*100}%"></u></i></button>${cAlb==c.sq?`<div class="cgrid">${c.all.slice().sort((a,b)=>XIP.indexOf(a.pos)-XIP.indexOf(b.pos)||rt(b)-rt(a)).map(p=>CG.col.includes(cKey(p))?card(p):`<div class="ccard miss"><b>?</b><small>${CPOS[p.pos]}</small><small class="cc">${esc(lastN(p.n))}</small></div>`).join("")}</div>`:""}`).join("")}</div>`}
+function renderDefis(){const all=CG.df.every(d=>d.c);return `<div class="qz"><h3>🎯 Défis du jour</h3><p>Chaque défi réussi = <b>1 Pochette classique</b>. Les 3 réussis = <b>Pochette Or en bonus</b> ! Nouveaux défis demain.</p>
+ ${CG.df.map((d,i)=>{const[l,n]=DFS[d.k],ok=d.p>=n;return`<div class="dfr${d.c?" done":""}"><div><b>${d.c?"✅ ":ok?"🎉 ":""}${l}</b><i class="qzb"><u style="width:${d.p/n*100}%"></u></i><small>${d.p}/${n}</small></div>${d.c?"<small>Récupéré</small>":ok?`<button class="cta" data-df="${i}">Récupérer</button>`:""}</div>`}).join("")}
+ ${all?'<p class="note">Bravo, tous les défis du jour sont faits ! Reviens demain.</p>':""}</div>`}
+function renderChamp(){const xi=cXI(),s=tStr(xi,cRt),done=CG.lv>=OPP.length,opp=cOpp();
+ return `${done?`<div class="qz"><h3>🏆 Tu as battu les 18 clubs ! (saison ${CG.sn})</h3><p>Ton club est le meilleur de Ligue 1. Prêt pour la saison suivante ? Les adversaires seront plus forts.</p><button class="cta" id="cSn">Saison ${CG.sn+1} ➜</button></div>`
+ :`<div class="cvs"><div><small>Match ${CG.lv+1}/18 · saison ${CG.sn}</small><b>${esc(opp.n)}</b><small>note ${opp.s.all} · toi ${s.all}</small></div><button class="cta" id="cPlay">⚽ Jouer</button></div>`}
+ <p class="note">Victoire : +1 pochette et +60 🪙 · Nul : +25 🪙 · Défaite : +10 🪙 · ${CG.w} V · ${CG.d} N · ${CG.l} D</p>
+ <h3 class="sec" style="font-size:21px">Ton équipe (4-3-3)</h3><div class="pitchx cpitch">${XIR.map(r=>`<div class="xr">${r.map(i=>xi[i]?card(xi[i],`data-cs="${i}"`):`<div class="ccard empty" data-cs="${i}">+<small>${CPOS[XIP[i]]}</small></div>`).join("")}</div>`).join("")}</div>
+ <p class="note" style="text-align:center">Touche une carte pour la changer.</p><div class="xib"><button class="ghost" id="cAuto">Meilleure équipe auto</button><button class="ghost" id="cReset">Recommencer de zéro</button></div>
+ <div id="cpick"></div>
+ <details class="ff"><summary>📖 Qui bat quoi ? (tactiques)</summary><p class="note">En attaque : 🎯 Frappe bat 🧱 Bloc bas · 🎩 Dribble bat ⚡ Pressing · 🔁 Une-deux bat 🚩 Hors-jeu.<br>En défense : ⚡ Pressing bat 🔁 Une-deux · 🧱 Bloc bas bat 🎩 Dribble · 🚩 Hors-jeu bat 🎯 Frappe.<br>Lis bien les indices 💡 pendant le match !</p></details>
+ <p class="note">Les notes (50 à 91) viennent des vraies stats de la saison 2026-27 (Foot Mercato, 12 décembre 2026) : forme et temps de jeu. Les matchs sont une simulation, pas de vrais résultats.</p>`}
+const CMODES=[["champ","🏟️ Championnat"],["tab","🥅 Tirs au but"],["pom","🔼 Plus ou moins"],["pk","🎁 Pochettes"],["alb","📚 Album"],["df","🎯 Défis"]];
+function renderCartes(){const el=$("#jcarte");if(!CG){el.innerHTML=`<div class="qz"><h3>🃏 Cartes Max</h3><p>Collectionne les vrais joueurs de Ligue 1 ! Ouvre des pochettes, monte ton équipe, joue des matchs, des tirs au but et le jeu du Plus ou moins. Chaque victoire te fait gagner des cartes.</p><p class="note">100 % gratuit : pas d'argent, rien à acheter. Ta progression reste sur ton téléphone.</p><button class="cta" id="cGo">Recevoir mes 18 premières cartes</button></div>`;return}
+ cFix();if(cOpen)return renderOpen();if(cMatch)return renderCMatch();
+ const nb=b=>b?`<i>${b}</i>`:"",badge={pk:CG.pk.length+(CG.gift?0:1),df:dfReady()};
+ el.innerHTML=`<div class="chd"><div><b>🃏 ${CG.col.length} cartes</b><small>🪙 ${CG.pc} pièces · ${CG.pk.length} pochette${CG.pk.length>1?"s":""} à ouvrir</small></div><div class="cst">${tStr(cXI(),cRt).all}<small>note équipe</small></div></div>
+ <div class="cnav">${CMODES.map(([k,l])=>`<button class="chip${k==cMode?" on":""}" data-cm="${k}">${l}${nb(badge[k])}</button>`).join("")}</div>
+ ${cMsg?`<div class="cban">${cMsg.trim()}</div>`:""}
+ ${!CG.gift?`<div class="cgift"><b>🎁 Ta pochette du jour (5 cartes) est prête !</b><button class="cta" id="cGift">Ouvrir</button></div>`:""}
+ ${cMode=="tab"?renderTab():cMode=="pom"?renderPom():cMode=="pk"?renderPacks():cMode=="alb"?renderAlbum():cMode=="df"?renderDefis():renderChamp()}`;
+ if(cMode=="champ"&&cSlot!=null){const ps=XIP[cSlot],inXI=new Set(CG.xi.filter(Boolean)),L=CG.col.map(cGet).filter(p=>p&&p.pos==ps&&!inXI.has(cKey(p))).sort((a,b)=>cRt(b)-cRt(a));
+  $("#cpick").innerHTML=`<div class="xipk"><div class="xph"><b>Choisis ton ${ps.toLowerCase()}</b><button class="ghost" id="cpX">Fermer</button></div>${L.length?`<div class="cgrid">${L.map(p=>card(p,`data-cp="${esc(cKey(p))}"`)).join("")}</div>`:'<p class="empty">Pas d\'autre carte à ce poste. Ouvre des pochettes pour en trouver !</p>'}</div>`;$("#cpick").scrollIntoView({behavior:"smooth",block:"start"})}}
 function renderCMatch(){const M=cMatch,el=$("#jcarte"),e=M.ev[M.i];
  el.innerHTML=`<div class="cmatch"><div class="csb"><span>Toi</span><b>${M.g[0]} - ${M.g[1]}</b><span>${esc(M.opp.n)}</span></div><i class="qzb"><u style="width:${M.i/M.ev.length*100}%"></u></i>
- <div class="clog">${M.log.slice().reverse().map(t=>`<p>${t}</p>`).join("")||'<p>Coup d\'envoi ! À chaque action, choisis ta tactique.</p>'}</div>
- ${M.over?`<div class="cres ${M.res}"><b>${M.res=="V"?"🏆 Victoire !":M.res=="N"?"🤝 Match nul":"😢 Défaite"}</b><p>${M.res=="V"?"Tu passes au niveau suivant et tu peux recruter un joueur.":M.res=="N"?"Pas mal ! Rejoue pour gagner et passer au niveau suivant.":"Change ton équipe ou ta tactique, et retente ta chance."}</p><button class="cta" id="cBack">Continuer</button></div>`
- :`<div class="cact"><p><b>${e.m}' ${e.us?"⚽ Tu as le ballon près de la surface ! Que fais-tu ?":"🛡️ "+esc(M.opp.n)+" attaque ! Comment tu défends ?"}</b></p><div class="qzo">${(e.us?ATK:DEF).map(([l,k])=>`<button class="qo" data-mv="${k}">${l}</button>`).join("")}</div></div>`}</div>`}
-function renderCRec(){$("#jcarte").innerHTML=`<div class="qz"><h3>🎉 Recrutement</h3><p>Choisis un joueur qui rejoint ta collection :</p><div class="cgrid">${cRec.map(k=>cGet(k)).filter(Boolean).map(p=>card(p,`data-cr="${esc(cKey(p))}"`)).join("")}</div></div>`}
-$("#jcarte").addEventListener("click",e=>{const t=e.target,id=t.id||"";const cs=t.closest("[data-cs]"),cp=t.closest("[data-cp]"),cr=t.closest("[data-cr]"),mv=t.closest("[data-mv]");
+ ${M.over?`<div class="cres ${M.res}"><b>${M.res=="V"?"🏆 Victoire !":M.res=="N"?"🤝 Match nul":"😢 Défaite"}</b><p>${M.gain}<br>${M.res=="V"?"Tu passes au match suivant.":M.res=="N"?"Rejoue pour gagner et passer au match suivant.":"Change ton équipe ou ta tactique, et retente ta chance."}</p><div class="cbtns">${M.res=="V"?'<button class="cta" id="cOpenLast">🎁 Ouvrir ma pochette</button><button class="ghost" id="cBack">Plus tard</button>':'<button class="cta" id="cBack">Continuer</button>'}</div></div>`
+ :`<div class="cact"><p><b>${e.m}' ${e.us?"⚽ Tu as le ballon près de la surface ! Que fais-tu ?":"🛡️ "+esc(M.opp.n)+" attaque ! Comment tu défends ?"}</b></p>${e.h?`<p class="hint">💡 ${HINT[e.st]}</p>`:""}<div class="qzo">${(e.us?ATK:DEF).map(([l,k])=>`<button class="qo" data-mv="${k}">${l}</button>`).join("")}</div></div>`}
+ <div class="clog">${M.log.slice().reverse().map(t=>`<p>${t}</p>`).join("")||'<p>Coup d\'envoi ! À chaque action, choisis ta tactique.</p>'}</div></div>`}
+$("#jcarte").addEventListener("click",e=>{const t=e.target,id=(t.closest("[id]")||{}).id||"",q=s=>t.closest(s);const cs=q("[data-cs]"),cp=q("[data-cp]"),mv=q("[data-mv]"),cm=q("[data-cm]"),fl=q("[data-fl]"),po=q("[data-po]"),buy=q("[data-buy]"),df=q("[data-df]"),al=q("[data-al]"),td=q("[data-td]"),pm=q("[data-pm]");cMsg="";const top=()=>{const h=$("header");scrollTo({top:$("#jcarte").getBoundingClientRect().top+scrollY-(h?h.offsetHeight:0)-8})};
  if(id=="cGo"){cStart();renderCartes()}
- else if(id=="cPlay"){cNewMatch();renderCartes();$("#jcarte").scrollIntoView({block:"start"})}
+ else if(cm){cMode=cm.dataset.cm;cSlot=null;renderCartes()}
+ else if(fl&&cOpen){cOpen.f.add(+fl.dataset.fl);renderOpen()}
+ else if(id=="oAll"&&cOpen){cOpen.r.forEach((r,i)=>cOpen.f.add(i));renderOpen()}
+ else if(id=="oDone"){cOpen=null;renderCartes();top()}
+ else if(id=="cGift"){CG.gift=true;cOpenPack("jour");renderCartes();top()}
+ else if(po){const t2=CG.pk.splice(+po.dataset.po,1)[0];if(t2){cOpenPack(t2);renderCartes();top()}}
+ else if(buy){const c=+buy.dataset.c;if(CG.pc>=c){CG.pc-=c;cOpenPack(buy.dataset.buy);renderCartes();top()}}
+ else if(id=="cOpenLast"){cMatch=null;const t2=CG.pk.pop();if(t2)cOpenPack(t2);renderCartes();top()}
+ else if(df){const d=CG.df[+df.dataset.df];if(d&&!d.c&&d.p>=DFS[d.k][1]){d.c=1;CG.pk.push("cla");cMsg="🎉 Défi réussi : +1 Pochette classique.";if(CG.df.every(x=>x.c)){CG.pk.push("or");cMsg+=" Les 3 défis faits : +1 Pochette Or en bonus !"}cSave();renderCartes()}}
+ else if(al){cAlb=cAlb==al.dataset.al?null:al.dataset.al;renderCartes()}
+ else if(id=="tGo"){tabNew();renderCartes()}
+ else if(td&&cTab&&!cTab.over){tabMove(td.dataset.td);renderCartes()}
+ else if(id=="pGo"){pomNew();renderCartes()}
+ else if(pm&&cPom&&!cPom.rev){pomGuess(pm.dataset.pm=="1");renderCartes()}
+ else if(id=="pNext"&&cPom){cPom.a=cPom.b;cPom.b=pomNext(cGet(cPom.a));cPom.rev=false;renderCartes()}
+ else if(id=="cPlay"){cNewMatch();renderCartes();top()}
+ else if(id=="cSn"){CG.sn++;CG.lv=0;cSave();renderCartes()}
  else if(mv&&cMatch&&!cMatch.over)cPlayMove(mv.dataset.mv)
- else if(id=="cBack"){cMatch=null;renderCartes();$("#jcarte").scrollIntoView({block:"start"})}
- else if(cr){CG.col.push(cr.dataset.cr);cRec=null;cAuto();cSave();renderCartes()}
+ else if(id=="cBack"){cMatch=null;renderCartes();top()}
  else if(id=="cAuto"){cAuto();cSave();renderCartes()}
- else if(id=="cReset"){CG=null;cMatch=null;cRec=null;LS.set("fmcarte",null);renderCartes()}
+ else if(id=="cReset"){if(confirm("Tout recommencer de zéro ? Tu perds toutes tes cartes.")){CG=null;cMatch=null;cTab=null;cPom=null;LS.set("fmcarte",null);renderCartes()}}
  else if(id=="cpX"){cSlot=null;renderCartes()}
  else if(cp){CG.xi[cSlot]=cp.dataset.cp;cSlot=null;cSave();renderCartes()}
  else if(cs){cSlot=+cs.dataset.cs;renderCartes()}});
