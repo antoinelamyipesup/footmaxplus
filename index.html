@@ -479,6 +479,7 @@ details.trd p{margin:8px 0 2px;font-size:15px;background:var(--card);border-radi
 <div id="v-classements" hidden>
  <div class="pband"><div class="wrap"><h2>Classements</h2><p>France, Coupes d'Europe, Ligue des nations et grands championnats, saison 2026-27</p></div></div>
  <section class="wrap">
+  <a class="jpromo cdfpromo" href="#cdf" style="margin:0 0 16px"><span>🏆</span><span><b>Coupe de France 2026-27</b><small>Le tableau des 32es de finale et ton pronostic</small></span><span>›</span></a>
   <div class="more" id="fav" style="margin-top:0;margin-bottom:16px"></div>
   <div class="chips" id="ligs"></div>
   <div class="tblw"><table class="tbl" id="tbl"></table></div>
@@ -493,7 +494,6 @@ details.trd p{margin:8px 0 2px;font-size:15px;background:var(--card);border-radi
    <h3 style="margin-top:18px">Les autres trophées 2026</h3><dl class="det" id="boaw"></dl>
    <h3 style="margin-top:18px">Tous les Ballons d'or</h3><div id="bohist"></div>
    <p class="note">Sources : <a href="https://www.lalibre.be/dernieres-depeches/2026/10/27/ballon-dor-le-classement-masculin-2026-complet-MD2IQWP5JBDP5JGCASOU5QRDVU/" target="_blank" rel="noopener">La Libre (classement complet)</a> et <a href="https://www.si.com/soccer/ballon-dor-2026-winners-full-list" target="_blank" rel="noopener">Sports Illustrated (trophées)</a>. Les points n'ont pas été publiés en entier, je ne les montre pas.</p></div>
-  <a class="jpromo cdfpromo" href="#cdf" style="margin-top:28px"><span>🏆</span><span><b>Coupe de France 2026-27</b><small>Le tableau des 32es de finale et ton pronostic</small></span><span>›</span></a>
   <h3 class="sec" style="margin-top:28px" id="cups">Grandes coupes</h3>
   <div class="chips" id="cupch"></div>
   <div class="more" style="margin-top:0"><p style="margin:0 0 8px" id="cupinfo"></p><div id="cuplist"></div><p class="note" id="cupsrc"></p></div>
@@ -1628,7 +1628,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 </script>
 <script>
 /* Mise à jour automatique (appli sur l'écran d'accueil) */
-var APPV="2026-12-16.52";
+var APPV="2026-12-16.53";
 (function(){let busy=false,last=0;async function chk(){const now=Date.now();if(busy||now-last<30000||!/^https?:/.test(location.protocol))return;busy=true;last=now;
  try{const r=await fetch(location.pathname+"?v="+now,{cache:"no-store"});const t=await r.text();const m=t.match(/var APPV="([^"]+)"/);
   if(m&&m[1]!==APPV){let k=0;try{k=+sessionStorage.getItem("fmreload")||0}catch(e){}if(now-k>60000){try{sessionStorage.setItem("fmreload",now)}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash)}}}catch(e){}finally{busy=false}}
