@@ -174,7 +174,7 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;pad
 .fgo{display:block;margin-top:10px;font-weight:700;color:var(--pt)}.favb{display:block;width:100%;margin:0 0 16px;padding:12px;border-radius:12px;border:2px solid var(--hl);background:var(--card);color:var(--ink);font-weight:700}.favb.on{background:var(--hl);color:#2a2100}
 .tcl .favc{border-color:var(--hl)!important;box-shadow:0 0 0 2px var(--hl) inset}tr.favr td{background:color-mix(in srgb,var(--hl) 30%,transparent)}
 .scr{width:100%;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;font:inherit;color:inherit;cursor:pointer}.scr em{margin-left:auto;font-style:normal;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:24px;color:var(--pt)}.scr.me{background:color-mix(in srgb,var(--hl) 25%,transparent)}
-.yt{margin-top:10px}.yt b{display:block;font-size:18px;margin-bottom:6px}.ytf{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}.ytf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.yt small{display:block;color:var(--soft);margin-top:6px}.vid small{color:#bbb}
+.yt{margin-top:10px}.yt b{display:block;font-size:18px;margin-bottom:6px}.ytf{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}.ytf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.ytp{display:block;width:100%;border:0;padding:0;cursor:pointer}.ytp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ytplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:#d02818;color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px #0007}.yt small{display:block;color:var(--soft);margin-top:6px}.vid small{color:#bbb}
 .more{background:var(--pitch2);border-radius:16px;padding:20px;margin-top:28px}
 .more h3{font-size:26px;margin-bottom:6px}
 footer{background:var(--pitch);color:#d8f0e2;padding:24px 0;font-size:14px;margin-top:20px}
@@ -481,7 +481,8 @@ details.trd p{margin:8px 0 2px;font-size:15px;background:var(--card);border-radi
   <div class="more"><h3>Rumeurs</h3><p style="margin:0 0 8px">Ce ne sont <b>pas</b> des transferts faits : juste ce que disent les journaux. Le mercato d'hiver ouvre en janvier.</p><div id="mrum"></div></div>
   <h3 class="sec" style="margin-top:28px">Vidéos</h3>
   <div class="more" style="margin-top:0"><h3>🎬 La vidéo officielle Foot Max +</h3><video class="fmv" src="video/foot-max-video.mp4?v=4" poster="video/affiche.jpg" controls playsinline preload="none"></video></div>
-  <div class="more" style="margin-top:14px"><h3>Vidéos Ligue 1+ : PSG 2-0 Paris FC</h3><p style="margin:0 0 8px">Vidéos officielles du compte X @ligue1plus. Tu les retrouves aussi en ouvrant le match sur la page du club.</p><div id="vids"></div></div>
+  <div class="more" style="margin-top:14px"><h3>⚽ Résumés de la 14e journée de Ligue 1</h3><p style="margin:0 0 8px">Les vrais résumés officiels de la Ligue 1, match par match. Touche une vidéo pour la lancer. Tu les retrouves aussi en ouvrant le match sur la page du club.</p><div id="vresum"></div></div>
+  <div class="more" style="margin-top:14px"><h3>Vidéos Ligue 1+ sur X</h3><p style="margin:0 0 8px">Vidéos officielles du compte X @ligue1plus. Tu les retrouves aussi en ouvrant le match sur la page du club.</p><div id="vids"></div></div>
   <h3 class="sec" style="margin-top:28px">Résumés</h3>
   <div class="more" style="margin-top:0">
    <h3>📰 Les résumés écrits de la 14e journée</h3>
@@ -969,8 +970,10 @@ function renderTeam(id){const[lg,si]=id.split("-"),L=LG[lg],i=+si;if(!L||!L.t[i]
  <p class="note">Source : <a href="https://www.maxifoot.fr/${L.u}.htm" target="_blank" rel="noopener">calendrier ${L.n} Maxifoot</a>, à jour le 13 décembre 2026. Seuls les scores sont disponibles pour ce championnat (pas les compos).${lg=="LIGA"?" Les matchs de la 23e journée Real Sociedad-Real Madrid et Barça-Atlético ont été joués en avance, début décembre.":""}</p>
  ${mercFor(me)}`;mercFill(me);
 }
-const VIDS=[];
-const vidHTML=list=>list.map(v=>`<div class="yt"><b>${esc(v[3])}</b><div class="ytf"><iframe src="https://www.youtube-nocookie.com/embed/${v[4]}?playsinline=1&rel=0" title="${esc(v[3])}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><small>Source : chaîne YouTube officielle ${esc(v[5])}.</small></div>`).join("");
+const VIDS=[["PSG", "PFC", "2026-12-12", "PSG 2-0 Paris FC : Vitinha et Ndjantou", "OOJ4Wgt-4oM", "Ligue 1 McDonald's"], ["OGCN", "RCL", "2026-12-12", "Nice 1-2 Lens : Thauvin régale Sotoca", "XEkx6B1ZedM", "Ligue 1 McDonald's"], ["SCO", "RCSA", "2026-12-12", "Angers 1-0 Strasbourg", "2iF31E0cN1w", "Ligue 1 McDonald's"], ["SB29", "ESTAC", "2026-12-12", "Brest 0-1 Troyes : Diawara à la 99e", "UpqoEeUf3kk", "Ligue 1 McDonald's"], ["HAC", "LMFC", "2026-12-12", "Le Havre 2-0 Le Mans : top but de Maja", "JIEFIYzga2s", "Ligue 1 McDonald's"], ["AJA", "TFC", "2026-12-11", "Auxerre 1-1 Toulouse", "GJccD2UOhF4", "Ligue 1 McDonald's"], ["FCL", "LOSC", "2026-12-13", "Lorient 2-0 Lille : coup de canon de Mbamba", "yWOqE3S4pGc", "Ligue 1 McDonald's"], ["SRFC", "ASM", "2026-12-13", "Rennes 4-2 Monaco", "FY_NLBeR1s4", "Ligue 1 McDonald's"], ["OL", "OM", "2026-12-13", "Lyon 1-2 OM : doublé de Gouiri", "Tw13rWXTu1I", "Ligue 1 McDonald's"]];
+const VJ=[["","","2026-12-13","Le résumé de la 14e journée","IgGRny6jQNQ","Ligue 1 McDonald's"],["","","2026-12-13","Tous les buts de la 14e journée","4oYiY-_ThsY","Ligue 1 McDonald's"]];
+const vidHTML=list=>list.map(v=>`<div class="yt"><b>${esc(v[3])}</b><button class="ytf ytp" type="button" data-y="${v[4]}" data-t="${esc(v[3])}" aria-label="Lire : ${esc(v[3])}"><img src="https://i.ytimg.com/vi/${v[4]}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="ytplay">▶</span></button><small>Source : chaîne YouTube officielle ${esc(v[5])} (la Ligue de football professionnel).</small></div>`).join("");
+document.addEventListener("click",e=>{const b=e.target.closest(".ytp");if(!b)return;const d=document.createElement("div");d.className="ytf";d.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.y}?playsinline=1&rel=0&autoplay=1" title="${b.dataset.t}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;b.replaceWith(d)});
 function loadX(){}
 
 const vidsFor=k=>{const l=VIDS.filter(v=>v[0]==k||v[1]==k);return l.length?`<h3 class="sec">Vidéos</h3><div class="more" style="margin-top:0" id="cvid">${vidHTML(l)}</div>`:""};
@@ -1072,7 +1075,7 @@ function renderRank(){
 }
 $("#ligs").addEventListener("click",e=>{const b=e.target.closest("[data-lig]");if(b){lig=b.dataset.lig;renderRank()}});
 $("#tbl").addEventListener("click",e=>{const t=e.target.closest("[data-club]");if(t)location.hash="club-"+t.dataset.club});
-$("#vids").innerHTML=xvHTML(XV,false);renderRank();renderFav();renderScorers();renderFavBox();renderBO();renderCup();
+$("#vids").innerHTML=xvHTML(XV,false);$("#vresum").innerHTML=vidHTML([...VJ,...VIDS]);renderRank();renderFav();renderScorers();renderFavBox();renderBO();renderCup();
 $("#fav").addEventListener("click",e=>{const b=e.target.closest("[data-lig]");if(b){lig=b.dataset.lig;renderRank();$("#ligs").scrollIntoView({behavior:"smooth"})}});
 $("#cupch").addEventListener("click",e=>{const b=e.target.closest("[data-cup]");if(b){cup=b.dataset.cup;renderCup()}});
 /* ---- Jeux : quiz ---- */
@@ -1753,7 +1756,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 </script>
 <script>
 /* Mise à jour automatique (appli sur l'écran d'accueil) */
-var APPV="2026-12-16.53";
+var APPV="2026-12-20.54";
 (function(){let busy=false,last=0;async function chk(){const now=Date.now();if(busy||now-last<30000||!/^https?:/.test(location.protocol))return;busy=true;last=now;
  try{const r=await fetch(location.pathname+"?v="+now,{cache:"no-store"});const t=await r.text();const m=t.match(/var APPV="([^"]+)"/);
   if(m&&m[1]!==APPV){let k=0;try{k=+sessionStorage.getItem("fmreload")||0}catch(e){}if(now-k>60000){try{sessionStorage.setItem("fmreload",now)}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash)}}}catch(e){}finally{busy=false}}
