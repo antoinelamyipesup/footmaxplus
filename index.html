@@ -365,6 +365,7 @@ details.trd p{margin:8px 0 2px;font-size:15px;background:var(--card);border-radi
 @media(prefers-reduced-motion:no-preference){.cdfconf i{animation:cdffall 2.6s ease-in forwards}@keyframes cdffall{to{transform:translateY(110vh) rotate(720deg)}}}
 .cdfpromo{background:linear-gradient(120deg,#1446c4,#0a2a7a 55%,#e0262f)!important}
 @media(max-width:520px){.cdfhero h2{font-size:32px}.cdftro{width:70px;height:84px}.cdftree{grid-auto-columns:200px;gap:20px}}
+.fmvg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fmvg figure{margin:0}.fmvg figcaption{font-weight:800;text-align:center;margin-top:4px}
 </style>
 <script>try{var t=localStorage.getItem("fmtheme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -482,7 +483,7 @@ details.trd p{margin:8px 0 2px;font-size:15px;background:var(--card);border-radi
    <p class="note">Source : <a href="https://www.footmercato.net/france/ligue-1/2026-2027/tableau" target="_blank" rel="noopener">Foot Mercato</a> (top 10), <a href="https://morning-foot.com/transferts-ligue-1-2026-officiels-2/" target="_blank" rel="noopener">Morning Foot</a> (liste par club, mise à jour le 7 juillet 2026 : les montants peuvent varier selon les sites) et <a href="https://www.maxifoot.fr/mercato/transfert-etranger.php" target="_blank" rel="noopener">Maxifoot</a> (gros transferts étrangers).</p></div>
   <div class="more"><h3>Rumeurs</h3><p style="margin:0 0 8px">Ce ne sont <b>pas</b> des transferts faits : juste ce que disent les journaux. Le mercato d'hiver ouvre en janvier.</p><div id="mrum"></div></div>
   <h3 class="sec" style="margin-top:28px">Vidéos</h3>
-  <div class="more" style="margin-top:0"><h3>🎬 La vidéo officielle Foot Max +</h3><video class="fmv" src="video/foot-max-video.mp4?v=4" poster="video/affiche.jpg" controls playsinline preload="none"></video></div>
+  <div class="more" style="margin-top:0"><h3>🎬 Toutes les vidéos Foot Max +</h3><div class="fmvg"><figure><video class="fmv" src="video/foot-max-video.mp4?v=4" poster="video/affiche.jpg" controls playsinline preload="none"></video><figcaption>La vidéo officielle</figcaption></figure><figure><video class="fmv" src="video/1-cartes-max.mp4" poster="video/1-cartes-max.jpg" controls playsinline preload="none"></video><figcaption>Cartes Max</figcaption></figure><figure><video class="fmv" src="video/2-quiz-foot.mp4" poster="video/2-quiz-foot.jpg" controls playsinline preload="none"></video><figcaption>Quiz foot</figcaption></figure><figure><video class="fmv" src="video/3-tout-le-foot.mp4" poster="video/3-tout-le-foot.jpg" controls playsinline preload="none"></video><figcaption>Tout le foot</figcaption></figure></div></div>
   <div class="more" style="margin-top:14px"><h3>⚽ Résumés de la 14e journée de Ligue 1</h3><p style="margin:0 0 8px">Les vrais résumés officiels de la Ligue 1, match par match. Touche une vidéo pour la lancer. Tu les retrouves aussi en ouvrant le match sur la page du club.</p><div id="vresum"></div></div>
   <div class="more" style="margin-top:14px"><h3>Vidéos Ligue 1+ sur X</h3><p style="margin:0 0 8px">Vidéos officielles du compte X @ligue1plus. Tu les retrouves aussi en ouvrant le match sur la page du club.</p><div id="vids"></div></div>
   <h3 class="sec" style="margin-top:28px">Résumés</h3>
@@ -1763,7 +1764,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 </script>
 <script>
 /* Mise à jour automatique (appli sur l'écran d'accueil) */
-var APPV="2026-12-20.55";
+var APPV="2026-12-20.56";
 /* les boutons ronds (thème, son) se poussent quand on fait défiler, puis reviennent */
 (()=>{let t=0,y=scrollY;addEventListener("scroll",()=>{if(Math.abs(scrollY-y)<8)return;y=scrollY;document.body.classList.add("fabh");clearTimeout(t);t=setTimeout(()=>document.body.classList.remove("fabh"),800)},{passive:true})})();
 (function(){let busy=false,last=0;async function chk(){const now=Date.now();if(busy||now-last<30000||!/^https?:/.test(location.protocol))return;busy=true;last=now;
