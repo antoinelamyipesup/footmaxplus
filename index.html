@@ -39,6 +39,7 @@ nav{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;m
 nav a{color:#fff;text-decoration:none;font-weight:600;padding:10px 14px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
 nav a.on{background:#fff;color:#0b6b3f}
 .res.A{background:var(--card);color:var(--soft);border:2px dashed var(--line)}.mrow{display:flex;gap:12px;align-items:center}.mrow.cup{border-left:5px solid var(--sun,#ffd400)}.bil{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.bil span{background:var(--pitch2);border-radius:10px;padding:6px 10px;font-size:14px}.bil b{font-size:17px}.mtbl{max-width:520px}.tcl{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.tcl button{display:flex;align-items:center;gap:8px;text-align:left;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:inherit;font-weight:700;cursor:pointer;min-height:48px}.tcl button.fra{grid-column:1/-1;background:#0a2a6b;color:#fff;border:0;font-size:18px}.pico{display:none}.vid{margin:10px 0 18px}.vid b{display:block;margin-bottom:6px}.vid .twitter-tweet{margin:0 auto}#snd{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;width:52px;height:52px;border-radius:50%;border:0;background:var(--pitch);color:#fff;font-size:24px;box-shadow:0 4px 14px #0004;cursor:pointer}#mus{position:fixed;right:14px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:30;width:min(300px,calc(100vw - 28px));background:#111;border-radius:12px;overflow:hidden;box-shadow:0 6px 20px #0006}#mus iframe{width:100%;aspect-ratio:16/9;border:0;display:block}.mh{display:flex;justify-content:space-between;align-items:center;color:#fff;padding:6px 6px 6px 12px;font-size:14px}.mh button{background:none;border:0;color:#fff;font-size:18px;min-width:40px;min-height:36px;cursor:pointer}.bdg{font-style:normal;font-size:11px;font-weight:700;text-transform:uppercase;border-radius:5px;padding:1px 6px;margin-left:4px;vertical-align:2px}.bdg.off{background:#1d8a55;color:#fff}.mbtn{margin-top:10px;width:100%;padding:12px;border-radius:12px;border:2px solid var(--pitch);background:var(--card);color:var(--pt);font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+@media (max-width:389px){header nav a{padding:10px 2px;gap:3px}}
 @media (max-width:430px){nav{gap:0}nav a{padding:10px 3.5px;font-size:13px}nav .ptx{display:none}nav .pico{display:inline}header .wrap{padding-inline:max(12px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-right,0px))}nav .count{min-width:18px}}
 .count{background:var(--acc);color:#fff;border-radius:99px;font-size:13px;padding:0 7px;line-height:20px}
 .demo{background:var(--hl);color:#2a2100;font-size:14px;text-align:center;padding:6px 12px}
@@ -86,7 +87,7 @@ section{padding-block:36px}
 .cocab{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}.cocab h3{margin:0 0 8px;font-size:21px}.cocab p{margin:0 0 12px}.cocab small{display:block;margin-top:10px;color:var(--soft)}
 .amts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}.amt{font:inherit;background:var(--bg,#fff);color:inherit;border:2px solid var(--line);border-radius:14px;padding:12px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:72px}.amt b{font-size:26px}.amt span{font-size:14px;color:var(--soft)}.amt.on{border-color:#ffd400;background:#ffd40026;box-shadow:0 0 0 2px #ffd400}.cocago{font:inherit;font-weight:800;font-size:20px;background:#ffd400;color:#1a1a1a;border:0;border-radius:12px;padding:14px 18px;min-height:52px;cursor:pointer;width:100%}.dpage h2{margin:0 0 8px}
 .cocabtn{font:inherit;font-weight:800;font-size:18px;background:#ffd400;color:#1a1a1a;border:0;border-radius:12px;padding:12px 18px;min-height:48px;cursor:pointer}
-.shbtn{font:inherit;font-weight:800;background:var(--pitch);color:#fff;border:0;border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer}.shf{margin:0 0 10px}
+.shbtn{font:inherit;font-weight:800;background:var(--pitch);color:#fff;border:0;border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer}.shf{margin:0 0 10px}footer .shbtn{background:#fff;color:var(--pitch)}
 .shmsg{flex-basis:100%;font-weight:700;color:var(--pt)}
 .xs.xdr{touch-action:none;cursor:grab}.xghost{position:fixed;z-index:50;pointer-events:none;opacity:.95;transition:none;filter:drop-shadow(0 8px 14px #0008)}.xs.xfrom{opacity:.35}.xs.xto{outline:3px dashed var(--hl,#ffd400);outline-offset:2px;border-radius:12px}
 .chsep{flex-basis:100%;font-weight:700;margin-top:6px;color:var(--ink)}
@@ -135,7 +136,7 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;pad
 .empty{text-align:center;padding:40px 0;color:var(--soft)}
 /* players */
 .search{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-.search input{flex:1 1 240px}
+.search input{flex:1 1 240px}.search label input{flex:none}
 .plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .pl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;color:var(--ink);min-height:auto}
 .pl.on{border-color:var(--pt);box-shadow:0 0 0 2px var(--pitch)}
@@ -217,6 +218,7 @@ footer b{color:#fff}
 .ff{background:var(--pitch2);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:12px 0}.ff summary{font-weight:700;font-size:18px;cursor:pointer}.ff label{display:block;margin-top:10px;font-weight:600}
 .ff h4{margin:16px 0 6px}.ffm{margin:6px 0}.ffm em{font-style:normal;background:var(--pitch);color:#fff;border-radius:6px;padding:1px 7px;margin:0 4px}
 #thm{position:fixed;right:18px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:30;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;box-shadow:0 4px 14px #0003;cursor:pointer}
+#snd,#thm{transition:transform .25s,opacity .25s}body.fabh #snd,body.fabh #thm{transform:translateX(90px);opacity:0;pointer-events:none}
 #thmt{position:fixed;right:72px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:30;background:#000c;color:#fff;padding:7px 12px;border-radius:10px;font-size:14px}
 .mdj,.jds,.savais,.vote{background:var(--pitch2);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:14px}
 .mdj h3,.jds h3,.vote h3{margin:0 0 10px;font-size:21px}
@@ -306,7 +308,7 @@ details.trd p{margin:8px 0 2px;font-size:15px;background:var(--card);border-radi
 @media(prefers-reduced-motion:no-preference){.cdftro{animation:cdfwob 3s ease-in-out infinite}.cdfshine{animation:cdfsh 2.6s linear infinite}
  @keyframes cdfwob{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-6px)}}
  @keyframes cdfsh{0%{transform:translateX(-60px)}60%,100%{transform:translateX(90px)}}}
-.cdfcd{display:inline-flex;gap:8px;align-items:center;margin-top:10px;background:#000a;border:2px solid #ffd400;border-radius:999px;padding:6px 14px;font-weight:800;text-shadow:none}
+.cdfcd{display:inline-block;line-height:1.35;margin-top:10px;background:#000a;border:2px solid #ffd400;border-radius:999px;padding:6px 14px;font-weight:800;text-shadow:none}
 .cdfcd b{color:#ffd400;font-size:20px}
 .cdfroad{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 14px;scrollbar-width:thin}
 .cdfst{flex:none;scroll-snap-align:start;width:118px;text-align:center;position:relative;padding-top:4px}
@@ -1173,8 +1175,10 @@ $("#jgch").addEventListener("click",e=>{const b=e.target.closest("[data-jg]");if
 
 /* ---- Comparateur de joueurs ---- */
 var cmpOn=false,cmpB=null;
-function formeN(p){const gk=p.pos=="Gardien",l1=CLUBS[p.ci][4]==1,sq=PL.filter(x=>x.sq==p.sq),mx=Math.max(...sq.map(x=>x.m||0));
- const grp=PL.filter(x=>x.real==2&&x.pos==p.pos&&x.m>0&&(l1?CLUBS[x.ci][4]==1:CLUBS[x.ci][4]!=1));if(!p.m||grp.length<=4||!mx)return null;
+const FMN=new Map(),FSQ=new Map(),FGRP=new Map();
+function formeN(p){if(FMN.has(p))return FMN.get(p);const r=formeN0(p);FMN.set(p,r);return r}
+function formeN0(p){const gk=p.pos=="Gardien",l1=CLUBS[p.ci][4]==1,mx=FSQ.has(p.sq)?FSQ.get(p.sq):(FSQ.set(p.sq,Math.max(0,...PL.filter(x=>x.sq==p.sq).map(x=>x.m||0))),FSQ.get(p.sq));
+ const gk2=p.pos+"|"+l1;if(!FGRP.has(gk2))FGRP.set(gk2,PL.filter(x=>x.real==2&&x.pos==p.pos&&x.m>0&&(l1?CLUBS[x.ci][4]==1:CLUBS[x.ci][4]!=1)));const grp=FGRP.get(gk2);if(!p.m||grp.length<=4||!mx)return null;
  const v=x=>gk?x.arr/x.m:(x.b+x.pd)/x.m,me=v(p),pct=grp.filter(x=>v(x)<me).length/grp.length;return Math.round((7*pct+3*Math.min(p.m/mx,1))*10)/10}
 function renderCmp(){const el=$("#cmpz"),a=sel!=null?PL[sel]:null;
  if(!cmpOn||!a||a.real!=2){el.innerHTML="";return}
@@ -1530,11 +1534,14 @@ function sGo(a){const[t,v,x]=a.split("|");$("#srch").hidden=true;document.body.s
 function sRun(){const q=nz($("#sq").value),el=$("#sres");if(q.length<2){el.innerHTML=`<p class="note">Tape au moins 2 lettres. Exemples : Mbappé, Lens, Vélodrome, Brésil.</p>`;return}
  const has=n=>nz(n).includes(q),out=[],seen=new Set();
  const pl=PL.map((p,i)=>[p,i]).filter(([p])=>has(p.n)).sort((a,b)=>{const w=p=>nz(p.n).split(" ").some(x=>x==q)?0:nz(p.n).split(" ").some(x=>x.startsWith(q))?1:2;return w(a[0])-w(b[0])||(b[0].m||0)-(a[0].m||0)});
- if(pl.length)out.push(`<h4>Joueurs (${pl.length})</h4>`+pl.slice(0,8).map(([p,i])=>`<button class="sr" data-s="p|${i}"><span class="av kv">${kit(p)}</span><span><b>${esc(p.n)}</b><small>${p.pos} · ${esc(p.club)}</small></span></button>`).join("")+(pl.length>8?`<p class="note">Et ${pl.length-8} autres : précise ta recherche.</p>`:""));
+ const plB=[];if(pl.length)plB.push(`<h4>Joueurs (${pl.length})</h4>`+pl.slice(0,8).map(([p,i])=>`<button class="sr" data-s="p|${i}"><span class="av kv">${kit(p)}</span><span><b>${esc(p.n)}</b><small>${p.pos} · ${esc(p.club)}</small></span></button>`).join("")+(pl.length>8?`<p class="note">Et ${pl.length-8} autres : précise ta recherche.</p>`:""));
  const cl=[];for(const c of CLUBS)if(clubHit(q,c[1],c[0])){seen.add(nz(c[1]));cl.push([clubScore(q,c[1],c[0]),`<button class="sr" data-s="${c[4]?"h|club-"+c[0]:lgOf(c[1])?"h|t-"+lgOf(c[1]):"q|"+c[0]}">${crest(c[1],c[2],c[0])}<span><b>${esc(c[1])}</b><small>${c[4]?"Ligue 1 · voir ses matchs":lgOf(c[1])?(LG[lgOf(c[1]).split("-")[0]].n+" · matchs et effectif"):"Ligue des champions · voir l'effectif"}</small></span></button>`])}
  for(const k in LG)LG[k].t.forEach((n,i)=>{if(clubHit(q,n)&&!seen.has(nz(n))){seen.add(nz(n));cl.push([clubScore(q,n),`<button class="sr" data-s="h|t-${k}-${i}">${crest(n)}<span><b>${esc(n)}</b><small>${esc(LG[k].n)}</small></span></button>`])}});
  for(const k in RANK)if(RANK[k].w)RANK[k].rows.forEach(r=>{if(clubHit(q,r[0])&&!seen.has(nz(r[0]))){seen.add(nz(r[0]));cl.push([clubScore(q,r[0]),`<button class="sr" data-s="r|${k}|${esc(r[0])}">${crest(r[0])}<span><b>${esc(r[0])}</b><small>Championnat : ${RANK[k].t} · voir le classement</small></span></button>`])}});
- cl.sort((a,b)=>a[0]-b[0]);if(cl.length)out.push(`<h4>Clubs (${cl.length})</h4>`+cl.slice(0,10).map(x=>x[1]).join(""));
+ cl.sort((a,b)=>a[0]-b[0]);const clB=cl.length?`<h4>Clubs (${cl.length})</h4>`+cl.slice(0,10).map(x=>x[1]).join(""):"";
+ /* un club dont un mot est exactement la recherche passe avant les joueurs qui la contiennent seulement (ex. « lens » : RC Lens avant Carlens) */
+ const wEq=n=>nz(n).split(" ").some(x=>x==q),clFirst=cl.length&&!pl.some(([p])=>wEq(p.n))&&(CLUBS.some(c=>(wEq(c[1])||nz(c[0])==q))||Object.values(LG).some(l=>l.t.some(wEq)));
+ (clFirst?[clB,...plB]:[...plB,clB]).forEach(x=>{if(x)out.push(x)});
  const st=Object.keys(STADE).filter(k=>CL(k)&&(has(STADE[k][0])||has(STADE[k][1])));
  if(st.length)out.push(`<h4>Stades (${st.length})</h4>`+st.slice(0,6).map(k=>`<button class="sr" data-s="h|club-${k}"><span class="sic">🏟️</span><span><b>${esc(STADE[k][0])}</b><small>${esc(STADE[k][1])} · ${esc(CL(k)[1])} · ${STADE[k][2]} places</small></span></button>`).join(""));
  const se=FIFA.rows.map((r,i)=>[r,i]).filter(([r])=>has(r[0]));
@@ -1593,21 +1600,21 @@ const CDF_T={};
 /* Tours : 32es = tirage réel du 30 novembre 2026. Match : [domicile, extérieur, jour, score ("2-1", "1-1 (4-3 tab)") ou "", vainqueur 0/1 ou -1, info] */
 const CDF={rounds:[
  {k:"32es",t:"32es de finale",d:"18-20 déc.",m:[
-  ["Limonest","Annecy","sam. 19"],["Endoume","Bourg-en-Bresse","dim. 20"],["Riviera FC","Monaco","dim. 20"],["Montpellier","La Tamponnaise","sam. 19","","","Le club de La Réunion a fait 9 000 km pour venir jouer en métropole !"],
-  ["St-Paul-en-Jarez","Troyes","sam. 19","","","Saint-Paul-en-Jarez (R3) est le plus petit club encore en course."],["St-Pryvé St-Hilaire","Orléans","sam. 19"],["Castanet","OM","dim. 20","","","Match joué au Stadium de Toulouse."],["Nice","Toulouse","ven. 18","","","Le seul match entre deux clubs de Ligue 1. Nice était finaliste l'an dernier."],
-  ["Cosne","Auxerre","sam. 19"],["Pontarlier","Saint-Étienne","ven. 18"],["Nîmes","Cannes","ven. 18"],["Châteaubriant","Brest","sam. 19"],
-  ["Lannion","Le Mans","sam. 19","","","Lannion a déjà sorti deux clubs de Ligue 2 : Guingamp et Laval !"],["Clermont","Red Star","ven. 18"],["Bressuire","Anglet","dim. 20"],["Bayonne","Angers","ven. 18"],
-  ["Sablé","Rennes","dim. 20"],["Versailles","Nantes","ven. 18","","","Match joué au stade Charléty, à Paris."],["Stade Bordelais","Lorient","ven. 18"],["Fleury","Concarneau","dim. 20"],
-  ["Milizac","PSG","sam. 19","","","Match joué à Brest, au stade Francis-Le Blé."],["Thaon","Quevilly Rouen","sam. 19"],["Reipertswiller","Lens","dim. 20","","","Lens est le tenant du titre !"],["Chambly","Épinal","sam. 19"],
-  ["Saint-Omer","Besançon","dim. 20","","","Saint-Omer (R1) a éliminé Caen (L3) au tour d'avant, avec un but à la toute fin du match."],["Reims","Rouen","ven. 18"],["Lyon","Nancy","dim. 20"],["Racing CF","Le Havre","sam. 19"],
-  ["Les Ulis","St-Ouen-l'Aumône","sam. 19"],["Valenciennes","Lille","dim. 20"],["Oberlauterbach","Strasbourg","ven. 18","","","Oberlauterbach est un petit village d'Alsace, et Strasbourg le grand club de la région."],["Paris FC","Sochaux","dim. 20"]]},
+  ["Limonest","Annecy","sam. 19","1-1 (2-4 tab)",1],["Endoume","Bourg-en-Bresse","dim. 20","1-0",0],["Riviera FC","Monaco","dim. 20","0-6",1],["Montpellier","La Tamponnaise","sam. 19","4-2",0,"Le club de La Réunion a fait 9 000 km pour venir jouer en métropole !"],
+  ["St-Paul-en-Jarez","Troyes","sam. 19","0-7",1,"Saint-Paul-en-Jarez (R3) est le plus petit club encore en course."],["St-Pryvé St-Hilaire","Orléans","sam. 19","1-1 (3-1 tab)",0],["Castanet","OM","dim. 20","0-5",1,"Match joué au Stadium de Toulouse."],["Nice","Toulouse","ven. 18","3-1",0,"Le seul match entre deux clubs de Ligue 1. Nice était finaliste l'an dernier."],
+  ["Cosne","Auxerre","sam. 19","0-0 (4-5 tab)",1],["Pontarlier","Saint-Étienne","ven. 18","1-2",1],["Nîmes","Cannes","ven. 18","1-1 (8-7 tab)",0],["Châteaubriant","Brest","sam. 19","0-1",1],
+  ["Lannion","Le Mans","sam. 19","0-2",1,"Lannion a déjà sorti deux clubs de Ligue 2 : Guingamp et Laval !"],["Clermont","Red Star","ven. 18","6-1",0],["Bressuire","Anglet","dim. 20","3-2",0],["Bayonne","Angers","ven. 18","3-0",0],
+  ["Sablé","Rennes","dim. 20","0-6",1],["Versailles","Nantes","ven. 18","3-0",0,"Match joué au stade Charléty, à Paris."],["Stade Bordelais","Lorient","ven. 18","1-5",1],["Fleury","Concarneau","dim. 20","1-2",1],
+  ["Milizac","PSG","sam. 19","0-6",1,"Match joué à Brest, au stade Francis-Le Blé."],["Thaon","Quevilly Rouen","sam. 19","2-1",0],["Reipertswiller","Lens","dim. 20","","","Lens est le tenant du titre !"],["Chambly","Épinal","sam. 19","4-0",0],
+  ["Saint-Omer","Besançon","dim. 20","1-3",1,"Saint-Omer (R1) a éliminé Caen (L3) au tour d'avant, avec un but à la toute fin du match."],["Reims","Rouen","ven. 18","2-2 (5-3 tab)",0],["Lyon","Nancy","dim. 20","2-2 (4-1 tab)",0],["Racing CF","Le Havre","sam. 19","1-2",1],
+  ["Les Ulis","St-Ouen-l'Aumône","sam. 19","1-0",0],["Valenciennes","Lille","dim. 20","1-3",1],["Oberlauterbach","Strasbourg","ven. 18","0-8",1,"Oberlauterbach est un petit village d'Alsace, et Strasbourg le grand club de la région."],["Paris FC","Sochaux","dim. 20","2-3",1]]},
  {k:"16es",t:"16es de finale",d:"9-10 janv.",draw:"Tirage au sort le dimanche 20 décembre au soir",m:[]},
  {k:"8es",t:"8es de finale",d:"début févr.",m:[]},
  {k:"Quarts",t:"Quarts de finale",d:"début mars",m:[]},
  {k:"Demies",t:"Demi-finales",d:"21 avril",m:[]},
  {k:"Finale",t:"Finale",d:"15 mai 2027",m:[]}]};
 const CDF_ROAD=[["⚽","1er au 6e tour","août à octobre","des milliers de clubs",1],["7️⃣","7e tour","12-15 nov.","",1],["8️⃣","8e tour","27-29 nov.","",1],["🔥","32es","18-20 déc.","64 équipes",0,"2026-12-18","2026-12-20"],["🎲","16es","9-10 janv.","32 équipes",0,"2027-01-09","2027-01-10"],["⚔️","8es","début févr.","16 équipes",0,"2027-02-02","2027-02-04"],["💪","Quarts","début mars","8 équipes",0,"2027-03-02","2027-03-04"],["🔥","Demies","21 avril","4 équipes",0,"2027-04-20","2027-04-22"],["🏆","Finale","15 mai 2027","Stade de France",0,"2027-05-15","2027-05-15"]];
-const CDF_EX=[["Lannion (N2)","a sorti Guingamp (L2) au 7e tour puis Laval (L2) au 8e tour, les deux fois aux tirs au but !","2 clubs de Ligue 2 éliminés"],["Saint-Omer (R1) 1-0 Caen (L3)","Un club amateur bat un club pro grâce à un but à la dernière minute.","8e tour · 27 nov."],["Saint-Dié (R1) élimine Metz (L2)","Metz, 6e de Ligue 2, tombe contre un club régional.","7e tour"],["Nîmes (N1) 1-0 Grenoble (L2)","Grenoble, club de Ligue 2, est éliminé.","8e tour · 28 nov."],["Castanet (N2) bat Pau (L2)","0-0, puis 4 tirs au but à 3. Au tour suivant, Castanet reçoit l'OM !","8e tour · 28 nov."],["Châteaubriant (N1) bat La Roche-sur-Yon (L3)","Le leader de Ligue 3 tombe aux tirs au but (0-0, 5-4).","8e tour · 28 nov."],["Épinal (N1) 2-0 Amiens (L3)","Encore un club pro qui tombe.","8e tour · 28 nov."],["Saint-Ouen-l'Aumône (N2) élimine Boulogne (L2)","Un club de Ligue 2 de moins.","7e tour"]];
+const CDF_EX=[["Bayonne (N1) 3-0 Angers (L1)","Un club de 4e division écrase un club de Ligue 1 !","32es · ven. 18 déc."],["Sochaux (L2) gagne 3-2 au Paris FC (L1)","Le club de Ligue 2 sort un club de Ligue 1, chez lui à Paris.","32es · dim. 20 déc."],["Endoume (R1) 1-0 Bourg-en-Bresse (L3)","Le petit club de Marseille élimine un club pro.","32es · dim. 20 déc."],["Versailles (L3) 3-0 Nantes (L2)","Nantes, descendu en Ligue 2, tombe encore.","32es · ven. 18 déc."],["Bressuire (R1) et Les Ulis (R1)","Deux clubs régionaux, de la 6e division, sont en 16es de finale !","32es · 19-20 déc."],["Lannion (N2)","a sorti Guingamp (L2) au 7e tour puis Laval (L2) au 8e tour, les deux fois aux tirs au but !","2 clubs de Ligue 2 éliminés"],["Saint-Omer (R1) 1-0 Caen (L3)","Un club amateur bat un club pro grâce à un but à la dernière minute.","8e tour · 27 nov."],["Saint-Dié (R1) élimine Metz (L2)","Metz, 6e de Ligue 2, tombe contre un club régional.","7e tour"],["Nîmes (N1) 1-0 Grenoble (L2)","Grenoble, club de Ligue 2, est éliminé.","8e tour · 28 nov."],["Castanet (N2) bat Pau (L2)","0-0, puis 4 tirs au but à 3. Au tour suivant, Castanet reçoit l'OM !","8e tour · 28 nov."],["Châteaubriant (N1) bat La Roche-sur-Yon (L3)","Le leader de Ligue 3 tombe aux tirs au but (0-0, 5-4).","8e tour · 28 nov."],["Épinal (N1) 2-0 Amiens (L3)","Encore un club pro qui tombe.","8e tour · 28 nov."],["Saint-Ouen-l'Aumône (N2) élimine Boulogne (L2)","Un club de Ligue 2 de moins.","7e tour"]];
 let CDFM="vrai",CDFF="tous",CDFC=0;
 const cdfLv=n=>CDF_LV[CDF_T[n][2]];
 const cdfCrest=n=>{const t=CDF_T[n];return crest(t[1],t[3]?null:cdfCol(n),t[3]||null)};
@@ -1756,7 +1763,9 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 </script>
 <script>
 /* Mise à jour automatique (appli sur l'écran d'accueil) */
-var APPV="2026-12-20.54";
+var APPV="2026-12-20.55";
+/* les boutons ronds (thème, son) se poussent quand on fait défiler, puis reviennent */
+(()=>{let t=0,y=scrollY;addEventListener("scroll",()=>{if(Math.abs(scrollY-y)<8)return;y=scrollY;document.body.classList.add("fabh");clearTimeout(t);t=setTimeout(()=>document.body.classList.remove("fabh"),800)},{passive:true})})();
 (function(){let busy=false,last=0;async function chk(){const now=Date.now();if(busy||now-last<30000||!/^https?:/.test(location.protocol))return;busy=true;last=now;
  try{const r=await fetch(location.pathname+"?v="+now,{cache:"no-store"});const t=await r.text();const m=t.match(/var APPV="([^"]+)"/);
   if(m&&m[1]!==APPV){let k=0;try{k=+sessionStorage.getItem("fmreload")||0}catch(e){}if(now-k>60000){try{sessionStorage.setItem("fmreload",now)}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash)}}}catch(e){}finally{busy=false}}
