@@ -972,7 +972,7 @@ const XV=[["OL","OM","L'ouverture du score d'Amine Gouiri, au plus près de l'ac
 ["AJA","TFC","Les retrouvailles de Mexès, Cissé et Guy Roux","2131469094486524065"]];
 /* dans Actu > Vidéos : les posts rangés match par match */
 const xvGroups=()=>{const g=[];XV.forEach(v=>{let e=g.find(x=>x[0]==v[0]&&x[1]==v[1]);if(!e){e=[v[0],v[1],[]];g.push(e)}e[2].push(v)});const nm=c=>{const k=CLUBS.find(x=>x[0]==c);return k?k[1]:c};return g.map(e=>`<h4 class="xvh">${esc(nm(e[0]))} – ${esc(nm(e[1]))}</h4>`+xvHTML(e[2],false)).join("")};
-const xvHTML=(l,lazy)=>l.map(v=>`<div class="yt"><b>${esc(v[2])}</b><iframe class="xf" ${lazy?"data-src":"loading=\"lazy\" src"}="https://platform.twitter.com/embed/Tweet.html?id=${v[3]}&dnt=true&lang=fr&theme=light&hideThread=true" title="${esc(v[2])}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe><button class="xbtn xgo" type="button" data-x="${v[3]}">▶ Voir la vidéo sur X</button></div>`).join("");
+const xvHTML=(l,lazy)=>l.map(v=>`<div class="yt"><b>${esc(v[2])}</b><iframe class="xf" ${lazy?"data-src":"loading=\"lazy\" src"}="https://platform.twitter.com/embed/Tweet.html?id=${v[3]}&dnt=true&lang=fr&theme=light&hideThread=true" title="${esc(v[2])}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe></div>`).join("");
 function l1vid(x){const yt=VIDS.filter(v=>v[0]==x.h&&v[1]==x.a),xv=XV.filter(v=>v[0]==x.h&&v[1]==x.a);
  if(!yt.length&&!xv.length)return `<div class="mvid"><b>🎬 Vidéos</b><small>Pas encore de vidéo officielle intégrable pour ce match.</small></div>`;
  return `<div class="mvid"><b>🎬 Vidéos</b>${yt.length?vidHTML(yt):""}${xvHTML(xv,true)}</div>`}
@@ -1983,7 +1983,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 </script>
 <script>
 /* Mise à jour automatique (appli sur l'écran d'accueil) */
-var APPV="2026-12-21.5";
+var APPV="2026-12-21.6";
 /* les boutons ronds (thème, son) se poussent quand on fait défiler, puis reviennent */
 (()=>{let t=0,y=scrollY;addEventListener("scroll",()=>{if(Math.abs(scrollY-y)<8)return;y=scrollY;document.body.classList.add("fabh");clearTimeout(t);t=setTimeout(()=>document.body.classList.remove("fabh"),800)},{passive:true})})();
 (function(){let busy=false,last=0;async function chk(){const now=Date.now();if(busy||now-last<30000||!/^https?:/.test(location.protocol))return;busy=true;last=now;
