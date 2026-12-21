@@ -406,13 +406,23 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 #v-plus .cocab{margin-bottom:14px}
 .une{display:grid;gap:10px}.une a{display:block;text-decoration:none;color:var(--ink);background:var(--pitch2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.une a small{display:block;color:var(--soft)}.une a b{display:block;font-size:17px}
 #jgch{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px}#jgch::-webkit-scrollbar{display:none}#jgch .chip{flex:none;white-space:nowrap}
+
+/* haut de page compact (21/12) : plus de contenu visible sans défiler */
+header .wrap{min-height:52px;gap:8px}header .brand{font-size:24px}header .blogo{width:30px;height:30px}
+#cocah{background:#ffd400;border-color:#ffd400;color:#111;font-size:20px;min-width:44px}
+.pband{margin-bottom:6px}.pband .wrap{padding-block:12px 14px}.pband h2{font-size:28px}.pband::after{height:4px}
+.subnav{margin:8px 0 12px}
+@media (max-width:700px){.pband p{display:none}#v-club .pband p{display:block;font-size:14px;margin-top:2px}
+ .cdfhero{padding:12px 0 10px}.cdfhero h2{font-size:26px}.cdfhero p{font-size:14px;margin:2px 0}.cdftro{width:52px;height:auto}.cdfcd{margin-top:6px;padding:4px 12px;font-size:14px}.cdfcd b{font-size:17px}}
+#v-resumes [data-sub]>h3.sec:first-child{display:none}
 </style>
 <script>try{var t=localStorage.getItem("fmtheme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <header><div class="wrap">
  <a class="brand" href="#accueil"><svg class="blogo" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="hdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14935a"/><stop offset="1" stop-color="#0b6b3f"/></linearGradient><clipPath id="hdc"><circle cx="46" cy="56" r="27"/></clipPath></defs><rect width="100" height="100" rx="22" fill="url(#hdg)"/><g stroke="#ffd400" stroke-width="4.5" stroke-linecap="round"><line x1="6" y1="44" x2="15" y2="44"/><line x1="4" y1="56" x2="16" y2="56"/><line x1="6" y1="68" x2="15" y2="68"/></g><circle cx="46" cy="56" r="27" fill="#fff"/><g clip-path="url(#hdc)" fill="#0b3d26" stroke="#0b3d26" stroke-width="2"><polygon points="46.0,46.5 55.0,53.1 51.6,63.7 40.4,63.7 37.0,53.1"/><line x1="46.0" y1="46.5" x2="46.0" y2="33.7"/><line x1="55.0" y1="53.1" x2="67.2" y2="49.1"/><line x1="51.6" y1="63.7" x2="59.1" y2="74.1"/><line x1="40.4" y1="63.7" x2="32.9" y2="74.1"/><line x1="37.0" y1="53.1" x2="24.8" y2="49.1"/><polygon points="46.0,36.4 39.8,31.9 42.2,24.6 49.8,24.6 52.2,31.9"/><polygon points="64.7,49.9 67.0,42.7 74.7,42.7 77.0,49.9 70.8,54.4"/><polygon points="57.5,71.9 65.2,71.9 67.5,79.1 61.4,83.6 55.2,79.1"/><polygon points="34.5,71.9 36.8,79.1 30.6,83.6 24.5,79.1 26.8,71.9"/><polygon points="27.3,49.9 21.2,54.4 15.0,49.9 17.3,42.7 25.0,42.7"/></g><circle cx="46" cy="56" r="27" fill="none" stroke="#0b3d26" stroke-width="2.5"/><circle cx="76" cy="25" r="17" fill="#ffd400" stroke="#0b6b3f" stroke-width="3.5"/><path d="M76 15.5v19M66.5 25h19" stroke="#d02818" stroke-width="6" stroke-linecap="round"/></svg>FOOT MAX <b>+</b></a>
- <button id="sbtn" class="lang" aria-label="Rechercher">🔍</button>
+ <button id="sbtn" class="lang" aria-label="Rechercher" hidden>🔍</button>
+ <button id="cocah" class="lang" type="button" aria-label="Payez-moi un coca" title="Payez-moi un coca">🥤</button>
  <a id="plusb" class="lang" href="#plus" aria-label="Plus : réglages, partage, vidéo">☰</a>
  <button id="lang" class="lang" hidden>EN</button><span id="count" hidden>0</span>
  <nav class="tabbar" aria-label="Menu principal">
@@ -1961,7 +1971,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 </script>
 <script>
 /* Mise à jour automatique (appli sur l'écran d'accueil) */
-var APPV="2026-12-21.1";
+var APPV="2026-12-21.2";
 /* les boutons ronds (thème, son) se poussent quand on fait défiler, puis reviennent */
 (()=>{let t=0,y=scrollY;addEventListener("scroll",()=>{if(Math.abs(scrollY-y)<8)return;y=scrollY;document.body.classList.add("fabh");clearTimeout(t);t=setTimeout(()=>document.body.classList.remove("fabh"),800)},{passive:true})})();
 (function(){let busy=false,last=0;async function chk(){const now=Date.now();if(busy||now-last<30000||!/^https?:/.test(location.protocol))return;busy=true;last=now;
