@@ -176,7 +176,7 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;pad
 .fgo{display:block;margin-top:10px;font-weight:700;color:var(--pt)}.favb{display:block;width:100%;margin:0 0 16px;padding:12px;border-radius:12px;border:2px solid var(--hl);background:var(--card);color:var(--ink);font-weight:700}.favb.on{background:var(--hl);color:#2a2100}
 .tcl .favc{border-color:var(--hl)!important;box-shadow:0 0 0 2px var(--hl) inset}tr.favr td{background:color-mix(in srgb,var(--hl) 30%,transparent)}
 .scr{width:100%;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;font:inherit;color:inherit;cursor:pointer}.scr em{margin-left:auto;font-style:normal;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:24px;color:var(--pt)}.scr.me{background:color-mix(in srgb,var(--hl) 25%,transparent)}
-.yt{margin-top:10px}.yt b{display:block;font-size:18px;margin-bottom:6px}.ytf{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}.ytf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.ytp{display:block;width:100%;border:0;padding:0;cursor:pointer}.ytp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ytplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:#d02818;color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px #0007}.yt small{display:block;color:var(--soft);margin-top:6px}.vid small{color:#bbb}
+.xvh{margin:18px 0 0;font-size:20px;border-left:4px solid var(--acc);padding-left:8px}.yt{margin-top:10px}.yt b{display:block;font-size:18px;margin-bottom:6px}.ytf{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}.ytf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.ytp{display:block;width:100%;border:0;padding:0;cursor:pointer}.ytp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ytplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:#d02818;color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px #0007}.yt small{display:block;color:var(--soft);margin-top:6px}.vid small{color:#bbb}
 .more{background:var(--pitch2);border-radius:16px;padding:20px;margin-top:28px}
 .more h3{font-size:26px;margin-bottom:6px}
 footer{background:var(--pitch);color:#d8f0e2;padding:24px 0;font-size:14px;margin-top:20px}
@@ -555,8 +555,7 @@ header .wrap{min-height:52px;gap:8px}header .brand{font-size:24px}header .blogo{
   </div><div data-sub="videos">
   <h3 class="sec" style="margin-top:0">Vidéos</h3>
   <div class="more" style="margin-top:0"><h3>🎬 Toutes les vidéos Foot Max +</h3><div class="fmvg"><figure><video class="fmv" src="video/foot-max-video.mp4?v=4" poster="video/affiche.jpg" controls playsinline preload="none"></video><figcaption>La vidéo officielle</figcaption></figure><figure><video class="fmv" src="video/1-cartes-max.mp4" poster="video/1-cartes-max.jpg" controls playsinline preload="none"></video><figcaption>Cartes Max</figcaption></figure><figure><video class="fmv" src="video/2-quiz-foot.mp4" poster="video/2-quiz-foot.jpg" controls playsinline preload="none"></video><figcaption>Quiz foot</figcaption></figure><figure><video class="fmv" src="video/3-tout-le-foot.mp4" poster="video/3-tout-le-foot.jpg" controls playsinline preload="none"></video><figcaption>Tout le foot</figcaption></figure></div></div>
-  <div class="more" style="margin-top:14px"><h3>⚽ Résumés de la 14e journée de Ligue 1</h3><p style="margin:0 0 8px">Les vrais résumés officiels de la Ligue 1, match par match. Touche une vidéo pour la lancer. Tu les retrouves aussi en ouvrant le match sur la page du club.</p><div id="vresum"></div></div>
-  <div class="more" style="margin-top:14px"><h3>Vidéos Ligue 1+ sur X</h3><p style="margin:0 0 8px">Vidéos officielles du compte X @ligue1plus. Tu les retrouves aussi en ouvrant le match sur la page du club.</p><div id="vids"></div></div>
+  <div class="more" style="margin-top:14px"><h3>⚽ Vidéos de la 14e journée de Ligue 1</h3><p style="margin:0 0 8px">Vidéos officielles du compte X @ligue1plus, match par match. Tu les retrouves aussi en ouvrant le match sur la page du club.</p><div id="vids"></div></div>
   </div><div data-sub="resumes">
   <h3 class="sec" style="margin-top:0">Résumés</h3>
   <div class="more" style="margin-top:0">
@@ -965,7 +964,14 @@ function crest(name,col,code){const c=CLUBS.find(x=>x[1]==name||x[0]==code);col=
  t=t.slice(0,4);const fs=t.length>3?22:t.length>2?27:32;
  return `<svg class="crest" viewBox="0 0 100 115" aria-hidden="true"><path d="M50 4 L92 18 L92 52 C92 82 72 100 50 111 C28 100 8 82 8 52 L8 18 Z" fill="${col}" stroke="#fff" stroke-width="5"/><path d="M8 40 H92" stroke="#ffffff55" stroke-width="5"/><text x="50" y="${66+fs/4}" text-anchor="middle" font-family="'Barlow Condensed',Arial,sans-serif" font-weight="800" font-size="${fs}" fill="#fff">${esc(t)}</text></svg>`}
 const SH={PSG:"PSG",OM:"OM",PFC:"\"Paris FC\"",OL:"OL",ASM:"Monaco",LOSC:"LOSC",SB29:"Brest",OGCN:"Nice",SRFC:"Rennes",FCL:"Lorient",TFC:"Toulouse",RCL:"Lens",LMFC:"\"Le Mans\"",RCSA:"Strasbourg",AJA:"Auxerre",ESTAC:"Troyes",SCO:"Angers",HAC:"\"Le Havre\""};
-const XV=[["OL","OM","L'ouverture du score d'Amine Gouiri, au plus près de l'action","2132209150520098902"],["PSG","PFC","Penalty de Vitinha (1-0)","2131788650828505089"],["PSG","PFC","Arrêt de Kévin Trapp devant Ferran Torres","2131794833656148343"],["PSG","PFC","But de Quentin Ndjantou (2-0)","2131797092951601613"],["SCO","RCSA","But d'Amine El Ouazzani (1-0)","2131850790507602002"]];
+const XV=[["OL","OM","L'ouverture du score d'Amine Gouiri, au plus près de l'action","2132209150520098902"],["OL","OM","Le coup de canon de Zachary Athekame (1-2)","2132211393508073495"],["OL","OM","La faute du penalty pour l'OM","2132214119952449628"],["OL","OM","Kaïl Boudache et la balle d'égalisation","2132232695656910889"],["OL","OM","La réaction d'Amine Gouiri après le match","2132233904077590898"],
+["SRFC","ASM","Mayenda de nouveau buteur sur un centre de Nagida","2132154537095872532"],["SRFC","ASM","Balogun égalise pour Monaco","2132155495762862351"],["SRFC","ASM","Le but d'Esteban Lepaul","2132160330302214575"],["SRFC","ASM","Nordin marque le 3e but de Rennes","2132171764360733109"],
+["FCL","LOSC","Le but de Noah Mbamba","2132140365704466703"],
+["PSG","PFC","Penalty de Vitinha (1-0)","2131788650828505089"],["PSG","PFC","Arrêt de Kévin Trapp devant Ferran Torres","2131794833656148343"],["PSG","PFC","But de Quentin Ndjantou (2-0)","2131797092951601613"],
+["SCO","RCSA","But d'Amine El Ouazzani (1-0)","2131850790507602002"],
+["AJA","TFC","Les retrouvailles de Mexès, Cissé et Guy Roux","2131469094486524065"]];
+/* dans Actu > Vidéos : les posts rangés match par match */
+const xvGroups=()=>{const g=[];XV.forEach(v=>{let e=g.find(x=>x[0]==v[0]&&x[1]==v[1]);if(!e){e=[v[0],v[1],[]];g.push(e)}e[2].push(v)});const nm=c=>{const k=CLUBS.find(x=>x[0]==c);return k?k[1]:c};return g.map(e=>`<h4 class="xvh">${esc(nm(e[0]))} – ${esc(nm(e[1]))}</h4>`+xvHTML(e[2],false)).join("")};
 const xvHTML=(l,lazy)=>l.map(v=>`<div class="yt"><b>${esc(v[2])}</b><iframe class="xf" ${lazy?"data-src":"loading=\"lazy\" src"}="https://platform.twitter.com/embed/Tweet.html?id=${v[3]}&dnt=true&lang=fr&theme=light&hideThread=true" title="${esc(v[2])}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe><button class="xbtn xgo" type="button" data-x="${v[3]}">▶ Voir la vidéo sur X</button></div>`).join("");
 function l1vid(x){const yt=VIDS.filter(v=>v[0]==x.h&&v[1]==x.a),xv=XV.filter(v=>v[0]==x.h&&v[1]==x.a);
  if(!yt.length&&!xv.length)return `<div class="mvid"><b>🎬 Vidéos</b><small>Pas encore de vidéo officielle intégrable pour ce match.</small></div>`;
@@ -1062,8 +1068,8 @@ function renderTeam(id){const[lg,si]=id.split("-"),L=LG[lg],i=+si;if(!L||!L.t[i]
  <p class="note">Source : <a href="https://www.maxifoot.fr/${L.u}.htm" target="_blank" rel="noopener">calendrier ${L.n} Maxifoot</a>, à jour le 13 décembre 2026. Seuls les scores sont disponibles pour ce championnat (pas les compos).${lg=="LIGA"?" Les matchs de la 23e journée Real Sociedad-Real Madrid et Barça-Atlético ont été joués en avance, début décembre.":""}</p>
  ${mercFor(me)}`;mercFill(me);
 }
-const VIDS=[["PSG", "PFC", "2026-12-12", "PSG 2-0 Paris FC : Vitinha et Ndjantou", "OOJ4Wgt-4oM", "Ligue 1 McDonald's"], ["OGCN", "RCL", "2026-12-12", "Nice 1-2 Lens : Thauvin régale Sotoca", "XEkx6B1ZedM", "Ligue 1 McDonald's"], ["SCO", "RCSA", "2026-12-12", "Angers 1-0 Strasbourg", "2iF31E0cN1w", "Ligue 1 McDonald's"], ["SB29", "ESTAC", "2026-12-12", "Brest 0-1 Troyes : Diawara à la 99e", "UpqoEeUf3kk", "Ligue 1 McDonald's"], ["HAC", "LMFC", "2026-12-12", "Le Havre 2-0 Le Mans : top but de Maja", "JIEFIYzga2s", "Ligue 1 McDonald's"], ["AJA", "TFC", "2026-12-11", "Auxerre 1-1 Toulouse", "GJccD2UOhF4", "Ligue 1 McDonald's"], ["FCL", "LOSC", "2026-12-13", "Lorient 2-0 Lille : coup de canon de Mbamba", "yWOqE3S4pGc", "Ligue 1 McDonald's"], ["SRFC", "ASM", "2026-12-13", "Rennes 4-2 Monaco", "FY_NLBeR1s4", "Ligue 1 McDonald's"], ["OL", "OM", "2026-12-13", "Lyon 1-2 OM : doublé de Gouiri", "Tw13rWXTu1I", "Ligue 1 McDonald's"]];
-const VJ=[["","","2026-12-13","Le résumé de la 14e journée","IgGRny6jQNQ","Ligue 1 McDonald's"],["","","2026-12-13","Tous les buts de la 14e journée","4oYiY-_ThsY","Ligue 1 McDonald's"]];
+const VIDS=[];/* résumés YouTube retirés le 21/12 : la LFP bloque leur lecture hors de YouTube */
+const VJ=[];/* résumés YouTube retirés le 21/12 : la LFP bloque leur lecture hors de YouTube */
 const vidHTML=list=>list.map(v=>`<div class="yt"><b>${esc(v[3])}</b><button class="ytf ytp" type="button" data-y="${v[4]}" data-t="${esc(v[3])}" aria-label="Lire : ${esc(v[3])}"><img src="https://i.ytimg.com/vi/${v[4]}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="ytplay">▶</span></button><small>Source : chaîne YouTube officielle ${esc(v[5])} (la Ligue de football professionnel).</small></div>`).join("");
 document.addEventListener("click",e=>{const b=e.target.closest(".ytp");if(!b)return;const d=document.createElement("div");d.className="ytf";{const mc=document.getElementById("mclose"),mu=document.getElementById("mus");if(mc&&mu&&!mu.hidden)mc.click()}/* une seule vidéo à la fois : on coupe la musique */
  /* lecteur officiel YouTube (même code que « Partager > Intégrer ») : youtube.com + referrerpolicy + origin, sinon erreur 153 ou vidéo refusée */
@@ -1171,7 +1177,7 @@ function renderRank(){
 }
 $("#ligs").addEventListener("click",e=>{const b=e.target.closest("[data-lig]");if(b){lig=b.dataset.lig;renderRank()}});
 $("#tbl").addEventListener("click",e=>{const t=e.target.closest("[data-club]");if(t)location.hash="club-"+t.dataset.club});
-$("#vids").innerHTML=xvHTML(XV,false);$("#vresum").innerHTML=vidHTML([...VJ,...VIDS]);renderRank();renderFav();renderScorers();renderFavBox();renderBO();renderCup();
+$("#vids").innerHTML=xvGroups();renderRank();renderFav();renderScorers();renderFavBox();renderBO();renderCup();
 $("#fav").addEventListener("click",e=>{const b=e.target.closest("[data-lig]");if(b){lig=b.dataset.lig;renderRank();$("#ligs").scrollIntoView({behavior:"smooth"})}});
 $("#cupch").addEventListener("click",e=>{const b=e.target.closest("[data-cup]");if(b){cup=b.dataset.cup;renderCup()}});
 /* ---- Jeux : quiz ---- */
@@ -1977,7 +1983,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 </script>
 <script>
 /* Mise à jour automatique (appli sur l'écran d'accueil) */
-var APPV="2026-12-21.4";
+var APPV="2026-12-21.5";
 /* les boutons ronds (thème, son) se poussent quand on fait défiler, puis reviennent */
 (()=>{let t=0,y=scrollY;addEventListener("scroll",()=>{if(Math.abs(scrollY-y)<8)return;y=scrollY;document.body.classList.add("fabh");clearTimeout(t);t=setTimeout(()=>document.body.classList.remove("fabh"),800)},{passive:true})})();
 (function(){let busy=false,last=0;async function chk(){const now=Date.now();if(busy||now-last<30000||!/^https?:/.test(location.protocol))return;busy=true;last=now;
