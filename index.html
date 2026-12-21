@@ -176,6 +176,11 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;pad
 .fgo{display:block;margin-top:10px;font-weight:700;color:var(--pt)}.favb{display:block;width:100%;margin:0 0 16px;padding:12px;border-radius:12px;border:2px solid var(--hl);background:var(--card);color:var(--ink);font-weight:700}.favb.on{background:var(--hl);color:#2a2100}
 .tcl .favc{border-color:var(--hl)!important;box-shadow:0 0 0 2px var(--hl) inset}tr.favr td{background:color-mix(in srgb,var(--hl) 30%,transparent)}
 .scr{width:100%;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;font:inherit;color:inherit;cursor:pointer}.scr em{margin-left:auto;font-style:normal;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:24px;color:var(--pt)}.scr.me{background:color-mix(in srgb,var(--hl) 25%,transparent)}
+.ngl{display:grid;gap:8px}.flbig{font-size:110px;line-height:1.1;text-align:center}.flq{font-size:19px;font-weight:700;margin:10px 0}.flg4{display:grid;grid-template-columns:1fr 1fr;gap:10px}.qo.flb{font-size:64px;line-height:1.1;text-align:center;padding:10px}.qo.flb small{display:block;font-size:14px;font-weight:700}.flr{margin:12px 0;font-weight:700}.flr small{font-weight:500}
+.duwrap{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch}.duvs{align-self:center;font:800 22px "Barlow Condensed",sans-serif;color:var(--acc)}.ducard{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:12px 6px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;min-width:0}.ducard b{font-size:16px;line-height:1.2}.ducard small{font-size:13px;color:var(--soft)}.ducard em{font-style:normal;font-weight:800;font-size:17px;margin-top:4px}.ducard .av{width:64px;height:64px}.ducard.ok{border-color:#1d8a55;background:#1d8a55;color:#fff}.ducard.ko{opacity:.8}.ducard.ok small{color:#fff}
+.carl{display:block;font-weight:700;margin:0 0 12px}.carl input{display:block;width:100%;margin-top:6px;padding:11px 12px;border-radius:10px;border:2px solid var(--line);font:inherit;font-size:17px;background:var(--card);color:var(--ink);box-sizing:border-box}.carhd{display:flex;align-items:center;gap:12px}.carhd .av{width:56px;height:56px;flex:none}.carhd>div:nth-child(2){flex:1;min-width:0}.carhd b{font-size:20px;display:block}.carhd small{color:var(--soft);font-size:14px}.carnote{text-align:center;background:var(--pitch);color:#fff;border-radius:12px;padding:6px 12px}.carnote b{font:800 28px/1 "Barlow Condensed",sans-serif}.carnote small{color:#fff;display:block;font-size:12px}
+.carst{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.carst span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:14px;font-weight:600}.caro{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left}.caro span{display:flex;align-items:center;gap:8px;min-width:0}.caro svg{width:28px;height:28px;flex:none}.caro small{color:#b8860b;font-size:16px;white-space:nowrap}
+.carbil{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.carbil span{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;font-size:13px}.carbil b{display:block;font:800 26px/1.1 "Barlow Condensed",sans-serif;color:var(--pt)}.carul{margin:8px 0 12px;padding-left:20px}.carul li{margin:5px 0}.carh{margin-top:14px}.carh summary{cursor:pointer;font-weight:700;padding:6px 0}
 .xvm{margin-top:10px}.xvm summary{list-style:none;cursor:pointer;display:block;text-align:center;font-weight:700;padding:11px 12px;border-radius:12px;background:#0b6b3f;color:#fff}.xvm summary::-webkit-details-marker{display:none}.xvm[open] summary{opacity:.75}.xvh{margin:18px 0 0;font-size:20px;border-left:4px solid var(--acc);padding-left:8px}.yt{margin-top:10px}.yt b{display:block;font-size:18px;margin-bottom:6px}.ytf{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}.ytf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.ytp{display:block;width:100%;border:0;padding:0;cursor:pointer}.ytp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ytplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:#d02818;color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px #0007}.yt small{display:block;color:var(--soft);margin-top:6px}.vid small{color:#bbb}
 .more{background:var(--pitch2);border-radius:16px;padding:20px;margin-top:28px}
 .more h3{font-size:26px;margin-bottom:6px}
@@ -613,8 +618,8 @@ header .wrap{min-height:52px;gap:8px}header .brand{font-size:24px}header .blogo{
 </div>
 
 <div id="v-jeux" hidden>
- <div class="pband"><div class="wrap"><h2>Jeux 🎮</h2><p>Cartes Max, quiz, compo de rêve, votes et légendes</p></div></div>
- <section class="wrap"><div class="chips" id="jgch" style="margin-bottom:14px"></div><div id="jcarte" hidden></div><div id="jpro" hidden></div><div id="jmys" hidden></div><div id="jpen" hidden></div><div id="jbad" hidden></div><div id="jquiz"></div><div id="jxi" hidden></div><div id="vote" hidden></div><div id="jleg" hidden><h3 class="sec">Les légendes</h3><div id="legs"></div><div id="bleus"></div></div></section>
+ <div class="pband"><div class="wrap"><h2>Jeux 🎮</h2><p>Cartes Max, carrière, duels, drapeaux, quiz et plus</p></div></div>
+ <section class="wrap"><div class="chips" id="jgch" style="margin-bottom:14px"></div><div id="jcarte" hidden></div><div id="jpro" hidden></div><div id="jmys" hidden></div><div id="jpen" hidden></div><div id="jbad" hidden></div><div id="jflag" hidden></div><div id="jcar" hidden></div><div id="jduel" hidden></div><div id="jquiz"></div><div id="jxi" hidden></div><div id="vote" hidden></div><div id="jleg" hidden><h3 class="sec">Les légendes</h3><div id="legs"></div><div id="bleus"></div></div></section>
 </div>
 
 <div id="v-equipes" hidden>
@@ -1282,8 +1287,8 @@ function shareXI(){const c=xiCanvas();c.toBlob(async b=>{if(!b)return;const f=ne
  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Ma compo de rêve Foot Max +"});return}}catch(e){if(e.name=="AbortError")return}
  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=f.name;document.body.appendChild(a);a.click();a.remove()},"image/png")}
 let jg="carte";
-function renderJeux(){$("#jgch").innerHTML=[["carte","🃏 Cartes Max"],["mys","🕵️ Joueur mystère"],["pro","🔮 Devine les scores"],["pen","🥅 Penalty"],["bad","🏅 Badges"],["quiz","🧠 Quiz foot"],["xi","⭐ Compo de rêve"],["vote","🗳️ Votes"],["leg","🏆 Légendes"]].map(([k,l])=>`<button class="chip${k==jg?" on":""}" data-jg="${k}">${l}</button>`).join("");
- $("#jcarte").hidden=jg!="carte";$("#jquiz").hidden=jg!="quiz";$("#jxi").hidden=jg!="xi";$("#vote").hidden=jg!="vote";$("#jleg").hidden=jg!="leg";["pro","mys","pen","bad"].forEach(k=>$("#j"+k).hidden=jg!=k);if(jg=="pro")return renderPro();if(jg=="mys")return renderMys();if(jg=="pen")return renderPen();if(jg=="bad")return renderBadges();if(jg=="carte")renderCartes();else if(jg=="quiz")renderQuiz();else if(jg=="xi")renderXI();else if(jg=="vote")renderVote();else{renderLeg();$("#bleus").innerHTML=bleusHTML()}}
+function renderJeux(){$("#jgch").innerHTML=[["carte","🃏 Cartes Max"],["car","🚀 Carrière"],["duel","⚔️ Duel de stats"],["flag","🚩 Drapeaux"],["mys","🕵️ Joueur mystère"],["pro","🔮 Devine les scores"],["pen","🥅 Penalty"],["bad","🏅 Badges"],["quiz","🧠 Quiz foot"],["xi","⭐ Compo de rêve"],["vote","🗳️ Votes"],["leg","🏆 Légendes"]].map(([k,l])=>`<button class="chip${k==jg?" on":""}" data-jg="${k}">${l}</button>`).join("");
+ $("#jcarte").hidden=jg!="carte";$("#jquiz").hidden=jg!="quiz";$("#jxi").hidden=jg!="xi";$("#vote").hidden=jg!="vote";$("#jleg").hidden=jg!="leg";["pro","mys","pen","bad","flag","car","duel"].forEach(k=>$("#j"+k).hidden=jg!=k);if(jg=="flag")return renderFlag();if(jg=="car")return renderCar();if(jg=="duel")return renderDuel();if(jg=="pro")return renderPro();if(jg=="mys")return renderMys();if(jg=="pen")return renderPen();if(jg=="bad")return renderBadges();if(jg=="carte")renderCartes();else if(jg=="quiz")renderQuiz();else if(jg=="xi")renderXI();else if(jg=="vote")renderVote();else{renderLeg();$("#bleus").innerHTML=bleusHTML()}}
 $("#jgch").addEventListener("click",e=>{const b=e.target.closest("[data-jg]");if(b){jg=b.dataset.jg;renderJeux()}});
 
 /* ---- Comparateur de joueurs ---- */
@@ -1875,6 +1880,108 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-pz]");if(!
   setTimeout(()=>{P.i++;P.role=P.i%2?"gk":"tir";P.busy=false;
    /* fin anticipée si plus possible de revenir */const left=me=>5-P.log.filter(x=>x[0]==me).length;if(P.me+left("me")<P.cpu||P.cpu+left("cpu")<P.me)P.i=10;renderPen()},900)},650)});
 
+/* ===== Nouveautés du 21/12 : quiz des drapeaux, mode carrière, duel de stats ===== */
+const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)],nshuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+/* ---------- 🚩 Quiz des drapeaux ---------- */
+const FLG={"France":"FR","Espagne":"ES","Allemagne":"DE","Angleterre":"ENG","Italie":"IT","Pays-Bas":"NL","Côte d'Ivoire":"CI","Sénégal":"SN","Portugal":"PT","Brésil":"BR","Belgique":"BE","Nigeria":"NG","Maroc":"MA","Turquie":"TR","RD Congo":"CD","Norvège":"NO","Argentine":"AR","Algérie":"DZ","Cameroun":"CM","Mali":"ML","Ghana":"GH","Autriche":"AT","Suisse":"CH","Danemark":"DK","États-Unis":"US","Croatie":"HR","Tchéquie":"CZ","Ukraine":"UA","Pologne":"PL","Serbie":"RS","Suède":"SE","Japon":"JP","Slovaquie":"SK","Jamaïque":"JM","Guinée":"GN","Grèce":"GR","Irlande":"IE","Angola":"AO","Écosse":"SCT","Uruguay":"UY","Canada":"CA","Slovénie":"SI","Colombie":"CO","Albanie":"AL","Gambie":"GM","Hongrie":"HU","Pays de Galles":"WLS","Tunisie":"TN","Togo":"TG","Australie":"AU","Géorgie":"GE","Gabon":"GA","Corée du Sud":"KR","Équateur":"EC","Burkina Faso":"BF","Bénin":"BJ","Cap-Vert":"CV","Roumanie":"RO","Islande":"IS","Venezuela":"VE","Bulgarie":"BG","Chili":"CL","Finlande":"FI","Paraguay":"PY","Haïti":"HT","Égypte":"EG","Mexique":"MX","Luxembourg":"LU","Afrique du Sud":"ZA","Nouvelle-Zélande":"NZ","Pérou":"PE","Chine":"CN","Arabie saoudite":"SA","Costa Rica":"CR","Bosnie":"BA","Kosovo":"XK","Monténégro":"ME","Madagascar":"MG","Comores":"KM","Mauritanie":"MR"};
+const flagOf=c=>{const k=FLG[c];if(!k)return "🏳️";if(k.length==2)return String.fromCodePoint(...[...k].map(x=>127397+x.charCodeAt(0)));const t={ENG:"gbeng",SCT:"gbsct",WLS:"gbwls"}[k];return String.fromCodePoint(0x1F3F4,...[...t].map(x=>0xE0000+x.charCodeAt(0)),0xE007F)};
+const FLGL=Object.keys(FLG);let FQ=null;
+function flagPlayer(c){const l=PL.filter(p=>p.real==2&&p.pays&&p.pays.split(" / ")[0]==c&&p.m>=3);return l.length?l.sort((a,b)=>b.m-a.m)[rnd(Math.min(5,l.length))]:null}
+function flagNext(){const F=FQ,ans=F.list[F.i],opts=nshuf([ans,...nshuf(FLGL.filter(x=>x!=ans)).slice(0,3)]);F.q={ans,opts,type:F.i%2,done:null}}
+function renderFlag(){const el=$("#jflag"),rec=+(LS.get("fmflag")||0);
+ if(!FQ){el.innerHTML=`<div class="more" style="margin-top:0"><h3>🚩 Quiz des drapeaux</h3><p style="margin:0 0 10px">10 drapeaux de pays de foot à reconnaître. Une fois sur deux, c'est toi qui dois retrouver le bon drapeau ! Après chaque réponse, tu découvres un joueur de ce pays.</p>${rec?`<p>Ton record : <b>${rec}</b> / 10.</p>`:""}<button class="add" id="flGo" type="button">Commencer</button></div>`;$("#flGo").onclick=()=>{FQ={list:nshuf(FLGL).slice(0,10),i:0,s:0};flagNext();renderFlag()};return}
+ const F=FQ;if(F.i>=10){if(F.s>rec)LS.set("fmflag",F.s);el.innerHTML=`<div class="more" style="margin-top:0"><h3>🚩 Résultat : ${F.s} / 10</h3><p>${F.s==10?"🏆 Parfait ! Tu connais tous les drapeaux.":F.s>=7?"👏 Très fort !":F.s>=4?"🙂 Pas mal, tu peux faire mieux !":"💪 Entraîne-toi, ça va venir !"}</p><p class="note">Record : ${Math.max(rec,F.s)} / 10.</p><button class="add" id="flGo" type="button">Rejouer</button></div>`;$("#flGo").onclick=()=>{FQ=null;renderFlag()};FQ.end=1;badgeCheck();return}
+ const q=F.q,d=q.done!=null,pl=d?flagPlayer(q.ans):null;
+ el.innerHTML=`<div class="more" style="margin-top:0"><div class="ptot">Drapeau ${F.i+1} / 10 · Score : <b>${F.s}</b></div>
+ ${q.type?`<p class="flq">Quel est le drapeau de : <b>${esc(q.ans)}</b> ?</p><div class="flg4">${q.opts.map((o,i)=>`<button class="qo flb${d?(o==q.ans?" ok":i==q.done?" ko":""):""}" data-fl="${i}" ${d?"disabled":""}>${flagOf(o)}${d?`<small>${esc(o)}</small>`:""}</button>`).join("")}</div>`
+ :`<div class="flbig">${flagOf(q.ans)}</div><p class="flq">C'est le drapeau de quel pays ?</p><div class="ngl">${q.opts.map((o,i)=>`<button class="qo${d?(o==q.ans?" ok":i==q.done?" ko":""):""}" data-fl="${i}" ${d?"disabled":""}>${esc(o)}</button>`).join("")}</div>`}
+ ${d?`<p class="flr">${q.opts[q.done]==q.ans?"✅ Bonne réponse !":`❌ Raté : c'était ${esc(q.ans)}.`}${pl?`<br><small>Un joueur de ce pays : <b>${esc(pl.n)}</b> (${esc(pl.club)}).</small>`:""}</p><button class="add" id="flNx" type="button">${F.i==9?"Voir mon score":"Drapeau suivant"}</button>`:""}</div>`;
+ const nx=$("#flNx");if(nx)nx.onclick=()=>{F.i++;if(F.i<10)flagNext();renderFlag()}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-fl]");if(!b||!FQ||!FQ.q||FQ.q.done!=null)return;const q=FQ.q;q.done=+b.dataset.fl;if(q.opts[q.done]==q.ans)FQ.s++;renderFlag()});
+
+/* ---------- ⚔️ Duel de stats ---------- */
+const DUP=PL.filter(p=>p.real==2&&p.pos!="Gardien"&&p.m>=6&&typeof p.b=="number"&&typeof p.pd=="number");
+const DUS=[["b","Qui a marqué le plus de buts cette saison ?","but","buts"],["pd","Qui a fait le plus de passes décisives cette saison ?","passe décisive","passes décisives"],["m","Qui a joué le plus de matchs cette saison ?","match","matchs"],["age","Qui est le plus âgé ?","an","ans"]];
+let DU=null;
+function duelNew(){let a,b,st,n=0;do{st=pick(DUS);a=pick(DUP);b=pick(DUP);n++}while((a===b||a[st[0]]==b[st[0]]||(st[0]!="age"&&a[st[0]]+b[st[0]]<3))&&n<200);DU.a=a;DU.b=b;DU.st=st;DU.done=null}
+function duelCard(p,i){const D=DU,d=D.done!=null,v=p[D.st[0]],win=d&&v>(i?D.a:D.b)[D.st[0]];
+ return `<button class="ducard${d?(win?" ok":" ko"):""}" data-du="${i}" ${d?"disabled":""}><span class="av kv">${kit(p)}</span><b>${esc(p.n)}</b><small>${esc(p.club)}<br>${esc(p.pos)}</small>${d?`<em>${v} ${v>1?D.st[3]:D.st[2]}</em>`:""}</button>`}
+function renderDuel(){const el=$("#jduel"),rec=+(LS.get("fmduel")||0);
+ if(!DU){el.innerHTML=`<div class="more" style="margin-top:0"><h3>⚔️ Duel de stats</h3><p style="margin:0 0 10px">Deux vrais joueurs, une question : buts, passes, matchs ou âge. Touche celui qui gagne le duel. Une erreur et la série s'arrête !</p>${rec?`<p>Ta meilleure série : <b>${rec}</b>.</p>`:""}<button class="add" id="duGo" type="button">Lancer les duels</button></div>`;$("#duGo").onclick=()=>{DU={s:0};duelNew();renderDuel()};return}
+ const D=DU,d=D.done!=null,ok=d&&D.ok;
+ el.innerHTML=`<div class="more" style="margin-top:0"><div class="ptot">Série : <b>${D.s}</b>${rec?` · Record : ${rec}`:""}</div><p class="flq">${D.st[1]}</p>
+ <div class="duwrap">${duelCard(D.a,0)}<span class="duvs">VS</span>${duelCard(D.b,1)}</div>
+ ${d?`<p class="flr">${ok?"✅ Bien vu !":`❌ Perdu ! Ta série s'arrête à ${D.s}.`}</p><button class="add" id="duNx" type="button">${ok?"Duel suivant":"Rejouer"}</button>`:""}</div>`;
+ const nx=$("#duNx");if(nx)nx.onclick=()=>{if(!ok)DU={s:0};duelNew();renderDuel()}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-du]");if(!b||!DU||DU.done!=null)return;const D=DU,i=+b.dataset.du,k=D.st[0],w=D.a[k]>D.b[k]?0:1;D.done=i;D.ok=i==w;
+ if(D.ok){D.s++;if(D.s>+(LS.get("fmduel")||0))LS.set("fmduel",D.s)}renderDuel();badgeCheck()});
+
+/* ---------- 🚀 Mode carrière ---------- */
+const CARBIG=[["Real Madrid",92],["FC Barcelone",91],["Manchester City",91],["Arsenal",90],["Liverpool",90],["Bayern Munich",90],["Inter Milan",88],["Chelsea",87],["Atlético de Madrid",86],["Juventus",86],["Naples",85],["Borussia Dortmund",85],["AC Milan",85],["Manchester United",85],["Bayer Leverkusen",84],["Tottenham",84]];
+const carL1=()=>OPP.map(o=>[o.n,Math.round(62+(o.s.all-60)/Math.max(1,OPP[OPP.length-1].s.all-60)*24)]);/* clubs de L1 : de 62 à 86 */
+const CARPOS=[["Attaquant","⚽"],["Milieu","🎯"],["Défenseur","🛡️"],["Gardien","🧤"]];
+const CAREV=[
+ ["🏋️ C'est la reprise ! Sur quoi tu travailles cet été ?",[["Ma technique, ballon au pied",2,0],["Mon physique, à la salle",1,1],["Je profite des vacances",0,2]]],
+ ["📱 Tu as un gros match demain. Ce soir…",[["Je me couche tôt",1,1],["Je regarde des vidéos de mon adversaire",2,0],["Je joue à la console très tard",-1,0]]],
+ ["🧑‍🏫 Le coach te met sur le banc. Tu fais quoi ?",[["Je travaille encore plus à l'entraînement",2,1],["J'attends mon tour sans rien dire",0,0],["Je boude dans le vestiaire",-1,-2]]],
+ ["🤝 Un jeune du centre te demande des conseils.",[["Je reste après l'entraînement pour l'aider",1,2],["Je lui donne deux astuces rapides",0,1],["Pas le temps",0,-1]]],
+ ["🎤 Un journaliste te demande ton objectif.",[["« Aider l'équipe à gagner »",0,2],["« Le Ballon d'or, un jour ! »",1,1],["« Sans commentaire »",0,-1]]],
+ ["🥗 Le cuisinier du club te propose un nouveau menu.",[["Je suis le menu des sportifs",2,0],["Un peu des deux",1,0],["Burgers tous les jours",-2,0]]],
+ ["⚡ Dernière minute, coup franc bien placé. Qui tire ?",[["Moi, je le sens bien !",1,1],["Je le laisse au spécialiste",0,1],["Je me cache derrière le mur",-1,-1]]],
+ ["🩹 Petite douleur à la cuisse avant un grand match.",[["Je le dis au médecin du club",1,1],["Je joue quand même, mais prudemment",0,0],["Je force sans rien dire",-2,0]]],
+ ["📚 Le club propose des cours d'anglais et d'espagnol.",[["Je m'inscris aux deux",1,2],["Juste un des deux",1,1],["Non merci",0,0]]],
+ ["🧒 Des enfants t'attendent pour des autographes sous la pluie.",[["Je signe pour tout le monde",0,3],["Quelques-uns et je file",0,1],["Je passe par derrière",0,-2]]],
+ ["🎯 Séance bonus proposée par le coach adjoint.",[["Pied faible, encore et encore",2,0],["Jeu de tête",1,0],["Je rentre me reposer",0,1]]],
+ ["🧠 Tu as raté une grosse occasion le week-end dernier.",[["J'en parle au préparateur mental",2,1],["J'oublie et je passe au suivant",1,0],["J'y pense toute la semaine",-1,0]]]];
+const carClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function carLoad(){return LSJ("fmcar",null)}function carSave(c){LSS("fmcar",c)}
+function carStart(name,pos){const l=nshuf(carL1().filter(c=>c[1]<=74)).slice(0,3);carSave({v:1,n:name||"Max",pos,age:16,note:52+rnd(5),pop:0,club:null,lvl:0,ph:"club",offers:l,hist:[],tit:0,c1:0,bo:0,tb:0,tp:0,tm:0,sel:0,ev:[],ei:0})}
+function carSeason(c){const N=c.note,gap=N-c.lvl,r=()=>.75+Math.random()*.5;
+ const m=carClamp(Math.round(20+gap*1.5+Math.random()*8),2,38),f=m/34;let b=0,pd=0,cs=0;
+ if(c.pos=="Attaquant"){b=Math.round(f*carClamp(N-48,2,60)*.72*r());pd=Math.round(f*carClamp(N-50,1,50)*.28*r())}
+ else if(c.pos=="Milieu"){b=Math.round(f*carClamp(N-52,1,50)*.3*r());pd=Math.round(f*carClamp(N-48,1,55)*.42*r())}
+ else if(c.pos=="Défenseur"){b=Math.round(f*carClamp(N-55,0,45)*.1*r());pd=Math.round(f*carClamp(N-55,0,45)*.12*r());cs=Math.round(m*carClamp((N+c.lvl)/2-50,5,45)/100*r())}
+ else cs=Math.round(m*carClamp((N+c.lvl)/2-45,8,55)/100*r());
+ const big=CARBIG.some(x=>x[0]==c.club),pt=carClamp((c.lvl-(big?80:74))/(big?24:16),0,.75)+(m>=25?carClamp((N-80)/100,0,.12):0),tit=Math.random()<pt;
+ const c1=c.lvl>=83&&Math.random()<carClamp(.06+(c.lvl-83)*.012+(m>=25?(N-84)*.012:0),0,.4);
+ const sel=N>=79&&m>=18;
+ let sc=(N-80)*2+b*.8+pd*.45+(tit?8:0)+(c1?15:0)+(c.pos=="Défenseur"?cs*.9+m*.25:c.pos=="Gardien"?cs*1.3+m*.2:0)+c.pop*.2;if(m<20)sc*=.6;
+ const rank=sc>=70?1:sc>=60?2+rnd(2):sc>=46?4+rnd(7):sc>=32?11+rnd(20):0;
+ return {age:c.age,club:c.club,note:N,m,b,pd,cs,tit,c1,sel,rank}}
+function carGrow(c,S){const a=c.age;let g=a<=18?2+rnd(4):a<=21?1+rnd(4):a<=25?rnd(3):a<=28?rnd(2):a<=30?-rnd(2):a<=32?-1-rnd(2):-2-rnd(3);if(S.m<10&&a<27)g-=1;if(S.m>=28&&a<27)g+=1;return g}
+function carOffers(c){const N=c.note,all=[...carL1(),...(N>=74?CARBIG:[])].filter(x=>x[0]!=c.club&&x[1]<=N+7+Math.floor(c.pop/6)&&x[1]>=N-16);return nshuf(all).sort((a,b)=>b[1]-a[1]).slice(0,6).sort(()=>Math.random()-.5).slice(0,3).sort((a,b)=>b[1]-a[1])}
+const carStars=l=>"★".repeat(carClamp(Math.round((l-58)/7),1,5))+"☆".repeat(5-carClamp(Math.round((l-58)/7),1,5));
+function renderCar(){const el=$("#jcar"),c=carLoad();
+ if(!c){el.innerHTML=`<div class="more" style="margin-top:0"><h3>🚀 Mode carrière</h3><p style="margin:0 0 10px">Tu as 16 ans et tu entres dans un centre de formation de Ligue 1. Fais les bons choix, progresse saison après saison, signe dans les plus grands clubs… et va chercher le <b>Ballon d'or</b> !</p>
+ <label class="carl">Ton nom de joueur<input id="carN" maxlength="14" placeholder="ex. Max" autocomplete="off"></label><b>Ton poste</b><div class="chips" id="carP">${CARPOS.map(([p,e],i)=>`<button class="chip${i?"":" on"}" data-cp="${p}" type="button">${e} ${p}</button>`).join("")}</div>
+ <button class="add" id="carGo" type="button" style="margin-top:12px">Commencer ma carrière</button><p class="note">C'est un jeu : les clubs sont vrais, mais ta carrière est inventée. Pas d'argent, tout reste sur ton téléphone.</p></div>`;
+  let pos="Attaquant";el.querySelectorAll("[data-cp]").forEach(b=>b.onclick=()=>{pos=b.dataset.cp;el.querySelectorAll("[data-cp]").forEach(x=>x.classList.toggle("on",x===b))});
+  $("#carGo").onclick=()=>{carStart($("#carN").value.trim().slice(0,14),pos);renderCar()};return}
+ const head=`<div class="carhd"><span class="av kv">${kit({n:c.n,c:(CLUBS.find(x=>x[1]==c.club)||[])[2]||"#0b6b3f",num:c.pos=="Gardien"?1:c.pos=="Défenseur"?4:c.pos=="Milieu"?8:9})}</span><div><b>${esc(c.n)}</b><small>${esc(c.pos)} · ${c.age} ans${c.club?" · "+esc(c.club):""}</small></div><div class="carnote"><b>${c.note}</b><small>note</small></div></div>
+ <div class="carst"><span>🏆 ${c.tit} titre${c.tit>1?"s":""}</span><span>⭐ ${c.c1} C1</span><span>🥇 ${c.bo} Ballon${c.bo>1?"s":""} d'or</span><span>⚽ ${c.tb} buts</span></div>`;
+ const offers=l=>l.map((o,i)=>`<button class="qo caro" data-co="${i}"><span>${crest(o[0])} <b>${esc(o[0])}</b></span><small>${carStars(o[1])}</small></button>`).join("");
+ let body="";
+ if(c.ph=="club")body=`<p class="flq">${c.hist.length?"Où joues-tu la saison prochaine ?":"Trois centres de formation te veulent. Lequel choisis-tu ?"}</p><div class="ngl">${c.hist.length&&c.club?`<button class="qo caro" data-co="-1"><span>${crest(c.club)} <b>Rester à ${esc(c.club)}</b></span><small>${carStars(c.lvl)}</small></button>`:""}${offers(c.offers)}</div><p class="note">Plus un club a d'étoiles, plus il gagne de titres… mais plus c'est dur d'y être titulaire.</p>`;
+ else if(c.ph=="ev"){const E=CAREV[c.ev[c.ei]];body=`<div class="ptot">Saison ${c.hist.length+1} · choix ${c.ei+1} / 3</div><p class="flq">${E[0]}</p><div class="ngl">${E[1].map((o,i)=>`<button class="qo" data-ce="${i}">${esc(o[0])}</button>`).join("")}</div>`}
+ else if(c.ph=="bilan"){const S=c.hist[c.hist.length-1];body=`<div class="ptot">Bilan de la saison ${c.hist.length} · ${esc(S.club)}</div>
+ <div class="carbil"><span><b>${S.m}</b>matchs</span>${c.pos=="Gardien"?`<span><b>${S.cs}</b>matchs sans but encaissé</span>`:`<span><b>${S.b}</b>buts</span><span><b>${S.pd}</b>passes déc.</span>`}${c.pos=="Défenseur"?`<span><b>${S.cs}</b>matchs sans but encaissé</span>`:""}</div>
+ <ul class="carul">${S.m<10?"<li>😕 Tu as très peu joué. Un club avec moins d'étoiles t'aiderait peut-être.</li>":""}${S.tit?"<li>🏆 <b>Champion !</b> Ton club gagne le championnat.</li>":""}${S.c1?"<li>⭐ <b>Vainqueur de la Ligue des champions !</b></li>":""}${S.sel?"<li>🌍 Tu es appelé en équipe nationale.</li>":""}
+ ${S.rank==1?"<li>🥇 <b>TU GAGNES LE BALLON D'OR !!!</b></li>":S.rank?`<li>🥇 Ballon d'or : tu termines <b>${S.rank}e</b>.</li>`:""}<li>📈 Ta note : ${S.note} → <b>${c.note}</b> ${c.note>S.note?"(en progrès)":c.note<S.note?"(en baisse)":""}</li></ul>
+ <button class="add" id="carNx" type="button">${c.age>=37?"Voir ma carrière":"Continuer"}</button>`}
+ else if(c.ph=="fin")body=`<h3 style="margin:10px 0 6px">🎬 Fin de carrière à ${c.age-1} ans</h3><p>${c.bo?`Légende ! ${c.bo} Ballon${c.bo>1?"s":""} d'or.`:c.c1||c.tit>=3?"Une très belle carrière !":"Une carrière honnête. Tu feras mieux la prochaine fois !"}</p>
+ <div class="carbil"><span><b>${c.tm}</b>matchs</span><span><b>${c.tb}</b>buts</span><span><b>${c.tp}</b>passes déc.</span><span><b>${c.tit}</b>titres</span><span><b>${c.c1}</b>C1</span><span><b>${c.bo}</b>Ballons d'or</span></div>`;
+ el.innerHTML=`<div class="more" style="margin-top:0">${head}${body}
+ ${c.hist.length?`<details class="carh"><summary>Mes saisons (${c.hist.length})</summary>${c.hist.slice().reverse().map(S=>`<div class="tr"><b>${S.age} ans · ${esc(S.club)}</b><span>${S.m} matchs${c.pos=="Gardien"?`, ${S.cs} sans but encaissé`:`, ${S.b} buts, ${S.pd} passes`}${S.tit?" · 🏆":""}${S.c1?" · ⭐":""}${S.rank==1?" · 🥇":""}</span></div>`).join("")}</details>`:""}
+ <button class="ghost" id="carRs" type="button" style="margin-top:12px">${c.ph=="fin"?"Nouvelle carrière":"Recommencer de zéro"}</button></div>`;
+ $("#carRs").onclick=()=>{if(c.ph=="fin"||$("#carRs").dataset.ok){LS.set("fmcar",null);renderCar()}else{$("#carRs").dataset.ok=1;$("#carRs").textContent="Sûr ? Touche encore pour tout effacer"}};
+ const nx=$("#carNx");if(nx)nx.onclick=()=>{if(c.age>=37){c.ph="fin"}else{c.offers=carOffers(c);c.ph="club"}carSave(c);renderCar();scrollTo(0,0)}}
+document.addEventListener("click",e=>{const o=e.target.closest("[data-co]"),v=e.target.closest("[data-ce]");if(!o&&!v)return;const c=carLoad();if(!c)return;
+ if(o&&c.ph=="club"){const i=+o.dataset.co;if(i>=0){c.club=c.offers[i][0];c.lvl=c.offers[i][1]}c.ev=nshuf(CAREV.map((_,i)=>i)).slice(0,3);c.ei=0;c.ph="ev"}
+ else if(v&&c.ph=="ev"){const ch=CAREV[c.ev[c.ei]][1][+v.dataset.ce];c.bn=(c.bn||0)+ch[1];c.pop=carClamp(c.pop+ch[2],-5,30);c.ei++;
+  if(c.ei>=3){c.note=carClamp(c.note+Math.round((c.bn||0)/(c.age<=24?3:6)),40,95);c.bn=0;const S=carSeason(c);c.hist.push(S);c.tm+=S.m;c.tb+=S.b;c.tp+=S.pd;if(S.tit)c.tit++;if(S.c1)c.c1++;if(S.sel)c.sel++;if(S.rank==1){c.bo++;LSS("fmcarbo",(LSJ("fmcarbo",0)||0)+1)}
+   c.note=carClamp(c.note+carGrow(c,S),40,95);c.age++;c.ph="bilan"}}
+ else return;carSave(c);renderCar();badgeCheck()});
+
 /* ---------- 🏅 Badges ---------- */
 const BADGES=[
  ["👋","Bienvenue","Ouvrir Foot Max +",()=>true],
@@ -1893,7 +2000,11 @@ const BADGES=[
  ["🥅","Tireur d'élite","Marquer 5 penaltys sur 5",()=>+(LS.get("fmpen")||0)>=5],
  ["🧤","Roi des tirs au but","Gagner 3 séances de penalty",()=>+(LS.get("fmpenw")||0)>=3],
  ["⚽","Compo de rêve","Créer ta compo de rêve",()=>!!LS.get("fmxi")],
- ["🏟️","Mon tournoi","Remplir ton tableau de Coupe de France",()=>!!LS.get("fmcdf")]];
+ ["🏟️","Mon tournoi","Remplir ton tableau de Coupe de France",()=>!!LS.get("fmcdf")],
+ ["🚩","As des drapeaux","Faire 10/10 au quiz des drapeaux",()=>+(LS.get("fmflag")||0)>=10],
+ ["⚔️","Roi du duel","Gagner 10 duels de stats d'affilée",()=>+(LS.get("fmduel")||0)>=10],
+ ["🚀","Futur crack","Finir une saison en mode carrière",()=>{const c=LSJ("fmcar",null);return !!(c&&c.hist&&c.hist.length)}],
+ ["🥇","Ballon d'or","Gagner le Ballon d'or en mode carrière",()=>(LSJ("fmcarbo",0)||0)>0]];
 function badgeCheck(quiet){const have=LSJ("fmbadges",[]),nw=BADGES.filter(b=>!have.includes(b[1])&&b[3]());if(!nw.length)return;LSS("fmbadges",have.concat(nw.map(b=>b[1])));if(quiet)return;
  nw.forEach((b,i)=>setTimeout(()=>{const t=document.createElement("div");t.className="btoast";t.innerHTML=`<span>${b[0]}</span><span><small>Nouveau badge !</small><b>${esc(b[1])}</b></span>`;document.body.appendChild(t);setTimeout(()=>t.remove(),3200)},i*1200))}
 function renderBadges(){badgeCheck();const have=LSJ("fmbadges",[]);
@@ -1996,7 +2107,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 </script>
 <script>
 /* Mise à jour automatique (appli sur l'écran d'accueil) */
-var APPV="2026-12-21.17";
+var APPV="2026-12-21.18";
 /* les boutons ronds (thème, son) se poussent quand on fait défiler, puis reviennent */
 (()=>{let t=0,y=scrollY;addEventListener("scroll",()=>{if(Math.abs(scrollY-y)<8)return;y=scrollY;document.body.classList.add("fabh");clearTimeout(t);t=setTimeout(()=>document.body.classList.remove("fabh"),800)},{passive:true})})();
 (function(){let busy=false,last=0;async function chk(){const now=Date.now();if(busy||now-last<30000||!/^https?:/.test(location.protocol))return;busy=true;last=now;
