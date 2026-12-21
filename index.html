@@ -11,6 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Foot Max +">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0b6b3f">
 <title>Foot Max +</title>
 <meta name="claude:search" content="Application Foot Max + : une boutique de maillots de foot au design original avec panier et flocage nom et numéro, et une page de fiches joueurs avec recherche et statistiques. Contient les fiches de Cristiano Ronaldo et des joueurs de Ligue 1 et de Ligue des champions, avec un lien vers une vidéo de but. Look sportif vert pelouse et blanc, avec des maillots dessinés sur un fond rempli de petites coupes dorées. Ressemble à une boutique en ligne de sport ou une appli de stats de football.">
@@ -415,6 +416,7 @@ header .wrap{min-height:52px;gap:8px}header .brand{font-size:24px}header .blogo{
 @media (max-width:700px){.pband p{display:none}#v-club .pband p{display:block;font-size:14px;margin-top:2px}
  .cdfhero{padding:12px 0 10px}.cdfhero h2{font-size:26px}.cdfhero p{font-size:14px;margin:2px 0}.cdftro{width:52px;height:auto}.cdfcd{margin-top:6px;padding:4px 12px;font-size:14px}.cdfcd b{font-size:17px}}
 #v-resumes [data-sub]>h3.sec:first-child{display:none}
+.ytgo{display:block;width:100%;margin-top:6px;background:transparent;color:var(--soft);border:1px dashed var(--line);font-size:14px;min-height:40px}
 </style>
 <script>try{var t=localStorage.getItem("fmtheme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -1063,7 +1065,11 @@ function renderTeam(id){const[lg,si]=id.split("-"),L=LG[lg],i=+si;if(!L||!L.t[i]
 const VIDS=[["PSG", "PFC", "2026-12-12", "PSG 2-0 Paris FC : Vitinha et Ndjantou", "OOJ4Wgt-4oM", "Ligue 1 McDonald's"], ["OGCN", "RCL", "2026-12-12", "Nice 1-2 Lens : Thauvin régale Sotoca", "XEkx6B1ZedM", "Ligue 1 McDonald's"], ["SCO", "RCSA", "2026-12-12", "Angers 1-0 Strasbourg", "2iF31E0cN1w", "Ligue 1 McDonald's"], ["SB29", "ESTAC", "2026-12-12", "Brest 0-1 Troyes : Diawara à la 99e", "UpqoEeUf3kk", "Ligue 1 McDonald's"], ["HAC", "LMFC", "2026-12-12", "Le Havre 2-0 Le Mans : top but de Maja", "JIEFIYzga2s", "Ligue 1 McDonald's"], ["AJA", "TFC", "2026-12-11", "Auxerre 1-1 Toulouse", "GJccD2UOhF4", "Ligue 1 McDonald's"], ["FCL", "LOSC", "2026-12-13", "Lorient 2-0 Lille : coup de canon de Mbamba", "yWOqE3S4pGc", "Ligue 1 McDonald's"], ["SRFC", "ASM", "2026-12-13", "Rennes 4-2 Monaco", "FY_NLBeR1s4", "Ligue 1 McDonald's"], ["OL", "OM", "2026-12-13", "Lyon 1-2 OM : doublé de Gouiri", "Tw13rWXTu1I", "Ligue 1 McDonald's"]];
 const VJ=[["","","2026-12-13","Le résumé de la 14e journée","IgGRny6jQNQ","Ligue 1 McDonald's"],["","","2026-12-13","Tous les buts de la 14e journée","4oYiY-_ThsY","Ligue 1 McDonald's"]];
 const vidHTML=list=>list.map(v=>`<div class="yt"><b>${esc(v[3])}</b><button class="ytf ytp" type="button" data-y="${v[4]}" data-t="${esc(v[3])}" aria-label="Lire : ${esc(v[3])}"><img src="https://i.ytimg.com/vi/${v[4]}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="ytplay">▶</span></button><small>Source : chaîne YouTube officielle ${esc(v[5])} (la Ligue de football professionnel).</small></div>`).join("");
-document.addEventListener("click",e=>{const b=e.target.closest(".ytp");if(!b)return;const d=document.createElement("div");d.className="ytf";d.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.y}?playsinline=1&rel=0&autoplay=1" title="${b.dataset.t}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;b.replaceWith(d)});
+document.addEventListener("click",e=>{const b=e.target.closest(".ytp");if(!b)return;const d=document.createElement("div");d.className="ytf";{const mc=document.getElementById("mclose"),mu=document.getElementById("mus");if(mc&&mu&&!mu.hidden)mc.click()}/* une seule vidéo à la fois : on coupe la musique */
+ /* lecteur officiel YouTube (même code que « Partager > Intégrer ») : youtube.com + referrerpolicy + origin, sinon erreur 153 ou vidéo refusée */
+ const og=/^https?:/.test(location.protocol)?"&origin="+encodeURIComponent(location.origin):"";
+ d.innerHTML=`<iframe src="https://www.youtube.com/embed/${b.dataset.y}?playsinline=1&rel=0&autoplay=1${og}" title="${b.dataset.t}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe><button type="button" class="ytgo" data-yo="${b.dataset.y}">La vidéo ne démarre pas ? Ouvre-la dans YouTube ▶️</button>`;b.replaceWith(d)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-yo]");if(b)window.open("https://youtu.be/"+b.dataset.yo,"_blank","noopener")});
 function loadX(){}
 
 const vidsFor=k=>{const l=VIDS.filter(v=>v[0]==k||v[1]==k);return l.length?`<h3 class="sec">Vidéos</h3><div class="more" style="margin-top:0" id="cvid">${vidHTML(l)}</div>`:""};
@@ -1971,7 +1977,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 </script>
 <script>
 /* Mise à jour automatique (appli sur l'écran d'accueil) */
-var APPV="2026-12-21.2";
+var APPV="2026-12-21.3";
 /* les boutons ronds (thème, son) se poussent quand on fait défiler, puis reviennent */
 (()=>{let t=0,y=scrollY;addEventListener("scroll",()=>{if(Math.abs(scrollY-y)<8)return;y=scrollY;document.body.classList.add("fabh");clearTimeout(t);t=setTimeout(()=>document.body.classList.remove("fabh"),800)},{passive:true})})();
 (function(){let busy=false,last=0;async function chk(){const now=Date.now();if(busy||now-last<30000||!/^https?:/.test(location.protocol))return;busy=true;last=now;
