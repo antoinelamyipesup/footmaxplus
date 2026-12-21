@@ -387,23 +387,40 @@ details.trd p{margin:8px 0 2px;font-size:15px;background:var(--card);border-radi
 .pscol{display:flex;gap:10px}.pscol label{flex:1;font-size:14px}.pscol input{width:100%;height:46px;border:1px solid var(--line);border-radius:10px;padding:2px;background:var(--card)}
 .psform .two{display:grid;grid-template-columns:2fr 1fr;gap:10px}.psform .two input{padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 .fcal{margin:10px 0;background:var(--card);border-radius:12px;padding:8px 12px}.fcal summary{font-weight:700;cursor:pointer;min-height:36px;display:flex;align-items:center}.fcrow{display:flex;gap:12px;padding:8px 0;border-top:1px solid var(--line);align-items:center}.fcd{flex:none;width:86px;font-weight:700;color:var(--pt);font-size:14px;line-height:1.25}.fcrow small{display:block;color:var(--soft);font-size:13px}
+
+/* ===== nouvelle organisation (21/12) : barre d'onglets en bas + sous-menus ===== */
+header .brand{margin-right:auto}#plusb{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;font-size:20px;min-width:44px}
+nav.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;justify-content:space-around;gap:0;margin:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));background:var(--pitch);border-top:1px solid #ffffff33;box-shadow:0 -4px 16px #0003;overflow:visible;max-width:none}
+nav.tabbar a{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 2px;min-height:54px;border-radius:12px;font-size:12px;font-weight:700;color:#d8f0e2;text-align:center}
+nav.tabbar a .ti{font-size:22px;line-height:1}nav.tabbar a .tl{white-space:nowrap}
+nav.tabbar a.on{background:#ffffff22;color:#fff}nav.tabbar a.on .tl{color:#ffd400}
+body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+#snd,#thm,#thmt{display:none!important}
+#mus{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.subnav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:14px 0 16px;padding:2px 0 4px;-webkit-overflow-scrolling:touch}.subnav::-webkit-scrollbar{display:none}.subnav:empty{display:none}
+.subnav a{flex:none;white-space:nowrap;text-decoration:none;background:var(--pitch2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:700;font-size:15px;min-height:40px;display:inline-flex;align-items:center}
+.subnav a.on{background:var(--pitch);color:#fff;border-color:var(--pitch)}
+.plist2{display:flex;flex-direction:column;gap:8px;margin:16px 0}
+.prw{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:10px;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:56px;text-decoration:none;font:inherit}
+.prw span{font-size:24px}.prw small{color:var(--soft);font-weight:600}
+#v-plus .cocab{margin-bottom:14px}
+.une{display:grid;gap:10px}.une a{display:block;text-decoration:none;color:var(--ink);background:var(--pitch2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.une a small{display:block;color:var(--soft)}.une a b{display:block;font-size:17px}
+#jgch{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px}#jgch::-webkit-scrollbar{display:none}#jgch .chip{flex:none;white-space:nowrap}
 </style>
 <script>try{var t=localStorage.getItem("fmtheme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <header><div class="wrap">
- <a class="brand" href="#boutique"><svg class="blogo" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="hdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14935a"/><stop offset="1" stop-color="#0b6b3f"/></linearGradient><clipPath id="hdc"><circle cx="46" cy="56" r="27"/></clipPath></defs><rect width="100" height="100" rx="22" fill="url(#hdg)"/><g stroke="#ffd400" stroke-width="4.5" stroke-linecap="round"><line x1="6" y1="44" x2="15" y2="44"/><line x1="4" y1="56" x2="16" y2="56"/><line x1="6" y1="68" x2="15" y2="68"/></g><circle cx="46" cy="56" r="27" fill="#fff"/><g clip-path="url(#hdc)" fill="#0b3d26" stroke="#0b3d26" stroke-width="2"><polygon points="46.0,46.5 55.0,53.1 51.6,63.7 40.4,63.7 37.0,53.1"/><line x1="46.0" y1="46.5" x2="46.0" y2="33.7"/><line x1="55.0" y1="53.1" x2="67.2" y2="49.1"/><line x1="51.6" y1="63.7" x2="59.1" y2="74.1"/><line x1="40.4" y1="63.7" x2="32.9" y2="74.1"/><line x1="37.0" y1="53.1" x2="24.8" y2="49.1"/><polygon points="46.0,36.4 39.8,31.9 42.2,24.6 49.8,24.6 52.2,31.9"/><polygon points="64.7,49.9 67.0,42.7 74.7,42.7 77.0,49.9 70.8,54.4"/><polygon points="57.5,71.9 65.2,71.9 67.5,79.1 61.4,83.6 55.2,79.1"/><polygon points="34.5,71.9 36.8,79.1 30.6,83.6 24.5,79.1 26.8,71.9"/><polygon points="27.3,49.9 21.2,54.4 15.0,49.9 17.3,42.7 25.0,42.7"/></g><circle cx="46" cy="56" r="27" fill="none" stroke="#0b3d26" stroke-width="2.5"/><circle cx="76" cy="25" r="17" fill="#ffd400" stroke="#0b6b3f" stroke-width="3.5"/><path d="M76 15.5v19M66.5 25h19" stroke="#d02818" stroke-width="6" stroke-linecap="round"/></svg>FOOT MAX <b>+</b></a>
- <button id="cocah" class="lang" type="button" aria-label="Payez-moi un coca" title="Payez-moi un coca">🥤</button>
+ <a class="brand" href="#accueil"><svg class="blogo" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="hdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14935a"/><stop offset="1" stop-color="#0b6b3f"/></linearGradient><clipPath id="hdc"><circle cx="46" cy="56" r="27"/></clipPath></defs><rect width="100" height="100" rx="22" fill="url(#hdg)"/><g stroke="#ffd400" stroke-width="4.5" stroke-linecap="round"><line x1="6" y1="44" x2="15" y2="44"/><line x1="4" y1="56" x2="16" y2="56"/><line x1="6" y1="68" x2="15" y2="68"/></g><circle cx="46" cy="56" r="27" fill="#fff"/><g clip-path="url(#hdc)" fill="#0b3d26" stroke="#0b3d26" stroke-width="2"><polygon points="46.0,46.5 55.0,53.1 51.6,63.7 40.4,63.7 37.0,53.1"/><line x1="46.0" y1="46.5" x2="46.0" y2="33.7"/><line x1="55.0" y1="53.1" x2="67.2" y2="49.1"/><line x1="51.6" y1="63.7" x2="59.1" y2="74.1"/><line x1="40.4" y1="63.7" x2="32.9" y2="74.1"/><line x1="37.0" y1="53.1" x2="24.8" y2="49.1"/><polygon points="46.0,36.4 39.8,31.9 42.2,24.6 49.8,24.6 52.2,31.9"/><polygon points="64.7,49.9 67.0,42.7 74.7,42.7 77.0,49.9 70.8,54.4"/><polygon points="57.5,71.9 65.2,71.9 67.5,79.1 61.4,83.6 55.2,79.1"/><polygon points="34.5,71.9 36.8,79.1 30.6,83.6 24.5,79.1 26.8,71.9"/><polygon points="27.3,49.9 21.2,54.4 15.0,49.9 17.3,42.7 25.0,42.7"/></g><circle cx="46" cy="56" r="27" fill="none" stroke="#0b3d26" stroke-width="2.5"/><circle cx="76" cy="25" r="17" fill="#ffd400" stroke="#0b6b3f" stroke-width="3.5"/><path d="M76 15.5v19M66.5 25h19" stroke="#d02818" stroke-width="6" stroke-linecap="round"/></svg>FOOT MAX <b>+</b></a>
  <button id="sbtn" class="lang" aria-label="Rechercher">🔍</button>
- <button id="lang" class="lang">EN</button>
- <nav>
-  <a href="#boutique" data-v="boutique">Boutique</a>
-  <a href="#joueurs" data-v="joueurs">Joueurs</a>
-  <a href="#equipes" data-v="equipes">Équipes</a>
-  <a href="#resumes" data-v="resumes">Actu</a>
-  <a href="#classements" data-v="classements">Classement</a>
-  <a href="#jeux" data-v="jeux">Jeux</a>
-  <a href="#panier" data-v="panier" aria-label="Panier"><span class="pico">🛒</span><span class="ptx">Panier</span> <span class="count" id="count">0</span></a>
+ <a id="plusb" class="lang" href="#plus" aria-label="Plus : réglages, partage, vidéo">☰</a>
+ <button id="lang" class="lang" hidden>EN</button><span id="count" hidden>0</span>
+ <nav class="tabbar" aria-label="Menu principal">
+  <a href="#accueil" data-v="accueil"><span class="ti">🏠</span><span class="tl">Accueil</span></a>
+  <a href="#classements" data-v="compet"><span class="ti">🏆</span><span class="tl">Compétitions</span></a>
+  <a href="#equipes" data-v="clubs"><span class="ti">⚽</span><span class="tl">Clubs</span></a>
+  <a href="#resumes" data-v="actu"><span class="ti">📰</span><span class="tl">Actu</span></a>
+  <a href="#jeux" data-v="jeux"><span class="ti">🎮</span><span class="tl">Jeux</span></a>
  </nav>
 </div></header>
 <div id="srch" hidden><div class="sbox"><div class="srow"><input id="sq" type="search" placeholder="Joueur, club, stade, pays…" autocomplete="off" enterkeyhint="search"><button id="sX" aria-label="Fermer">✕</button></div><div id="sres"><p class="note">Tape au moins 2 lettres. Exemples : Mbappé, Lens, Vélodrome, Brésil.</p></div></div></div>
@@ -417,10 +434,9 @@ details.trd p{margin:8px 0 2px;font-size:15px;background:var(--card);border-radi
  <section class="wrap" id="fdm" hidden></section>
  <section class="wrap" id="jds"></section>
  <section class="wrap" id="savais"></section>
- <section class="wrap" id="fmvid"><div class="cocab"><h3>🎬 La vidéo officielle Foot Max +</h3><video class="fmv" src="video/foot-max-video.mp4?v=4" poster="video/affiche.jpg" controls playsinline preload="none"></video></div></section>
- <section class="wrap" id="coca"><div class="cocab"><h3>🥤 Payez-moi un coca</h3><p>Foot Max + a été créée par un jeune fan de foot et de Gims, qui a tout fait lui-même. J'espère que vous aimez l'appli ! Si elle vous plaît, vous pouvez offrir un coca pour soutenir son créateur.</p><button class="cocabtn" type="button">Payez-moi un coca 🥤</button><small>Le paiement se fait sur PayPal, sur le compte d'un parent. C'est un don libre et facultatif : l'appli reste gratuite.</small></div></section>
- <section class="wrap"><div class="shbox"><b>📤 Fais découvrir Foot Max + à tes potes</b><button class="shbtn" type="button">Partager l'appli</button><small class="shmsg" hidden></small></div></section>
- <div class="wrap"><a class="jpromo" href="#jeux"><span>🎮</span><span><b>Quiz foot et compo de rêve</b><small>Teste tes connaissances et crée ton équipe idéale</small></span><span>›</span></a></div>
+ <div class="wrap"><a class="jpromo" href="#jeux/mys"><span>🕵️</span><span><b>Le joueur mystère du jour</b><small>Un joueur de Ligue 1 à deviner avec 6 indices, et un nouveau chaque jour</small></span><span>›</span></a></div>
+ <section class="wrap" id="une"></section>
+ <div id="shopz" hidden>
  <div class="hero"><div class="wrap">
   <div>
    <h1>Des maillots qui donnent envie de jouer.</h1>
@@ -434,7 +450,8 @@ details.trd p{margin:8px 0 2px;font-size:15px;background:var(--card);border-radi
   <div class="grid" id="grid"></div>
   <div id="perso"></div>
  </section>
-</div>
+ </div>
+ </div>
 
 <div id="v-don" hidden>
  <section class="wrap" style="padding-top:18px"><div class="cocab dpage">
@@ -450,6 +467,21 @@ details.trd p{margin:8px 0 2px;font-size:15px;background:var(--card);border-radi
   <p style="margin-top:12px"><button class="ghost dfree" type="button">Choisir un autre montant</button></p>
   <small>Le paiement se fait sur PayPal, sur le compte d'un parent. C'est un don libre et facultatif : l'appli reste 100 % gratuite et rien n'est débloqué en échange. Si tu es mineur, demande d'abord à un adulte.</small>
  </div></section>
+</div>
+<div id="v-plus" hidden>
+ <div class="pband"><div class="wrap"><h2>Plus</h2><p>Réglages, partage et la vidéo officielle</p></div></div>
+ <section class="wrap">
+  <div class="plist2">
+   <button type="button" class="prw" data-pl="thm"><span>🌗</span><b>Thème clair ou sombre</b><small id="plThm"></small></button>
+   <button type="button" class="prw" data-pl="snd"><span>🎵</span><b>Musique : GIMS &amp; Sting, « Reste »</b><small id="plSnd"></small></button>
+   <button type="button" class="prw" data-pl="lang"><span>🌍</span><b>Langue</b><small id="plLang"></small></button>
+   <a class="prw" href="#jeux/bad"><span>🏅</span><b>Mes badges</b><small>›</small></a>
+  </div>
+  <div id="fmvid"><div class="cocab"><h3>🎬 La vidéo officielle Foot Max +</h3><video class="fmv" src="video/foot-max-video.mp4?v=4" poster="video/affiche.jpg" controls playsinline preload="none"></video></div></div>
+  <div id="coca"><div class="cocab"><h3>🥤 Payez-moi un coca</h3><p>Foot Max + a été créée par un jeune fan de foot et de Gims, qui a tout fait lui-même. J'espère que vous aimez l'appli ! Si elle vous plaît, vous pouvez offrir un coca pour soutenir son créateur.</p><button class="cocabtn" type="button">Payez-moi un coca 🥤</button><small>Le paiement se fait sur PayPal, sur le compte d'un parent. C'est un don libre et facultatif : l'appli reste gratuite.</small></div></div>
+  <div><div class="shbox"><b>📤 Fais découvrir Foot Max + à tes potes</b><button class="shbtn" type="button">Partager l'appli</button><small class="shmsg" hidden></small></div></div>
+  <div class="cocab"><h3>📲 Mettre l'appli sur ton écran d'accueil</h3><p>Dans Safari, touche le bouton <b>Partager</b> ⬆️ en bas, puis <b>« Sur l'écran d'accueil »</b>. Foot Max + s'ouvre alors comme une vraie appli.</p></div>
+ </section>
 </div>
 <div id="v-premium" hidden>
  <div class="pband"><div class="wrap"><h2>Foot Max + Premium ⭐</h2><p>Encore plus de foot, pour les vrais fans</p></div></div>
@@ -473,6 +505,7 @@ details.trd p{margin:8px 0 2px;font-size:15px;background:var(--card);border-radi
 <div id="v-joueurs" hidden>
  <div class="pband"><div class="wrap"><h2>Fiches joueurs</h2><p>Ligue 1, Ligue 2, Ligue des champions et 4 grands championnats, saison 2026-27</p></div></div>
  <section class="wrap">
+  <div class="subnav" data-grp="clubs"></div>
   <div class="search">
    <input id="q" type="search" placeholder="Cherche un joueur, un club, un pays (dans toutes les équipes)…" aria-label="Chercher un joueur">
    <label style="flex:1 1 220px">Équipe<input id="tq" type="search" placeholder="Tape une équipe : PSG, Lyon, Barça…" autocomplete="off"><select id="teams"></select><span id="tsug" class="tsug"></span></label>
@@ -489,6 +522,8 @@ details.trd p{margin:8px 0 2px;font-size:15px;background:var(--card);border-radi
 <div id="v-resumes" hidden>
  <div class="pband"><div class="wrap"><h2>Actu foot</h2><p>Infos chocs, mercato et résumés des matchs</p></div></div>
  <section class="wrap">
+  <div class="subnav" data-grp="actu"></div>
+  <div data-sub="">
   <h3 class="sec">Infos chocs ⚡</h3>
   <div class="more" style="margin-top:0">
    <details class="choc"><summary><small>12/12/2026</small><b>Regragui nouvel entraîneur de Rennes</b><span>L'ancien sélectionneur du Maroc remplace Franck Haise, renvoyé fin novembre. Il arrive lundi 14 décembre.</span><i class="plus" aria-hidden="true">+</i></summary><p>Le Stade Rennais a choisi Walid Regragui, ancien sélectionneur du Maroc, pour remplacer Franck Haise, renvoyé fin novembre. Il prend ses fonctions lundi 14 décembre, juste après le match contre Monaco. L'entraîneur intérimaire, Sébastien Tambouret, rend sa place après deux victoires de suite. Le premier match de Regragui sera un 32e de finale de Coupe de France contre Sablé FC.</p><small class="src">Résumé Foot Max + · source : Maxifoot</small></details>
@@ -499,16 +534,19 @@ details.trd p{margin:8px 0 2px;font-size:15px;background:var(--card);border-radi
    <details class="choc"><summary><small>07/12/2026</small><b>Projet d'enlèvement de Kylian Mbappé déjoué</b><span>Six jeunes de 15 à 18 ans ont été arrêtés le 30 novembre en région parisienne. Ils sont soupçonnés d'avoir préparé l'enlèvement de Mbappé et d'autres personnes riches.</span><i class="plus" aria-hidden="true">+</i></summary><p>Six jeunes de 15 à 18 ans ont été arrêtés le 30 novembre 2026 en région parisienne. D'après l'enquête, ils préparaient des cambriolages chez des personnes riches, dont Kylian Mbappé, à partir d'une liste d'adresses. Le projet aurait été dirigé depuis la prison par un autre jeune déjà détenu. Cinq suspects ont reconnu les faits et ont été présentés à un juge.</p><small class="src">Résumé Foot Max + · source : Maxifoot</small></details>
    <details class="choc"><summary><small>24/11/2026</small><b>Le Sénégal récupère la CAN 2025</b><span>Le Tribunal arbitral du sport rend le titre au Sénégal, vainqueur 1-0 du Maroc en finale. La CAF l'avait donné au Maroc en mars.</span><i class="plus" aria-hidden="true">+</i></summary><p>La finale de la CAN 2025, jouée à Rabat le 18 janvier, avait été gagnée 1-0 par le Sénégal après prolongation. En mars, la Confédération africaine de football avait donné le titre au Maroc, à cause d'une interruption du match pour contester un penalty. Le 24 novembre 2026, le Tribunal arbitral du sport a rendu le titre au Sénégal, à l'unanimité. Le Maroc veut faire appel devant la justice suisse.</p><small class="src">Résumé Foot Max + · source : La DH (dépêche AFP)</small></details>
    <p class="note">Que des infos vraies. Touche le + pour en savoir plus : on résume l'article en quelques lignes, avec le nom de la source.</p></div>
-  <h3 class="sec" style="margin-top:28px">Mercato</h3>
+  </div><div data-sub="mercato">
+  <h3 class="sec" style="margin-top:0">Mercato</h3>
   <div class="more" style="margin-top:0"><h3>Transferts officiels</h3><p style="margin:0 0 8px">Les transferts de l'été 2026 : tous ceux de la Ligue 1 et les plus gros à l'étranger, du plus cher au moins cher (prêts et joueurs libres à la fin).</p><div id="moff"></div>
    <p style="margin:12px 0 4px"><b>Officiel aussi :</b> Federico Valverde (04/12) : prolonge au Real Madrid jusqu'en 2031.</p>
    <p class="note">Source : <a href="https://www.footmercato.net/france/ligue-1/2026-2027/tableau" target="_blank" rel="noopener">Foot Mercato</a> (top 10), <a href="https://morning-foot.com/transferts-ligue-1-2026-officiels-2/" target="_blank" rel="noopener">Morning Foot</a> (liste par club, mise à jour le 7 juillet 2026 : les montants peuvent varier selon les sites) et <a href="https://www.maxifoot.fr/mercato/transfert-etranger.php" target="_blank" rel="noopener">Maxifoot</a> (gros transferts étrangers).</p></div>
   <div class="more"><h3>Rumeurs</h3><p style="margin:0 0 8px">Ce ne sont <b>pas</b> des transferts faits : juste ce que disent les journaux. Le mercato d'hiver ouvre en janvier.</p><div id="mrum"></div></div>
-  <h3 class="sec" style="margin-top:28px">Vidéos</h3>
+  </div><div data-sub="videos">
+  <h3 class="sec" style="margin-top:0">Vidéos</h3>
   <div class="more" style="margin-top:0"><h3>🎬 Toutes les vidéos Foot Max +</h3><div class="fmvg"><figure><video class="fmv" src="video/foot-max-video.mp4?v=4" poster="video/affiche.jpg" controls playsinline preload="none"></video><figcaption>La vidéo officielle</figcaption></figure><figure><video class="fmv" src="video/1-cartes-max.mp4" poster="video/1-cartes-max.jpg" controls playsinline preload="none"></video><figcaption>Cartes Max</figcaption></figure><figure><video class="fmv" src="video/2-quiz-foot.mp4" poster="video/2-quiz-foot.jpg" controls playsinline preload="none"></video><figcaption>Quiz foot</figcaption></figure><figure><video class="fmv" src="video/3-tout-le-foot.mp4" poster="video/3-tout-le-foot.jpg" controls playsinline preload="none"></video><figcaption>Tout le foot</figcaption></figure></div></div>
   <div class="more" style="margin-top:14px"><h3>⚽ Résumés de la 14e journée de Ligue 1</h3><p style="margin:0 0 8px">Les vrais résumés officiels de la Ligue 1, match par match. Touche une vidéo pour la lancer. Tu les retrouves aussi en ouvrant le match sur la page du club.</p><div id="vresum"></div></div>
   <div class="more" style="margin-top:14px"><h3>Vidéos Ligue 1+ sur X</h3><p style="margin:0 0 8px">Vidéos officielles du compte X @ligue1plus. Tu les retrouves aussi en ouvrant le match sur la page du club.</p><div id="vids"></div></div>
-  <h3 class="sec" style="margin-top:28px">Résumés</h3>
+  </div><div data-sub="resumes">
+  <h3 class="sec" style="margin-top:0">Résumés</h3>
   <div class="more" style="margin-top:0">
    <h3>📰 Les résumés écrits de la 14e journée</h3>
    <p style="margin:0 0 8px">Les 9 matchs racontés comme dans le journal. Touche un match pour lire tout le résumé.</p>
@@ -529,30 +567,36 @@ details.trd p{margin:8px 0 2px;font-size:15px;background:var(--card);border-radi
    <p class="note">Ligue 1+ est payant (à partir de 11,99 € par mois). Les vidéos s'ouvrent sur le site officiel : Foot Max + n'héberge aucune vidéo de match.</p>
   </div>
   <div class="more"><h3>Les 18 clubs de la saison 2026-27</h3><div class="chips" id="rclubs"></div><p class="note">Touche un club pour voir ses matchs.</p></div>
+  </div>
  </section>
 </div>
 
 <div id="v-classements" hidden>
- <div class="pband"><div class="wrap"><h2>Classements</h2><p>France, Coupes d'Europe, Ligue des nations et grands championnats, saison 2026-27</p></div></div>
+ <div class="pband"><div class="wrap"><h2>Compétitions</h2><p>France, Coupes d'Europe, Ligue des nations et grands championnats, saison 2026-27</p></div></div>
  <section class="wrap">
-  <a class="jpromo cdfpromo" href="#cdf" style="margin:0 0 16px"><span>🏆</span><span><b>Coupe de France 2026-27</b><small>Le tableau des 32es de finale et ton pronostic</small></span><span>›</span></a>
+  <div class="subnav" data-grp="compet"></div>
+  <div data-sub="">
   <div class="more" id="fav" style="margin-top:0;margin-bottom:16px"></div>
   <div class="chips" id="ligs"></div>
   <div class="tblw"><table class="tbl" id="tbl"></table></div>
   <p class="note" id="tblsrc"></p>
   <div class="more" id="lday"></div>
   <div class="more" id="pron" hidden></div>
-  <h3 class="sec" style="margin-top:28px" id="scor">Buteurs et passeurs de Ligue 1</h3>
+  </div><div data-sub="buteurs">
+  <h3 class="sec" style="margin-top:0" id="scor">Buteurs et passeurs de Ligue 1</h3>
   <div class="chips" id="scch"></div>
   <div class="more" style="margin-top:0"><div id="sclist"></div><p class="note">Calculé avec les fiches joueurs (source <a href="https://www.footmercato.net/france/ligue-1/" target="_blank" rel="noopener">Foot Mercato</a>, stats de la saison 2026-27 avec le club, relevées le 12 décembre 2026). Touche un joueur pour voir sa fiche.</p></div>
-  <h3 class="sec" style="margin-top:28px" id="bo">Ballon d'or 2026</h3>
+  </div><div data-sub="bo">
+  <h3 class="sec" style="margin-top:0" id="bo">Ballon d'or 2026</h3>
   <div class="more" style="margin-top:0"><p style="margin:0 0 8px">Remis le lundi 26 octobre 2026 au Palladium de Londres (70e édition).</p><div id="bolist"></div>
    <h3 style="margin-top:18px">Les autres trophées 2026</h3><dl class="det" id="boaw"></dl>
    <h3 style="margin-top:18px">Tous les Ballons d'or</h3><div id="bohist"></div>
    <p class="note">Sources : <a href="https://www.lalibre.be/dernieres-depeches/2026/10/27/ballon-dor-le-classement-masculin-2026-complet-MD2IQWP5JBDP5JGCASOU5QRDVU/" target="_blank" rel="noopener">La Libre (classement complet)</a> et <a href="https://www.si.com/soccer/ballon-dor-2026-winners-full-list" target="_blank" rel="noopener">Sports Illustrated (trophées)</a>. Les points n'ont pas été publiés en entier, je ne les montre pas.</p></div>
-  <h3 class="sec" style="margin-top:28px" id="cups">Grandes coupes</h3>
+  </div><div data-sub="cups">
+  <h3 class="sec" style="margin-top:0" id="cups">Grandes coupes</h3>
   <div class="chips" id="cupch"></div>
   <div class="more" style="margin-top:0"><p style="margin:0 0 8px" id="cupinfo"></p><div id="cuplist"></div><p class="note" id="cupsrc"></p></div>
+  </div>
  </section>
 </div>
 
@@ -562,8 +606,8 @@ details.trd p{margin:8px 0 2px;font-size:15px;background:var(--card);border-radi
 </div>
 
 <div id="v-equipes" hidden>
- <div class="pband"><div class="wrap"><h2>Équipes</h2><p>Tous les matchs de la saison 2026-27, en France et dans les grands championnats</p></div></div>
- <section class="wrap"><div class="chips" id="eqlg" style="margin-bottom:14px"></div><div class="tcl" id="tclubs"></div><p class="note">Touche une équipe pour voir tous ses matchs, son bilan et ses prochains rendez-vous.</p><h3 class="sec">🗺️ La carte des stades de Ligue 1</h3><div id="smap"></div><p class="note">Capacités et dates d'ouverture : rubrique « Le stade » de chaque club (Wikipédia). Le Parc des Princes et le stade Jean-Bouin sont voisins, à Paris.</p></section>
+ <div class="pband"><div class="wrap"><h2>Clubs &amp; joueurs</h2><p>Tous les matchs de la saison 2026-27, en France et dans les grands championnats</p></div></div>
+ <section class="wrap"><div class="subnav" data-grp="clubs"></div><div data-sub=""><div class="chips" id="eqlg" style="margin-bottom:14px"></div><div class="tcl" id="tclubs"></div><p class="note">Touche une équipe pour voir tous ses matchs, son bilan et ses prochains rendez-vous.</p></div><div data-sub="stades"><h3 class="sec" style="margin-top:0">🗺️ La carte des stades de Ligue 1</h3><div id="smap"></div><p class="note">Capacités et dates d'ouverture : rubrique « Le stade » de chaque club (Wikipédia). Le Parc des Princes et le stade Jean-Bouin sont voisins, à Paris.</p></div></section>
 </div>
 
 <div id="v-cdf" hidden>
@@ -572,6 +616,7 @@ details.trd p{margin:8px 0 2px;font-size:15px;background:var(--card);border-radi
   <div><h2>Coupe de France 2026-27</h2><p>110e édition · finale le samedi 15 mai 2027 au Stade de France</p><div class="cdfcd" id="cdfcd"></div></div>
  </div></div>
  <section class="wrap">
+  <div class="subnav" data-grp="compet"></div>
   <h3 class="sec" style="margin-top:18px">🛣️ La route du Stade de France</h3>
   <div class="cdfroad" id="cdfroad"></div>
   <div class="cdfmode" id="cdfmode"><button type="button" data-m="vrai" class="on">📋 Le vrai tableau</button><button type="button" data-m="moi">🔮 Mon tournoi</button></div>
@@ -589,6 +634,7 @@ details.trd p{margin:8px 0 2px;font-size:15px;background:var(--card);border-radi
 
 <div id="v-club" hidden>
  <div class="pband"><div class="wrap"><h2 id="clubT"></h2><p id="clubS">Ligue 1 · saison 2026-27</p></div></div>
+ <div class="wrap"><div class="subnav" data-grp="clubs"></div></div>
  <section class="wrap" id="clubB"></section>
 </div>
 
@@ -854,14 +900,22 @@ $("#more").addEventListener("click",()=>{lim+=60;renderPlayers()});
 $("#poss").addEventListener("click",e=>{const b=e.target.closest("[data-pos]");if(b){pos=b.dataset.pos;renderPlayers()}});
 $("#plist").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b){sel=+b.dataset.i;renderPlayers();const y=$("#fiche").getBoundingClientRect().top+scrollY-$("header").offsetHeight-8;scrollTo({top:y,behavior:"smooth"})}});
 
+const SUBS={compet:[["Classements","classements"],["Coupe de France","cdf"],["Buteurs","classements/buteurs"],["Ballon d'or","classements/bo"],["Palmarès","classements/cups"]],
+ clubs:[["Clubs","equipes"],["Joueurs","joueurs"],["Équipe de France","club-FRA"],["Stades","equipes/stades"]],
+ actu:[["Infos","resumes"],["Mercato","resumes/mercato"],["Résumés","resumes/resumes"],["Vidéos","resumes/videos"]]};
 function route(){
- const h=location.hash.slice(1),v=["joueurs","panier","resumes","classements","equipes","premium","jeux","don","cdf"].includes(h)?h:h.startsWith("club-")||h.startsWith("t-")?"club":"boutique";
+ const full=location.hash.slice(1),[h0,sub=""]=full.split("/"),h=h0=="accueil"?"boutique":h0,
+  v=["joueurs","panier","resumes","classements","equipes","premium","jeux","don","cdf","plus"].includes(h)?h:h.startsWith("club-")||h.startsWith("t-")?"club":"boutique";
  if(h=="resumes")loadX($("#vids"));if(h.startsWith("club-"))renderClub(h.slice(5));else if(h.startsWith("t-"))renderTeam(h.slice(2));
- if(h=="jeux")renderJeux();
+ if(h=="jeux"){if(sub&&typeof jg!="undefined")jg=sub;renderJeux()}
+ if(h=="plus"&&typeof plusSync=="function")plusSync();
  if(h=="cdf")renderCDF();{const s=document.getElementById("cdfsheet");if(s)s.hidden=true}
- for(const x of ["boutique","joueurs","panier","resumes","classements","club","equipes","premium","jeux","don","cdf"])$("#v-"+x).hidden=x!=v;
- document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v==(v=="club"?"equipes":v=="cdf"?"classements":v)));
- if(h=="shop")$("#shop").scrollIntoView();else if(["joueurs","panier","boutique","resumes","classements","equipes","premium","jeux","don","cdf"].includes(h)||v=="club")scrollTo(0,0);
+ for(const x of ["boutique","joueurs","panier","resumes","classements","club","equipes","premium","jeux","don","cdf","plus"])$("#v-"+x).hidden=x!=v;
+ document.querySelectorAll("#v-"+v+" [data-sub]").forEach(e=>e.hidden=e.dataset.sub!=sub);
+ const tab={boutique:"accueil",classements:"compet",cdf:"compet",equipes:"clubs",joueurs:"clubs",club:"clubs",resumes:"actu",jeux:"jeux"}[v]||"";
+ document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v==tab));
+ const cur=h+(sub?"/"+sub:"");document.querySelectorAll("#v-"+v+" .subnav").forEach(n=>{const g=SUBS[n.dataset.grp]||[];n.innerHTML=g.map(([l,k])=>`<a href="#${k}"${k==cur?' class="on" aria-current="page"':""}>${l}</a>`).join("")});
+ if(h=="shop")$("#shop").scrollIntoView();else scrollTo(0,0);
 }
 addEventListener("hashchange",route);
 $("#premBtn").addEventListener("click",()=>{$("#premMsg").hidden=false});
@@ -1804,8 +1858,6 @@ const BADGES=[
  ["🥅","Tireur d'élite","Marquer 5 penaltys sur 5",()=>+(LS.get("fmpen")||0)>=5],
  ["🧤","Roi des tirs au but","Gagner 3 séances de penalty",()=>+(LS.get("fmpenw")||0)>=3],
  ["⚽","Compo de rêve","Créer ta compo de rêve",()=>!!LS.get("fmxi")],
- ["🎨","Styliste","Créer ton propre maillot",()=>LSJ("fmperso",[]).length>0],
- ["🛒","Premier panier","Mettre un maillot dans le panier",()=>cart.length>0],
  ["🏟️","Mon tournoi","Remplir ton tableau de Coupe de France",()=>!!LS.get("fmcdf")]];
 function badgeCheck(quiet){const have=LSJ("fmbadges",[]),nw=BADGES.filter(b=>!have.includes(b[1])&&b[3]());if(!nw.length)return;LSS("fmbadges",have.concat(nw.map(b=>b[1])));if(quiet)return;
  nw.forEach((b,i)=>setTimeout(()=>{const t=document.createElement("div");t.className="btoast";t.innerHTML=`<span>${b[0]}</span><span><small>Nouveau badge !</small><b>${esc(b[1])}</b></span>`;document.body.appendChild(t);setTimeout(()=>t.remove(),3200)},i*1200))}
@@ -1837,6 +1889,14 @@ function favCal(){const box=$("#favbox .fbx");if(!box||!FAV||box.querySelector("
  d.innerHTML=`<summary>📅 Voir tout le calendrier (${L.length} match${L.length>1?"s":""})</summary>${L.map(x=>{const dt=new Date(x.t);return `<div class="fcrow"><span class="fcd">${dt.toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"})}${x.exact?"<br>"+dt.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}):""}</span><span><b>${esc(x.h)} - ${esc(x.a)}</b><small>${esc(x.comp)}</small></span></div>`}).join("")}`;
  const ics=box.querySelector(".icsb");box.insertBefore(d,ics||box.querySelector(".fgo"))}
 const _rfb=renderFavBox;renderFavBox=function(){_rfb();favCal()};favCal();
+/* ---------- Page Plus et « À la une » (21/12) ---------- */
+function plusSync(){const t=document.getElementById("thm"),m=document.getElementById("mus"),l=document.getElementById("lang");
+ const T={"🌓":"Automatique","🌙":"Sombre","☀️":"Clair"};$("#plThm").textContent=t?(T[t.textContent]||"")+" ›":"";
+ $("#plSnd").textContent=m&&!m.hidden?"🔊 en marche":"🔇 coupée";$("#plLang").textContent=l&&l.textContent=="FR"?"English › Français":"Français › English"}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pl]");if(!b)return;const el=document.getElementById(b.dataset.pl);if(el)el.click();setTimeout(plusSync,50)});
+function renderUne(){const el=$("#une");if(!el)return;const c=document.querySelector("#v-resumes details.choc summary");
+ el.innerHTML=`<h3 class="sec" style="margin-top:6px">📰 À la une</h3><div class="une">${c?`<a href="#resumes"><small>${c.querySelector("small").textContent} · Info choc</small><b>${esc(c.querySelector("b").textContent)}</b></a>`:""}<a href="#resumes/mercato"><small>Mercato</small><b>Les transferts et les rumeurs</b></a><a href="#classements"><small>Compétitions</small><b>Tous les classements, de la Ligue 1 au classement FIFA</b></a></div>`}
+renderUne();
 renderMdj();renderJds();renderSavais();renderMap();setInterval(renderMdj,30000);
 sel=null;renderShop();renderCart();renderPlayers();route();
 }
@@ -1859,7 +1919,7 @@ b.onclick=e=>{e.stopPropagation();m=M[(M.indexOf(m)+1)%3];try{m=="auto"?localSto
 const b=document.getElementById("lang");b.textContent=L=="en"?"FR":"EN";b.setAttribute("aria-label",L=="en"?"Passer en français":"Switch to English");
 b.onclick=()=>{try{L=="en"?localStorage.removeItem("fmlang"):localStorage.setItem("fmlang","en")}catch(e){}location.reload()};
 if(L!="en")return;document.documentElement.lang="en";
-const D={"Boutique":"Shop","Joueurs":"Players","Équipes":"Teams","Actu":"News","Classement":"Standings","Panier":"Cart","Partager":"Share",
+const D={"Accueil":"Home","Compétitions":"Competitions","Clubs":"Clubs","Jeux":"Games","Clubs & joueurs":"Clubs & players","Classements":"Standings","Coupe de France":"French Cup","Buteurs":"Scorers","Palmarès":"Honours","Joueurs":"Players","Équipe de France":"France team","Stades":"Stadiums","Infos":"News","Résumés":"Highlights","Vidéos":"Videos","Plus":"More","À la une":"Top stories","Boutique":"Shop","Joueurs":"Players","Équipes":"Teams","Actu":"News","Classement":"Standings","Panier":"Cart","Partager":"Share",
 "Mets Foot Max + sur ton écran d'accueil":"Add Foot Max + to your home screen",": touche":": tap","en bas de Safari, puis":"at the bottom of Safari, then","« Sur l'écran d'accueil »":"“Add to Home Screen”",
 "⭐ Choisis ton club favori":"⭐ Pick your favourite club","Choisir un club de Ligue 1…":"Choose a Ligue 1 club…","📺 Matchs du jour":"📺 Today's matches","Fini":"FT","en cours":"live","terminé":"finished",
 "programme officiel (PSG.fr)":"official schedule (PSG.fr)","🏅 Joueur de la semaine":"🏅 Player of the week","💡 Le savais-tu ?":"💡 Did you know?","Une autre anecdote":"Another fact",
@@ -1901,7 +1961,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 </script>
 <script>
 /* Mise à jour automatique (appli sur l'écran d'accueil) */
-var APPV="2026-12-20.58";
+var APPV="2026-12-21.1";
 /* les boutons ronds (thème, son) se poussent quand on fait défiler, puis reviennent */
 (()=>{let t=0,y=scrollY;addEventListener("scroll",()=>{if(Math.abs(scrollY-y)<8)return;y=scrollY;document.body.classList.add("fabh");clearTimeout(t);t=setTimeout(()=>document.body.classList.remove("fabh"),800)},{passive:true})})();
 (function(){let busy=false,last=0;async function chk(){const now=Date.now();if(busy||now-last<30000||!/^https?:/.test(location.protocol))return;busy=true;last=now;
