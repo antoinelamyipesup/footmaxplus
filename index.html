@@ -489,7 +489,7 @@ header .wrap{min-height:52px;gap:8px}header .brand{font-size:24px}header .blogo{
    <button type="button" class="prw" data-pl="lang"><span>🌍</span><b>Langue</b><small id="plLang"></small></button>
    <a class="prw" href="#jeux/bad"><span>🏅</span><b>Mes badges</b><small>›</small></a>
   </div>
-  <div id="fmvid"><div class="cocab"><h3>🎬 La vidéo officielle Foot Max +</h3><video class="fmv" src="video/foot-max-video.mp4?v=4" poster="video/affiche.jpg" controls playsinline preload="none"></video></div></div>
+  <div id="fmvid"><div class="cocab"><h3>🎬 La vidéo officielle Foot Max +</h3><video class="fmv" src="video/foot-max-video.mp4?v=5" poster="video/affiche.jpg?v=5" controls playsinline preload="none"></video></div></div>
   <div id="coca"><div class="cocab"><h3>🥤 Payez-moi un coca</h3><p>Foot Max + a été créée par un jeune fan de foot et de Gims, qui a tout fait lui-même. J'espère que vous aimez l'appli ! Si elle vous plaît, vous pouvez offrir un coca pour soutenir son créateur.</p><button class="cocabtn" type="button">Payez-moi un coca 🥤</button><small>Le paiement se fait sur PayPal, sur le compte d'un parent. C'est un don libre et facultatif : l'appli reste gratuite.</small></div></div>
   <div><div class="shbox"><b>📤 Fais découvrir Foot Max + à tes potes</b><button class="shbtn" type="button">Partager l'appli</button><small class="shmsg" hidden></small></div></div>
   <div class="cocab"><h3>📲 Mettre l'appli sur ton écran d'accueil</h3><p>Dans Safari, touche le bouton <b>Partager</b> ⬆️ en bas, puis <b>« Sur l'écran d'accueil »</b>. Foot Max + s'ouvre alors comme une vraie appli.</p></div>
@@ -554,7 +554,7 @@ header .wrap{min-height:52px;gap:8px}header .brand{font-size:24px}header .blogo{
   <div class="more"><h3>Rumeurs</h3><p style="margin:0 0 8px">Ce ne sont <b>pas</b> des transferts faits : juste ce que disent les journaux. Le mercato d'hiver ouvre en janvier.</p><div id="mrum"></div></div>
   </div><div data-sub="videos">
   <h3 class="sec" style="margin-top:0">Vidéos</h3>
-  <div class="more" style="margin-top:0"><h3>🎬 Toutes les vidéos Foot Max +</h3><div class="fmvg"><figure><video class="fmv" src="video/foot-max-video.mp4?v=4" poster="video/affiche.jpg" controls playsinline preload="none"></video><figcaption>La vidéo officielle</figcaption></figure><figure><video class="fmv" src="video/1-cartes-max.mp4" poster="video/1-cartes-max.jpg" controls playsinline preload="none"></video><figcaption>Cartes Max</figcaption></figure><figure><video class="fmv" src="video/2-quiz-foot.mp4" poster="video/2-quiz-foot.jpg" controls playsinline preload="none"></video><figcaption>Quiz foot</figcaption></figure><figure><video class="fmv" src="video/3-tout-le-foot.mp4" poster="video/3-tout-le-foot.jpg" controls playsinline preload="none"></video><figcaption>Tout le foot</figcaption></figure></div></div>
+  <div class="more" style="margin-top:0"><h3>🎬 Toutes les vidéos Foot Max +</h3><div class="fmvg"><figure><video class="fmv" src="video/foot-max-video.mp4?v=5" poster="video/affiche.jpg?v=5" controls playsinline preload="none"></video><figcaption>La vidéo officielle</figcaption></figure><figure><video class="fmv" src="video/1-cartes-max.mp4?v=2" poster="video/1-cartes-max.jpg?v=2" controls playsinline preload="none"></video><figcaption>Cartes Max</figcaption></figure><figure><video class="fmv" src="video/2-quiz-foot.mp4?v=2" poster="video/2-quiz-foot.jpg?v=2" controls playsinline preload="none"></video><figcaption>Quiz foot</figcaption></figure><figure><video class="fmv" src="video/3-tout-le-foot.mp4?v=2" poster="video/3-tout-le-foot.jpg?v=2" controls playsinline preload="none"></video><figcaption>Tout le foot</figcaption></figure></div></div>
   <div class="more" style="margin-top:14px"><h3>⚽ Vidéos de la 14e journée de Ligue 1</h3><p style="margin:0 0 8px">Vidéos officielles du compte X @ligue1plus, match par match. Tu les retrouves aussi en ouvrant le match sur la page du club.</p><div id="vids"></div></div>
   <div class="more" style="margin-top:14px"><h3>⚽ Vidéos de la 13e journée de Ligue 1</h3><p style="margin:0 0 8px">Vidéos officielles du compte X @ligue1plus, match par match. Tu les retrouves aussi en ouvrant le match sur la page du club.</p><div id="vids13"></div></div>
   </div><div data-sub="resumes">
@@ -1993,7 +1993,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 </script>
 <script>
 /* Mise à jour automatique (appli sur l'écran d'accueil) */
-var APPV="2026-12-21.12";
+var APPV="2026-12-21.13";
 /* les boutons ronds (thème, son) se poussent quand on fait défiler, puis reviennent */
 (()=>{let t=0,y=scrollY;addEventListener("scroll",()=>{if(Math.abs(scrollY-y)<8)return;y=scrollY;document.body.classList.add("fabh");clearTimeout(t);t=setTimeout(()=>document.body.classList.remove("fabh"),800)},{passive:true})})();
 (function(){let busy=false,last=0;async function chk(){const now=Date.now();if(busy||now-last<30000||!/^https?:/.test(location.protocol))return;busy=true;last=now;
