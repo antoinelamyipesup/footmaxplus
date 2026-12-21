@@ -556,6 +556,7 @@ header .wrap{min-height:52px;gap:8px}header .brand{font-size:24px}header .blogo{
   <h3 class="sec" style="margin-top:0">Vidéos</h3>
   <div class="more" style="margin-top:0"><h3>🎬 Toutes les vidéos Foot Max +</h3><div class="fmvg"><figure><video class="fmv" src="video/foot-max-video.mp4?v=4" poster="video/affiche.jpg" controls playsinline preload="none"></video><figcaption>La vidéo officielle</figcaption></figure><figure><video class="fmv" src="video/1-cartes-max.mp4" poster="video/1-cartes-max.jpg" controls playsinline preload="none"></video><figcaption>Cartes Max</figcaption></figure><figure><video class="fmv" src="video/2-quiz-foot.mp4" poster="video/2-quiz-foot.jpg" controls playsinline preload="none"></video><figcaption>Quiz foot</figcaption></figure><figure><video class="fmv" src="video/3-tout-le-foot.mp4" poster="video/3-tout-le-foot.jpg" controls playsinline preload="none"></video><figcaption>Tout le foot</figcaption></figure></div></div>
   <div class="more" style="margin-top:14px"><h3>⚽ Vidéos de la 14e journée de Ligue 1</h3><p style="margin:0 0 8px">Vidéos officielles du compte X @ligue1plus, match par match. Tu les retrouves aussi en ouvrant le match sur la page du club.</p><div id="vids"></div></div>
+  <div class="more" style="margin-top:14px"><h3>⚽ Vidéos de la 13e journée de Ligue 1</h3><p style="margin:0 0 8px">Vidéos officielles du compte X @ligue1plus, match par match. Tu les retrouves aussi en ouvrant le match sur la page du club.</p><div id="vids13"></div></div>
   </div><div data-sub="resumes">
   <h3 class="sec" style="margin-top:0">Résumés</h3>
   <div class="more" style="margin-top:0">
@@ -969,9 +970,15 @@ const XV=[["OL","OM","L'ouverture du score d'Amine Gouiri, au plus près de l'ac
 ["FCL","LOSC","Le but de Noah Mbamba","2132140365704466703"],
 ["PSG","PFC","Penalty de Vitinha (1-0)","2131788650828505089"],["PSG","PFC","Arrêt de Kévin Trapp devant Ferran Torres","2131794833656148343"],["PSG","PFC","But de Quentin Ndjantou (2-0)","2131797092951601613"],
 ["SCO","RCSA","But d'Amine El Ouazzani (1-0)","2131850790507602002"],
-["AJA","TFC","Les retrouvailles de Mexès, Cissé et Guy Roux","2131469094486524065"]];
+["AJA","TFC","Les retrouvailles de Mexès, Cissé et Guy Roux","2131469094486524065"],
+["TFC","PSG","L'erreur toulousaine qui coûte cher : 6e but de la saison pour Ferran Torres","2128943681197551741",13],["TFC","PSG","Magnifique action parisienne : nouveau but de Ferran Torres (0-2)","2128947225770283198",13],["TFC","PSG","Le PSG réduit à 10 : 2e carton jaune pour Senny Mayulu","2128960550507811044",13],
+["LOSC","AJA","Le but de Cameron Archer validé par la VAR","2129253293209604252",13],
+["ASM","SCO","Matthis Abline remet Monaco dans le match","2129308431777472695",13],["ASM","SCO","La volée de Matthis Abline donne l'avantage à Monaco","2129329447719334013",13],
+["ESTAC","OL","Le missile d'Alejandro Gomes Rodriguez, son premier but en Ligue 1","2129583470171037701",13],
+["SRFC","SB29","Le bijou d'Esteban Lepaul pour égaliser","2129620175511040499",13],
+["OM","OGCN","Elye Wahi pensait débloquer la rencontre","2129684624167125054",13],["OM","OGCN","Le coup de canon de Højbjerg à la dernière minute","2129692717420589456",13],["OM","OGCN","La réaction d'Axel Witsel après le but marseillais","2129699865445720079",13]];
 /* dans Actu > Vidéos : les posts rangés match par match */
-const xvGroups=()=>{const g=[];XV.forEach(v=>{let e=g.find(x=>x[0]==v[0]&&x[1]==v[1]);if(!e){e=[v[0],v[1],[]];g.push(e)}e[2].push(v)});const nm=c=>{const k=CLUBS.find(x=>x[0]==c);return k?k[1]:c};return g.map(e=>`<h4 class="xvh">${esc(nm(e[0]))} – ${esc(nm(e[1]))}</h4>`+xvHTML(e[2],false)).join("")};
+const xvGroups=j=>{const g=[];XV.filter(v=>(v[4]||14)==j).forEach(v=>{let e=g.find(x=>x[0]==v[0]&&x[1]==v[1]);if(!e){e=[v[0],v[1],[]];g.push(e)}e[2].push(v)});const nm=c=>{const k=CLUBS.find(x=>x[0]==c);return k?k[1]:c};return g.map(e=>`<h4 class="xvh">${esc(nm(e[0]))} – ${esc(nm(e[1]))}</h4>`+xvHTML(e[2],false)).join("")};
 const xvHTML=(l,lazy)=>l.map(v=>`<div class="yt"><b>${esc(v[2])}</b><div class="xw"><iframe class="xf" scrolling="no" ${lazy?"data-src":"loading=\"lazy\" src"}="https://platform.twitter.com/embed/Tweet.html?id=${v[3]}&dnt=true&lang=fr&theme=light&hideThread=true" title="${esc(v[2])}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe></div></div>`).join("");
 /* le post X donne sa vraie hauteur : on l'applique puis on coupe le bas (date, likes, commentaires) pour ne garder que le texte et la vidéo */
 const XCUT=110;window.addEventListener("message",e=>{if(!/^https:\/\/platform\.(twitter|x)\.com$/.test(e.origin)&&e.origin!==location.origin)return;let d=e.data;try{if(typeof d=="string")d=JSON.parse(d)}catch(_){return}const m=d&&d["twttr.embed"];if(!m||m.method!="twttr.private.resize"||!m.params||!m.params[0])return;const h=+m.params[0].height;if(!(h>XCUT+120))return;document.querySelectorAll("iframe.xf").forEach(f=>{if(f.contentWindow===e.source){f.style.height=h+"px";f.parentNode.style.height=(h-XCUT)+"px"}})});
@@ -1179,7 +1186,7 @@ function renderRank(){
 }
 $("#ligs").addEventListener("click",e=>{const b=e.target.closest("[data-lig]");if(b){lig=b.dataset.lig;renderRank()}});
 $("#tbl").addEventListener("click",e=>{const t=e.target.closest("[data-club]");if(t)location.hash="club-"+t.dataset.club});
-$("#vids").innerHTML=xvGroups();renderRank();renderFav();renderScorers();renderFavBox();renderBO();renderCup();
+$("#vids").innerHTML=xvGroups(14);$("#vids13").innerHTML=xvGroups(13);renderRank();renderFav();renderScorers();renderFavBox();renderBO();renderCup();
 $("#fav").addEventListener("click",e=>{const b=e.target.closest("[data-lig]");if(b){lig=b.dataset.lig;renderRank();$("#ligs").scrollIntoView({behavior:"smooth"})}});
 $("#cupch").addEventListener("click",e=>{const b=e.target.closest("[data-cup]");if(b){cup=b.dataset.cup;renderCup()}});
 /* ---- Jeux : quiz ---- */
@@ -1985,7 +1992,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 </script>
 <script>
 /* Mise à jour automatique (appli sur l'écran d'accueil) */
-var APPV="2026-12-21.10";
+var APPV="2026-12-21.11";
 /* les boutons ronds (thème, son) se poussent quand on fait défiler, puis reviennent */
 (()=>{let t=0,y=scrollY;addEventListener("scroll",()=>{if(Math.abs(scrollY-y)<8)return;y=scrollY;document.body.classList.add("fabh");clearTimeout(t);t=setTimeout(()=>document.body.classList.remove("fabh"),800)},{passive:true})})();
 (function(){let busy=false,last=0;async function chk(){const now=Date.now();if(busy||now-last<30000||!/^https?:/.test(location.protocol))return;busy=true;last=now;
