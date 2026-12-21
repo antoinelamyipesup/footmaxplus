@@ -468,7 +468,7 @@ header .wrap{min-height:52px;gap:8px}header .brand{font-size:24px}header .blogo{
 <div id="v-don" hidden>
  <section class="wrap" style="padding-top:18px"><div class="cocab dpage">
   <h2>🥤 Payez-moi un coca</h2>
-  <p>Foot Max + a été créée par un jeune fan de foot et de Gims, qui a tout fait lui-même. Si l'appli te plaît, tu peux offrir un coca à son créateur. Choisis combien tu veux donner :</p>
+  <p>Foot Max + a été créée par un jeune fan de foot et de Gims de 9 ans, qui a tout fait lui-même. Si l'appli te plaît, tu peux offrir un coca à son créateur. Choisis combien tu veux donner :</p>
   <div class="amts">
    <button class="amt" type="button" data-a="1"><b>1 €</b><span>🥤 Un petit coca</span></button>
    <button class="amt on" type="button" data-a="2"><b>2 €</b><span>🥤🥤 Une canette</span></button>
@@ -490,7 +490,7 @@ header .wrap{min-height:52px;gap:8px}header .brand{font-size:24px}header .blogo{
    <a class="prw" href="#jeux/bad"><span>🏅</span><b>Mes badges</b><small>›</small></a>
   </div>
   <div id="fmvid"><div class="cocab"><h3>🎬 La vidéo officielle Foot Max +</h3><video class="fmv" src="video/foot-max-video.mp4?v=7" poster="video/affiche.jpg?v=6" controls playsinline preload="none"></video></div></div>
-  <div id="coca"><div class="cocab"><h3>🥤 Payez-moi un coca</h3><p>Foot Max + a été créée par un jeune fan de foot et de Gims, qui a tout fait lui-même. J'espère que vous aimez l'appli ! Si elle vous plaît, vous pouvez offrir un coca pour soutenir son créateur.</p><button class="cocabtn" type="button">Payez-moi un coca 🥤</button><small>Le paiement se fait sur PayPal, sur le compte d'un parent. C'est un don libre et facultatif : l'appli reste gratuite.</small></div></div>
+  <div id="coca"><div class="cocab"><h3>🥤 Payez-moi un coca</h3><p>Foot Max + a été créée par un jeune fan de foot et de Gims de 9 ans, qui a tout fait lui-même. J'espère que vous aimez l'appli ! Si elle vous plaît, vous pouvez offrir un coca pour soutenir son créateur.</p><button class="cocabtn" type="button">Payez-moi un coca 🥤</button><small>Le paiement se fait sur PayPal, sur le compte d'un parent. C'est un don libre et facultatif : l'appli reste gratuite.</small></div></div>
   <div><div class="shbox"><b>📤 Fais découvrir Foot Max + à tes potes</b><button class="shbtn" type="button">Partager l'appli</button><small class="shmsg" hidden></small></div></div>
   <div class="cocab"><h3>📲 Mettre l'appli sur ton écran d'accueil</h3><p>Dans Safari, touche le bouton <b>Partager</b> ⬆️ en bas, puis <b>« Sur l'écran d'accueil »</b>. Foot Max + s'ouvre alors comme une vraie appli.</p></div>
  </section>
@@ -1993,7 +1993,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 </script>
 <script>
 /* Mise à jour automatique (appli sur l'écran d'accueil) */
-var APPV="2026-12-21.15";
+var APPV="2026-12-21.16";
 /* les boutons ronds (thème, son) se poussent quand on fait défiler, puis reviennent */
 (()=>{let t=0,y=scrollY;addEventListener("scroll",()=>{if(Math.abs(scrollY-y)<8)return;y=scrollY;document.body.classList.add("fabh");clearTimeout(t);t=setTimeout(()=>document.body.classList.remove("fabh"),800)},{passive:true})})();
 (function(){let busy=false,last=0;async function chk(){const now=Date.now();if(busy||now-last<30000||!/^https?:/.test(location.protocol))return;busy=true;last=now;
