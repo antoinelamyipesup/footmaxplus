@@ -965,7 +965,7 @@ function crest(name,col,code){const c=CLUBS.find(x=>x[1]==name||x[0]==code);col=
  t=t.slice(0,4);const fs=t.length>3?22:t.length>2?27:32;
  return `<svg class="crest" viewBox="0 0 100 115" aria-hidden="true"><path d="M50 4 L92 18 L92 52 C92 82 72 100 50 111 C28 100 8 82 8 52 L8 18 Z" fill="${col}" stroke="#fff" stroke-width="5"/><path d="M8 40 H92" stroke="#ffffff55" stroke-width="5"/><text x="50" y="${66+fs/4}" text-anchor="middle" font-family="'Barlow Condensed',Arial,sans-serif" font-weight="800" font-size="${fs}" fill="#fff">${esc(t)}</text></svg>`}
 const SH={PSG:"PSG",OM:"OM",PFC:"\"Paris FC\"",OL:"OL",ASM:"Monaco",LOSC:"LOSC",SB29:"Brest",OGCN:"Nice",SRFC:"Rennes",FCL:"Lorient",TFC:"Toulouse",RCL:"Lens",LMFC:"\"Le Mans\"",RCSA:"Strasbourg",AJA:"Auxerre",ESTAC:"Troyes",SCO:"Angers",HAC:"\"Le Havre\""};
-const XV=[["PSG","PFC","Penalty de Vitinha (1-0)","2131788650828505089"],["PSG","PFC","Arrêt de Kévin Trapp devant Ferran Torres","2131794833656148343"],["PSG","PFC","But de Quentin Ndjantou (2-0)","2131797092951601613"],["SCO","RCSA","But d'Amine El Ouazzani (1-0)","2131850790507602002"]];
+const XV=[["OL","OM","L'ouverture du score d'Amine Gouiri, au plus près de l'action","2132209150520098902"],["PSG","PFC","Penalty de Vitinha (1-0)","2131788650828505089"],["PSG","PFC","Arrêt de Kévin Trapp devant Ferran Torres","2131794833656148343"],["PSG","PFC","But de Quentin Ndjantou (2-0)","2131797092951601613"],["SCO","RCSA","But d'Amine El Ouazzani (1-0)","2131850790507602002"]];
 const xvHTML=(l,lazy)=>l.map(v=>`<div class="yt"><b>${esc(v[2])}</b><iframe class="xf" ${lazy?"data-src":"loading=\"lazy\" src"}="https://platform.twitter.com/embed/Tweet.html?id=${v[3]}&dnt=true&lang=fr&theme=light&hideThread=true" title="${esc(v[2])}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe><button class="xbtn xgo" type="button" data-x="${v[3]}">▶ Voir la vidéo sur X</button></div>`).join("");
 function l1vid(x){const yt=VIDS.filter(v=>v[0]==x.h&&v[1]==x.a),xv=XV.filter(v=>v[0]==x.h&&v[1]==x.a);
  if(!yt.length&&!xv.length)return `<div class="mvid"><b>🎬 Vidéos</b><small>Pas encore de vidéo officielle intégrable pour ce match.</small></div>`;
@@ -1977,7 +1977,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 </script>
 <script>
 /* Mise à jour automatique (appli sur l'écran d'accueil) */
-var APPV="2026-12-21.3";
+var APPV="2026-12-21.4";
 /* les boutons ronds (thème, son) se poussent quand on fait défiler, puis reviennent */
 (()=>{let t=0,y=scrollY;addEventListener("scroll",()=>{if(Math.abs(scrollY-y)<8)return;y=scrollY;document.body.classList.add("fabh");clearTimeout(t);t=setTimeout(()=>document.body.classList.remove("fabh"),800)},{passive:true})})();
 (function(){let busy=false,last=0;async function chk(){const now=Date.now();if(busy||now-last<30000||!/^https?:/.test(location.protocol))return;busy=true;last=now;
