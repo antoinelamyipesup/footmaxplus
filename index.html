@@ -658,7 +658,7 @@ header .wrap{min-height:52px;gap:8px}header .brand{font-size:24px}header .blogo{
 
 <div id="v-jeux" hidden>
  <div class="pband"><div class="wrap"><h2>Jeux 🎮</h2><p>Cartes Max, carrière, duels, drapeaux, quiz et plus</p></div></div>
- <section class="wrap"><div class="chips" id="jgch" style="margin-bottom:14px"></div><div id="jcarte" hidden></div><div id="jpro" hidden></div><div id="jmys" hidden></div><div id="jpen" hidden></div><div id="jbad" hidden></div><div id="jflag" hidden></div><div id="jcar" hidden></div><div id="jduel" hidden></div><div id="jquiz"></div><div id="jxi" hidden></div><div id="vote" hidden></div><div id="jleg" hidden><h3 class="sec">Les légendes</h3><div id="legs"></div><div id="bleus"></div></div></section>
+ <section class="wrap"><div class="chips" id="jgch" style="margin-bottom:14px"></div><div id="jcarte" hidden></div><div id="jpro" hidden></div><div id="jmys" hidden></div><div id="jbad" hidden></div><div id="jflag" hidden></div><div id="jcar" hidden></div><div id="jduel" hidden></div><div id="jquiz"></div><div id="jxi" hidden></div><div id="vote" hidden></div><div id="jleg" hidden><h3 class="sec">Les légendes</h3><div id="legs"></div><div id="bleus"></div></div></section>
 </div>
 
 <div id="v-equipes" hidden>
@@ -1326,9 +1326,11 @@ function shareXI(){const c=xiCanvas();c.toBlob(async b=>{if(!b)return;const f=ne
  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Ma compo de rêve Foot Max +"});return}}catch(e){if(e.name=="AbortError")return}
  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=f.name;document.body.appendChild(a);a.click();a.remove()},"image/png")}
 let jg="carte";
-function renderJeux(){$("#jgch").innerHTML=[["carte","🃏 Cartes Max"],["car","🚀 Carrière"],["duel","⚔️ Duel de stats"],["flag","🚩 Drapeaux"],["mys","🕵️ Joueur mystère"],["pro","🔮 Devine les scores"],["pen","🥅 Penalty"],["bad","🏅 Badges"],["quiz","🧠 Quiz foot"],["xi","⭐ Compo de rêve"],["vote","🗳️ Votes"],["leg","🏆 Légendes"]].map(([k,l])=>`<button class="chip${k==jg?" on":""}" data-jg="${k}">${l}</button>`).join("");
- $("#jcarte").hidden=jg!="carte";$("#jquiz").hidden=jg!="quiz";$("#jxi").hidden=jg!="xi";$("#vote").hidden=jg!="vote";$("#jleg").hidden=jg!="leg";["pro","mys","pen","bad","flag","car","duel"].forEach(k=>$("#j"+k).hidden=jg!=k);if(jg=="flag")return renderFlag();if(jg=="car")return renderCar();if(jg=="duel")return renderDuel();if(jg=="pro")return renderPro();if(jg=="mys")return renderMys();if(jg=="pen")return renderPen();if(jg=="bad")return renderBadges();if(jg=="carte")renderCartes();else if(jg=="quiz")renderQuiz();else if(jg=="xi")renderXI();else if(jg=="vote")renderVote();else{renderLeg();$("#bleus").innerHTML=bleusHTML()}}
-$("#jgch").addEventListener("click",e=>{const b=e.target.closest("[data-jg]");if(b){jg=b.dataset.jg;renderJeux()}});
+function renderJeux(){/* Tirs au but = un mode de Cartes Max, avec son propre bouton ; l'ancien mini-jeu Penalty est retiré */
+ if(jg=="tab"||jg=="pen"){jg="carte";cMode="tab"}const jgOn=jg=="carte"&&typeof cMode!="undefined"&&cMode=="tab"?"tab":jg;
+ $("#jgch").innerHTML=[["carte","🃏 Cartes Max"],["tab","🥅 Tirs au but"],["car","🚀 Carrière"],["duel","⚔️ Duel de stats"],["flag","🚩 Drapeaux"],["mys","🕵️ Joueur mystère"],["pro","🔮 Devine les scores"],["bad","🏅 Badges"],["quiz","🧠 Quiz foot"],["xi","⭐ Compo de rêve"],["vote","🗳️ Votes"],["leg","🏆 Légendes"]].map(([k,l])=>`<button class="chip${k==jgOn?" on":""}" data-jg="${k}">${l}</button>`).join("");
+ $("#jcarte").hidden=jg!="carte";$("#jquiz").hidden=jg!="quiz";$("#jxi").hidden=jg!="xi";$("#vote").hidden=jg!="vote";$("#jleg").hidden=jg!="leg";["pro","mys","bad","flag","car","duel"].forEach(k=>$("#j"+k).hidden=jg!=k);if(jg=="flag")return renderFlag();if(jg=="car")return renderCar();if(jg=="duel")return renderDuel();if(jg=="pro")return renderPro();if(jg=="mys")return renderMys();if(jg=="bad")return renderBadges();if(jg=="carte")renderCartes();else if(jg=="quiz")renderQuiz();else if(jg=="xi")renderXI();else if(jg=="vote")renderVote();else{renderLeg();$("#bleus").innerHTML=bleusHTML()}}
+$("#jgch").addEventListener("click",e=>{const b=e.target.closest("[data-jg]");if(b){jg=b.dataset.jg;if(jg=="carte"&&cMode=="tab")cMode="champ";renderJeux()}});
 
 /* ---- Comparateur de joueurs ---- */
 var cmpOn=false,cmpB=null;
@@ -1576,7 +1578,7 @@ function tabMove(d){const T=cTab,me=T.ph=="tir",ai=pick1(["g","m","d"]),ok=ai!=d
  if(me)T.us.push(ok);else{T.th.push(ok);if(ai==d)dfHit("arr")}
  T.anim=true;T.last={me,d,ai,ok,who:me?T.sh[(T.us.length-1)%T.sh.length]:null};T.ph=me?"arret":"tir";
  const n=T.us.length,m=T.th.length,gu=T.us.filter(Boolean).length,gt=T.th.filter(Boolean).length;
- if(n<=5&&m<=5&&(gu+Math.max(0,5-n)<gt||gt+Math.max(0,5-m)<gu)||n==m&&n>=5&&gu!=gt){T.over=true;T.win=gu>gt;dfHit("play");if(T.win){dfHit("tab");CG.pc+=40;CG.pk.push("cla")}else CG.pc+=10}cSave()}
+ if(n<=5&&m<=5&&(gu+Math.max(0,5-n)<gt||gt+Math.max(0,5-m)<gu)||n==m&&n>=5&&gu!=gt){T.over=true;T.win=gu>gt;{const g=T.us.filter(Boolean).length;if(g>+(LS.get("fmpen")||0))LS.set("fmpen",g);if(T.win)LS.set("fmpenw",+(LS.get("fmpenw")||0)+1);setTimeout(()=>badgeCheck(),2200)}dfHit("play");if(T.win){dfHit("tab");CG.pc+=40;CG.pk.push("cla")}else CG.pc+=10}cSave()}
 function renderTab(){const T=cTab;if(!T)return`<div class="qz"><h3>🥅 Tirs au but</h3><p>Une séance de tirs au but contre un club de Ligue 1. Tu tires, puis tu plonges avec ton gardien. Choisis bien ton côté !</p><p>Victoire : <b>+1 Pochette classique</b> et +40 🪙.</p><button class="cta" id="tGo">Commencer la séance</button></div>`;
  const dots=a=>{let s="";for(let i=0;i<Math.max(5,T.us.length,T.th.length);i++)s+=`<i class="${a[i]==null?"":a[i]?"y":"n"}"></i>`;return s};
  const an=!!(T.anim&&T.last);T.anim=false;const L=T.last,gu=T.us.filter(Boolean).length,gt=T.th.filter(Boolean).length,me=T.ph=="tir",shooter=T.sh[T.us.length%T.sh.length];
@@ -1646,7 +1648,7 @@ function renderCMatch(){const M=cMatch,el=$("#jcarte"),e=M.ev[M.i];
  <div class="clog">${M.log.slice().reverse().map(t=>`<p>${t}</p>`).join("")||'<p>Coup d\'envoi ! À chaque action, choisis ta tactique.</p>'}</div></div>`}
 $("#jcarte").addEventListener("click",e=>{const t=e.target,id=(t.closest("[id]")||{}).id||"",q=s=>t.closest(s);const cs=q("[data-cs]"),cp=q("[data-cp]"),mv=q("[data-mv]"),cm=q("[data-cm]"),fl=q("[data-fl]"),po=q("[data-po]"),buy=q("[data-buy]"),df=q("[data-df]"),al=q("[data-al]"),td=q("[data-td]"),pm=q("[data-pm]");cMsg="";const top=()=>{const h=$("header");scrollTo({top:$("#jcarte").getBoundingClientRect().top+scrollY-(h?h.offsetHeight:0)-8})};
  if(id=="cGo"){cStart();renderCartes()}
- else if(cm){cMode=cm.dataset.cm;cSlot=null;renderCartes()}
+ else if(cm){cMode=cm.dataset.cm;cSlot=null;renderJeux()}
  else if(fl&&cOpen){cOpen.f.add(+fl.dataset.fl);renderOpen()}
  else if(id=="oAll"&&cOpen){cOpen.r.forEach((r,i)=>cOpen.f.add(i));renderOpen()}
  else if(id=="oDone"){cOpen=null;renderCartes();top()}
@@ -1858,7 +1860,7 @@ document.addEventListener("click",e=>{const t=e.target;
  const a=t.closest(".amt");if(a){DAMT=+a.dataset.a;document.querySelectorAll(".amt").forEach(x=>x.classList.toggle("on",x==a));$("#damt").textContent=DAMT+" €";return}
  if(t.closest(".cocago")){window.open(PPU+"/"+DAMT+"EUR","_blank","noopener");return}
  if(t.closest(".dfree"))window.open(PPU,"_blank","noopener")});
-/* ===== Nouveautés du 20/12 : devine les scores, joueur mystère, penalty, badges, crée ton maillot, calendrier ===== */
+/* ===== Nouveautés du 20/12 : devine les scores, joueur mystère, badges, crée ton maillot, calendrier ===== */
 const LSJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},LSS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const dayKey=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 /* jours où l'appli est ouverte (pour le badge « 7 jours d'affilée ») */
@@ -1910,29 +1912,6 @@ function penFilm(o){const U="#ffd400",O=/^#[0-9a-f]{6}$/i.test(o.oc||"")?o.oc:"#
  const bx=50+o.sx*24,by=o.sy?25:44,kx=50+o.kx*22,ex=mis?(o.sx?50+o.sx*46:50):bx,ey=mis?(o.sx?30:3):by;
  return `<div class="film ${o.res}" style="--bx:${ex}%;--by:${ey}%;--kx:${kx}%;--kr:${o.kx*72}deg;--ky:${o.kx?(o.sy&&o.res=="sav"?34:44):50}%;--dx:${o.sx||(o.kx?-o.kx:1)}" aria-hidden="true"><div class="fcrowd"></div><div class="fpitch"></div><div class="fspot"></div><div class="fgoal"><div class="fnet"></div></div>
  <div class="fgk">${filmGk("#ff7a00")}</div><div class="fball">⚽</div><div class="fsh">${filmSh(shc,ink,esc(String(o.num||9)))}</div>${txt}</div>`}
-
-/* ---------- 🥅 Penalty ---------- */
-let PEN=null;
-const PZ=[[-1,0],[0,0],[1,0],[-1,1],[0,1],[1,1]];
-function penNew(){PEN={me:0,cpu:0,i:0,busy:false,log:[],role:"tir"};renderPen()}
-function renderPen(){const el=$("#jpen");if(!PEN){const rec=+(LS.get("fmpen")||0);
-  el.innerHTML=`<div class="more" style="margin-top:0"><h3>🥅 Mini-jeu de penalty</h3><p style="margin:0 0 10px">Une séance de 5 tirs au but chacun. Quand tu tires, touche l'endroit du but où tu veux frapper. Quand tu es gardien, touche le côté où tu plonges !</p>${rec?`<p>Ton record : <b>${rec}</b> but${rec>1?"s":""} sur 5.</p>`:""}<button class="add" id="penGo" type="button">Jouer la séance</button></div>`;$("#penGo").onclick=penNew;return}
- const P=PEN,tir=P.role=="tir",fin=P.i>=10;
- el.innerHTML=`<div class="more" style="margin-top:0"><div class="pensc"><span>Toi <b>${P.me}</b></span><span>${fin?"Fin !":tir?`Tir n°${Math.floor(P.i/2)+1} : <b>tu tires</b>`:`Tir n°${Math.floor(P.i/2)+1} : <b>tu es gardien</b>`}</span><span><b>${P.cpu}</b> Ordi</span></div>
- <div id="pfilm"></div><div class="pgoal" id="pgoal">${PZ.map((z,i)=>`<button class="pz" data-pz="${i}" ${fin||P.busy?"disabled":""} aria-label="Zone ${i+1}"></button>`).join("")}<div class="pgk" id="pgk">🧤</div><div class="pball" id="pball">⚽</div></div>
- <div class="plog">${P.log.map(x=>`<span class="${x[1]?"ok":"ko"}">${x[0]=="me"?"🙂":"🤖"} ${x[1]?"⚽":"❌"}</span>`).join("")}</div>
- <p class="pmsg2" id="pmsg">${fin?(P.me>P.cpu?"🏆 Tu gagnes la séance !":P.me<P.cpu?"😢 L'ordi gagne cette fois.":"🤝 Égalité !"):tir?"Touche une zone du but pour tirer.":"Touche une zone pour plonger."}</p>
- ${fin?`<button class="add" id="penGo" type="button">Rejouer</button>`:""}</div>`;
- if(fin){$("#penGo").onclick=penNew;const rec=+(LS.get("fmpen")||0),g=P.log.filter(x=>x[0]=="me"&&x[1]).length;if(g>rec)LS.set("fmpen",g);if(P.me>P.cpu)LS.set("fmpenw",+(LS.get("fmpenw")||0)+1);badgeCheck()}}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-pz]");if(!b||!PEN||PEN.busy)return;const P=PEN,z=+b.dataset.pz,o=Math.floor(Math.random()*6),tir=P.role=="tir";
- const shot=tir?z:o,dive=tir?o:z,goal=shot!=dive&&!(Math.random()<.12&&tir);/* parfois le tir passe au-dessus */
- P.busy=true;const g=$("#pgoal"),gk=$("#pgk"),bl=$("#pball"),W=g.clientWidth,Hh=g.clientHeight;
- g.querySelectorAll(".pz").forEach(x=>x.disabled=true);
- const zx=i=>PZ[i][0]*W*.33,zy=i=>-Hh*(PZ[i][1]?.28:.68);
- $("#pfilm").innerHTML=penFilm({sx:PZ[shot][0],sy:PZ[shot][1]?0:1,kx:PZ[dive][0],res:goal?"gol":shot==dive?"sav":"mis",me:tir,num:tir?10:9,sb:`TOI ${P.me} - ${P.cpu} ORDI`});$("#pmsg").textContent=tir?"Tu t'élances…":"L'ordi s'élance…";$("#pfilm").scrollIntoView({block:"nearest",behavior:"smooth"});
- setTimeout(()=>{if(tir){if(goal)P.me++}else if(goal)P.cpu++;P.log.push([tir?"me":"cpu",goal]);$("#pmsg").textContent=goal?(tir?"⚽ BUUUT !":"Aïe, l'ordi marque…"):(tir?"❌ Raté !":"🧤 ARRÊT ! Bravo !");
-  setTimeout(()=>{P.i++;P.role=P.i%2?"gk":"tir";P.busy=false;
-   /* fin anticipée si plus possible de revenir */const left=me=>5-P.log.filter(x=>x[0]==me).length;if(P.me+left("me")<P.cpu||P.cpu+left("cpu")<P.me)P.i=10;renderPen()},1400)},1750)});
 
 /* ===== Nouveautés du 21/12 : quiz des drapeaux, mode carrière, duel de stats ===== */
 const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)],nshuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -2093,8 +2072,8 @@ const BADGES=[
  ["🗓️","Fidèle détective","Trouver le joueur mystère 3 jours d'affilée",()=>(LSJ("fmmys",{}).best||0)>=3],
  ["🔮","Devin","Pronostiquer tous les matchs d'une journée",()=>{const P=LSJ("fmpro",{});return NEXT.every(x=>P[x[0]+"|"+x[1]])}],
  ["🎯","Score exact","Trouver un score exact",()=>{const P=LSJ("fmpro",{});return Object.keys(P).some(k=>{const[h,a]=k.split("|");return proPts(P[k],proResult(h,a))==3})}],
- ["🥅","Tireur d'élite","Marquer 5 penaltys sur 5",()=>+(LS.get("fmpen")||0)>=5],
- ["🧤","Roi des tirs au but","Gagner 3 séances de penalty",()=>+(LS.get("fmpenw")||0)>=3],
+ ["🥅","Tireur d'élite","Marquer 5 tirs au but dans une séance",()=>+(LS.get("fmpen")||0)>=5],
+ ["🧤","Roi des tirs au but","Gagner 3 séances de tirs au but",()=>+(LS.get("fmpenw")||0)>=3],
  ["⚽","Compo de rêve","Créer ta compo de rêve",()=>!!LS.get("fmxi")],
  ["🏟️","Mon tournoi","Remplir ton tableau de Coupe de France",()=>!!LS.get("fmcdf")],
  ["🚩","As des drapeaux","Faire 10/10 au quiz des drapeaux",()=>+(LS.get("fmflag")||0)>=10],
@@ -2208,7 +2187,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 </script>
 <script>
 /* Mise à jour automatique (appli sur l'écran d'accueil) */
-var APPV="2026-12-22.8";
+var APPV="2026-12-22.9";
 /* les boutons ronds (thème, son) se poussent quand on fait défiler, puis reviennent */
 (()=>{let t=0,y=scrollY;addEventListener("scroll",()=>{if(Math.abs(scrollY-y)<8)return;y=scrollY;document.body.classList.add("fabh");clearTimeout(t);t=setTimeout(()=>document.body.classList.remove("fabh"),800)},{passive:true})})();
 (function(){let busy=false,last=0;async function chk(){const now=Date.now();if(busy||now-last<30000||!/^https?:/.test(location.protocol))return;busy=true;last=now;
