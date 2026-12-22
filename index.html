@@ -1496,6 +1496,8 @@ const CPOS={"Gardien":"GB","Défenseur":"DEF","Milieu":"MIL","Attaquant":"ATT"};
 const crRate=p=>{const f=formeN(p);let r=55+(f==null?(p.m?2:0):f)*2.8+Math.min(p.m||0,15)*.5;return Math.max(50,Math.min(91,Math.round(r)))};
 const CPOOL=PL.filter(p=>p.real==2&&CLUBS[p.ci][4]==1&&p.m>=1);
 const cKey=p=>p.n+"|"+p.sq,cGet=k=>{const[n,sq]=k.split("|");return PL.find(p=>p.n==n&&p.sq==sq)||null};
+/* La note AFFICHÉE des cartes va de 25 à 99 (cN) ; en interne le calcul reste sur 50-99 */
+const cN=r=>Math.round(25+(r-50)*1.5);
 const RT=new Map();const rt=p=>{if(!RT.has(p))RT.set(p,crRate(p));return RT.get(p)};
 const cToday=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 let CG=(()=>{try{return JSON.parse(LS.get("fmcarte"))||null}catch(e){return null}})(),cMatch=null,cSlot=null,cTab=null,cPom=null,cOpen=null,cMode="champ",cAlb=null,cMsg="";
@@ -1514,7 +1516,7 @@ function tStr(xi,f=rt){const r=i=>xi[i]?f(xi[i]):45;return{all:Math.round(avg(xi
 const OPP=(()=>{const L=CLUBS.filter(c=>c[4]).map(c=>{const sq=PL.filter(p=>p.real==2&&p.sq==c[0]),used=new Set();const xi=XIP.map(ps=>{const b=sq.filter(p=>p.pos==ps&&!used.has(p)).sort((a,b)=>rt(b)-rt(a))[0];if(b)used.add(b);return b||null});return{k:c[0],n:c[1],xi,s:tStr(xi)}});L.sort((a,b)=>a.s.all-b.s.all);const top=L[L.length-1].s.all;L.forEach((o,i)=>{const e=Math.round(60+i/(L.length-1)*(top-60));o.s={all:e,att:e,def:e}});return L})();
 function cOpp(){const o=OPP[Math.min(CG.lv,OPP.length-1)],b=(CG.sn-1)*4,e=Math.min(97,o.s.all+b);return{...o,s:{all:e,att:e,def:e}}}
 const cTier=r=>r>=80?"or":r>=70?"ar":"br";
-function card(p,extra="",o={}){const k=cKey(p),r=o.base?rt(p):cRt(p),up=!o.base&&CG&&CG.up[k],sh=!o.base&&CG&&CG.sh[k];return `<div class="ccard ${o.hide?"hid":cTier(r)}${sh?" shn":""}" ${extra}><div class="cr"><b>${o.hide?"?":r}</b><small>${CPOS[p.pos]}</small></div><span class="av kv">${kit({...p,c:CLUBS[p.ci][2]})}</span><b class="cn">${esc(lastN(p.n))}</b><small class="cc">${esc(SH&&SH[p.sq]?String(SH[p.sq]).replace(/"/g,""):CLUBS[p.ci][1])}</small>${up?`<i class="cup">★${up}</i>`:""}</div>`}
+function card(p,extra="",o={}){const k=cKey(p),r=o.base?rt(p):cRt(p),up=!o.base&&CG&&CG.up[k],sh=!o.base&&CG&&CG.sh[k];return `<div class="ccard ${o.hide?"hid":cTier(r)}${sh?" shn":""}" ${extra}><div class="cr"><b>${o.hide?"?":cN(r)}</b><small>${CPOS[p.pos]}</small></div><span class="av kv">${kit({...p,c:CLUBS[p.ci][2]})}</span><b class="cn">${esc(lastN(p.n))}</b><small class="cc">${esc(SH&&SH[p.sq]?String(SH[p.sq]).replace(/"/g,""):CLUBS[p.ci][1])}</small>${up?`<i class="cup">★${up}</i>`:""}</div>`}
 /* pochettes */
 const PK={cla:["Pochette classique",3,0,"#2f6fd6"],jour:["Pochette du jour",5,0,"#0b6b3f"],or:["Pochette Or",4,1,"#c8921a"],max:["Pochette Max",5,2,"#7b2ff7"]};
 const BYT={or:CPOOL.filter(p=>rt(p)>=80),ar:CPOOL.filter(p=>rt(p)>=70&&rt(p)<80),br:CPOOL.filter(p=>rt(p)<70)};
@@ -1581,8 +1583,8 @@ function renderPom(){const P=cPom;if(!P)return`<div class="qz"><h3>🔼 Plus ou 
  return `<div class="qz pom"><div class="pomh"><b>Série : ${P.s}</b><small>Record : ${Math.max(CG.bpm,P.s)}</small></div>
  <div class="pomc">${card(a,"",{base:1})}<b class="pomv">VS</b>${card(b,"",{base:1,hide:!P.rev})}</div>
  ${!P.rev?`<p class="tq"><b>${esc(lastN(b.n))} a une note…</b></p><div class="pomb"><button class="qo" data-pm="1">⬆️ Plus haute</button><button class="qo" data-pm="0">⬇️ Moins haute</button></div>`
- :P.ok?`<p class="tq"><b>✅ Bravo ! ${esc(lastN(b.n))} a ${rt(b)}.</b>${P.gift?"<br>🎁 5 d'affilée : +1 Pochette classique !":""}</p><button class="cta" id="pNext">Suivant ➜</button>`
- :`<div class="cres D"><b>❌ Raté !</b><p>${esc(lastN(b.n))} a ${rt(b)}. Ta série : ${P.s}${P.s>=CG.bpm&&P.s?" (record !)":""}</p><button class="cta" id="pGo">Rejouer</button></div>`}
+ :P.ok?`<p class="tq"><b>✅ Bravo ! ${esc(lastN(b.n))} a ${cN(rt(b))}.</b>${P.gift?"<br>🎁 5 d'affilée : +1 Pochette classique !":""}</p><button class="cta" id="pNext">Suivant ➜</button>`
+ :`<div class="cres D"><b>❌ Raté !</b><p>${esc(lastN(b.n))} a ${cN(rt(b))}. Ta série : ${P.s}${P.s>=CG.bpm&&P.s?" (record !)":""}</p><button class="cta" id="pGo">Rejouer</button></div>`}
  <p class="note">Les notes viennent des vraies stats de la saison (forme et temps de jeu).</p></div>`}
 /* affichage */
 function renderOpen(){const O=cOpen,[nm,,,col]=PK[O.type],all=O.f.size>=O.r.length;
@@ -1594,7 +1596,7 @@ function renderPacks(){const s=CG.pk.map((t,i)=>{const[nm,n,,col]=PK[t];return`<
  return `${s?`<h3 class="sec" style="font-size:21px">À ouvrir (${CG.pk.length})</h3><div class="pkl">${s}</div>`:'<div class="qz"><p>Pas de pochette à ouvrir pour l\'instant. Gagne des matchs, des tirs au but, réussis les défis du jour ou utilise tes pièces !</p></div>'}
  <h3 class="sec" style="font-size:21px">🛒 Échange tes pièces</h3><div class="pkl">${[["cla",100],["or",250]].map(([t,c])=>`<button class="pkb${CG.pc<c?" off":""}" data-buy="${t}" data-c="${c}" style="--pc:${PK[t][3]}"><b>🎁</b><span>${PK[t][0]}</span><small>${c} 🪙</small></button>`).join("")}</div>
  <p class="note">Les 🪙 pièces se gagnent en jouant. Ce sont des pièces de jeu : pas de vrai argent, rien à acheter.</p>
- <details class="ff"><summary>❔ Les raretés</summary><p class="note">🟫 Bronze : note sous 70 · ⬜ Argent : 70 à 79 · 🟨 Or : 80 et plus · ✨ Brillante : très rare (1 carte sur 20), +2 à la note. Si tu reçois une carte que tu as déjà, elle monte d'un niveau (★, +1 à la note, jusqu'à ★5).</p></details>`}
+ <details class="ff"><summary>❔ Les raretés</summary><p class="note">🟫 Bronze : note sous 55 · ⬜ Argent : 55 à 69 · 🟨 Or : 70 et plus · ✨ Brillante : très rare (1 carte sur 20), +3 à la note. Si tu reçois une carte que tu as déjà, elle monte d'un niveau (★, sa note monte un peu, jusqu'à ★5).</p></details>`}
 function renderAlbum(){const C=cClubs(),tot=CPOOL.length,have=CG.col.filter(k=>CPOOL.some(p=>cKey(p)==k)).length;
  return `<div class="qz"><b>📚 Album Ligue 1 : ${have} / ${tot} cartes</b><i class="qzb"><u style="width:${have/tot*100}%"></u></i><p class="note" style="margin:8px 0 0">Remplis la moitié d'un club : Pochette Or. Le club complet : Pochette Max !</p></div>
  <div class="albl">${C.map(c=>`<button class="alr${cAlb==c.sq?" on":""}" data-al="${esc(c.sq)}"><b>${esc(c.n)}${CG.cl[c.sq]==2?" 🏅":""}</b><small>${c.have}/${c.all.length}</small><i class="qzb"><u style="width:${c.have/c.all.length*100}%"></u></i></button>${cAlb==c.sq?`<div class="cgrid">${c.all.slice().sort((a,b)=>XIP.indexOf(a.pos)-XIP.indexOf(b.pos)||rt(b)-rt(a)).map(p=>CG.col.includes(cKey(p))?card(p):`<div class="ccard miss"><b>?</b><small>${CPOS[p.pos]}</small><small class="cc">${esc(lastN(p.n))}</small></div>`).join("")}</div>`:""}`).join("")}</div>`}
@@ -1603,18 +1605,18 @@ function renderDefis(){const all=CG.df.every(d=>d.c);return `<div class="qz"><h3
  ${all?'<p class="note">Bravo, tous les défis du jour sont faits ! Reviens demain.</p>':""}</div>`}
 function renderChamp(){const xi=cXI(),s=tStr(xi,cRt),done=CG.lv>=OPP.length,opp=cOpp();
  return `${done?`<div class="qz"><h3>🏆 Tu as battu les 18 clubs ! (saison ${CG.sn})</h3><p>Ton club est le meilleur de Ligue 1. Prêt pour la saison suivante ? Les adversaires seront plus forts.</p><button class="cta" id="cSn">Saison ${CG.sn+1} ➜</button></div>`
- :`<div class="cvs"><div><small>Match ${CG.lv+1}/18 · saison ${CG.sn}</small><b>${esc(opp.n)}</b><small>note ${opp.s.all} · toi ${s.all}</small></div><button class="cta" id="cPlay">⚽ Jouer</button></div>`}
+ :`<div class="cvs"><div><small>Match ${CG.lv+1}/18 · saison ${CG.sn}</small><b>${esc(opp.n)}</b><small>note ${cN(opp.s.all)} · toi ${cN(s.all)}</small></div><button class="cta" id="cPlay">⚽ Jouer</button></div>`}
  <p class="note">Victoire : +1 pochette et +60 🪙 · Nul : +25 🪙 · Défaite : +10 🪙 · ${CG.w} V · ${CG.d} N · ${CG.l} D</p>
  <h3 class="sec" style="font-size:21px">Ton équipe (4-3-3)</h3><div class="pitchx cpitch">${XIR.map(r=>`<div class="xr">${r.map(i=>xi[i]?card(xi[i],`data-cs="${i}"`):`<div class="ccard empty" data-cs="${i}">+<small>${CPOS[XIP[i]]}</small></div>`).join("")}</div>`).join("")}</div>
  <p class="note" style="text-align:center">Touche une carte pour la changer.</p><div class="xib"><button class="ghost" id="cAuto">Meilleure équipe auto</button><button class="ghost" id="cReset">Recommencer de zéro</button></div>
  <div id="cpick"></div>
  <details class="ff"><summary>📖 Qui bat quoi ? (tactiques)</summary><p class="note">En attaque : 🎯 Frappe bat 🧱 Bloc bas · 🎩 Dribble bat ⚡ Pressing · 🔁 Une-deux bat 🚩 Hors-jeu.<br>En défense : ⚡ Pressing bat 🔁 Une-deux · 🧱 Bloc bas bat 🎩 Dribble · 🚩 Hors-jeu bat 🎯 Frappe.<br>Lis bien les indices 💡 pendant le match !</p></details>
- <p class="note">Les notes (50 à 91) viennent des vraies stats de la saison 2026-27 (Foot Mercato, 12 décembre 2026) : forme et temps de jeu. Les matchs sont une simulation, pas de vrais résultats.</p>`}
+ <p class="note">Les notes (25 à 87) viennent des vraies stats de la saison 2026-27 (Foot Mercato, 12 décembre 2026) : forme et temps de jeu. Les matchs sont une simulation, pas de vrais résultats.</p>`}
 const CMODES=[["champ","🏟️ Championnat"],["tab","🥅 Tirs au but"],["pom","🔼 Plus ou moins"],["pk","🎁 Pochettes"],["alb","📚 Album"],["df","🎯 Défis"]];
 function renderCartes(){const el=$("#jcarte");if(!CG){el.innerHTML=`<div class="qz"><h3>🃏 Cartes Max</h3><p>Collectionne les vrais joueurs de Ligue 1 ! Ouvre des pochettes, monte ton équipe, joue des matchs, des tirs au but et le jeu du Plus ou moins. Chaque victoire te fait gagner des cartes.</p><p class="note">100 % gratuit : pas d'argent, rien à acheter. Ta progression reste sur ton téléphone.</p><button class="cta" id="cGo">Recevoir mes 18 premières cartes</button></div>`;return}
  cFix();if(cOpen)return renderOpen();if(cMatch)return renderCMatch();
  const nb=b=>b?`<i>${b}</i>`:"",badge={pk:CG.pk.length+(CG.gift?0:1),df:dfReady()};
- el.innerHTML=`<div class="chd"><div><b>🃏 ${CG.col.length} cartes</b><small>🪙 ${CG.pc} pièces · ${CG.pk.length} pochette${CG.pk.length>1?"s":""} à ouvrir</small></div><div class="cst">${tStr(cXI(),cRt).all}<small>note équipe</small></div></div>
+ el.innerHTML=`<div class="chd"><div><b>🃏 ${CG.col.length} cartes</b><small>🪙 ${CG.pc} pièces · ${CG.pk.length} pochette${CG.pk.length>1?"s":""} à ouvrir</small></div><div class="cst">${cN(tStr(cXI(),cRt).all)}<small>note équipe</small></div></div>
  <div class="cnav">${CMODES.map(([k,l])=>`<button class="chip${k==cMode?" on":""}" data-cm="${k}">${l}${nb(badge[k])}</button>`).join("")}</div>
  ${cMsg?`<div class="cban">${cMsg.trim()}</div>`:""}
  ${!CG.gift?`<div class="cgift"><b>🎁 Ta pochette du jour (5 cartes) est prête !</b><button class="cta" id="cGift">Ouvrir</button></div>`:""}
@@ -2181,7 +2183,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 </script>
 <script>
 /* Mise à jour automatique (appli sur l'écran d'accueil) */
-var APPV="2026-12-22.6";
+var APPV="2026-12-22.7";
 /* les boutons ronds (thème, son) se poussent quand on fait défiler, puis reviennent */
 (()=>{let t=0,y=scrollY;addEventListener("scroll",()=>{if(Math.abs(scrollY-y)<8)return;y=scrollY;document.body.classList.add("fabh");clearTimeout(t);t=setTimeout(()=>document.body.classList.remove("fabh"),800)},{passive:true})})();
 (function(){let busy=false,last=0;async function chk(){const now=Date.now();if(busy||now-last<30000||!/^https?:/.test(location.protocol))return;busy=true;last=now;
