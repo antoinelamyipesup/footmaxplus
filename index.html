@@ -204,6 +204,22 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;pad
 @keyframes fpop{to{transform:translate(-50%,-50%) scale(1)}}@keyframes fblink{50%{opacity:.35}}@keyframes tfade{from{opacity:0}to{opacity:1}}
 .tlate{animation:tfade .3s 1.7s both}.goal.tlate2 .z{animation:tfade .3s 1.7s both}
 @media (prefers-reduced-motion:reduce){.film,.film *{animation-duration:.01s!important;animation-delay:0s!important}}
+.film.kv .fspot{top:62%;width:4%;height:1.6%;margin:-.8% 0 0 -2%}.film.kv .fpitch::before{top:10%;left:20%;right:20%}
+.film.kv .fsh{left:50%;top:62%;width:10%;animation:krun .95s linear forwards}.film.kv .fball{top:62%;transform:translate(-50%,-50%) scale(.36);animation:kshot .5s 1s cubic-bezier(.4,.1,.7,.6) forwards}
+.film.kv.sav .fball{animation:kshot .42s 1s cubic-bezier(.4,.1,.7,.6) forwards,kdefl .7s 1.42s ease-out forwards}.film.kv.gol .fball{animation:kshot .5s 1s cubic-bezier(.4,.1,.7,.6) forwards,kdrop .5s 1.5s ease-in forwards}
+.film.kv .fgk{top:100%;width:30%;transform:translate(-50%,-80%);animation:kdive .5s .95s cubic-bezier(.2,.8,.3,1) forwards}
+.fframe{inset:0;border:7px solid #fff;border-bottom:0;box-shadow:inset 0 0 0 1px #0004;pointer-events:none}.fframe .fnet{background:repeating-linear-gradient(60deg,#ffffff3d 0 1px,transparent 1px 13px),repeating-linear-gradient(-60deg,#ffffff3d 0 1px,transparent 1px 13px)}
+@keyframes krun{0%{top:55%;transform:translate(-50%,-100%) scale(.8)}25%{top:57.5%}50%{top:58%}75%{top:60.5%}100%{top:61%;transform:translate(-50%,-100%) scale(1)}}
+@keyframes kshot{to{left:var(--bx);top:var(--by);transform:translate(-50%,-50%) scale(1.5) rotate(600deg)}}
+@keyframes kdrop{from{left:var(--bx);top:var(--by);transform:translate(-50%,-50%) scale(1.5)}to{left:var(--bx);top:86%;transform:translate(-50%,-50%) scale(1.9) rotate(90deg)}}
+@keyframes kdefl{from{left:var(--bx);top:var(--by);transform:translate(-50%,-50%) scale(1.5)}to{left:calc(var(--bx) + var(--dx)*30%);top:40%;transform:translate(-50%,-50%) scale(.7) rotate(500deg)}}
+@keyframes kdive{to{left:var(--kx);top:var(--ky);transform:translate(-50%,-80%) rotate(var(--kr))}}
+button.bdg{font:inherit;color:inherit;cursor:pointer;width:100%;transition:transform .12s}button.bdg:active{transform:scale(.97)}
+.bpop{position:fixed;inset:0;z-index:300;background:#0008;display:flex;align-items:center;justify-content:center;padding:24px;animation:bpf .18s ease-out}.bpop.out{opacity:0;transition:opacity .15s}
+.bpc{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:22px 20px 16px;max-width:300px;width:100%;text-align:center;box-shadow:0 12px 40px #0006;animation:bpz .2s ease-out}.bpc.on{border:2px solid #ffd400}
+.bpc span{font-size:64px;line-height:1.1;display:block}.bpc>b{display:block;font-size:22px;margin-top:6px}.bpc p{margin:6px 0 10px;color:var(--soft)}.bpc small{display:block;font-weight:700;margin-bottom:14px}.bpc .ghost{min-height:44px;padding:0 22px}
+@keyframes bpf{from{opacity:0}}@keyframes bpz{from{opacity:0;transform:translateY(6px) scale(.96)}}
+@media (prefers-reduced-motion:reduce){.bpop,.bpc{animation:none}}
 .xvm{margin-top:10px}.xvm summary{list-style:none;cursor:pointer;display:block;text-align:center;font-weight:700;padding:11px 12px;border-radius:12px;background:#0b6b3f;color:#fff}.xvm summary::-webkit-details-marker{display:none}.xvm[open] summary{opacity:.75}.xvh{margin:18px 0 0;font-size:20px;border-left:4px solid var(--acc);padding-left:8px}.yt{margin-top:10px}.yt b{display:block;font-size:18px;margin-bottom:6px}.ytf{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}.ytf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.ytp{display:block;width:100%;border:0;padding:0;cursor:pointer}.ytp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ytplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:#d02818;color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px #0007}.yt small{display:block;color:var(--soft);margin-top:6px}.vid small{color:#bbb}
 .more{background:var(--pitch2);border-radius:16px;padding:20px;margin-top:28px}
 .more h3{font-size:26px;margin-bottom:6px}
@@ -1883,13 +1899,17 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-my]");if(!
 
 
 /* ---------- 🎬 La petite vidéo du tir (tirs au but) ---------- */
-const filmGk=c=>`<svg viewBox="0 0 60 80"><g stroke="#111" stroke-width="1.5" stroke-linejoin="round"><path d="M17 30 L4 8" stroke="${c}" stroke-width="8" stroke-linecap="round"/><path d="M43 30 L56 8" stroke="${c}" stroke-width="8" stroke-linecap="round"/><circle cx="4" cy="7" r="6" fill="#fff"/><circle cx="56" cy="7" r="6" fill="#fff"/><rect x="17" y="24" width="26" height="26" rx="6" fill="${c}"/><rect x="18" y="48" width="24" height="11" rx="3" fill="#111"/><path d="M24 59 L22 76" stroke="#e8b98f" stroke-width="7" stroke-linecap="round"/><path d="M36 59 L38 76" stroke="#e8b98f" stroke-width="7" stroke-linecap="round"/><circle cx="30" cy="15" r="9" fill="#e8b98f"/><path d="M21 13 Q30 2 39 13 Q30 8 21 13Z" fill="#3a2a1a"/></g></svg>`;
-const filmSh=(c,ink,num)=>`<svg viewBox="0 0 60 90"><g stroke="#111" stroke-width="1.5" stroke-linejoin="round"><path d="M18 30 L8 48" stroke="${c}" stroke-width="7" stroke-linecap="round"/><path d="M42 30 L52 46" stroke="${c}" stroke-width="7" stroke-linecap="round"/><path d="M25 62 L23 84" stroke="#e8b98f" stroke-width="7" stroke-linecap="round"/><g class="fleg"><path d="M35 62 L39 84" stroke="#e8b98f" stroke-width="7" stroke-linecap="round"/><path d="M36 84 h8" stroke="#111" stroke-width="5" stroke-linecap="round"/></g><path d="M20 84 h8" stroke="#111" stroke-width="5" stroke-linecap="round"/><rect x="17" y="24" width="26" height="28" rx="6" fill="${c}"/><rect x="18" y="50" width="24" height="13" rx="3" fill="#fff"/><circle cx="30" cy="14" r="9" fill="#3a2a1a"/><text x="30" y="45" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="17" fill="${ink}" stroke="none">${num}</text></g></svg>`;
-function penFilm(o){const U="#ffd400",O=/^#[0-9a-f]{6}$/i.test(o.oc||"")?o.oc:"#d02818",shc=o.me?U:O,h=shc.slice(1),lum=(.299*parseInt(h.slice(0,2),16)+.587*parseInt(h.slice(2,4),16)+.114*parseInt(h.slice(4),16))/255,
- bx=50+o.sx*24,by=o.sy?25:44,kx=50+o.kx*22,mis=o.res=="mis",ex=mis?(o.sx?50+o.sx*46:50):bx,ey=mis?(o.sx?30:3):by;
+const filmGk=(c,back)=>`<svg viewBox="0 0 60 80"><g stroke="#111" stroke-width="1.5" stroke-linejoin="round"><path d="M17 30 L4 8" stroke="${c}" stroke-width="8" stroke-linecap="round"/><path d="M43 30 L56 8" stroke="${c}" stroke-width="8" stroke-linecap="round"/><circle cx="4" cy="7" r="6" fill="#fff"/><circle cx="56" cy="7" r="6" fill="#fff"/><rect x="17" y="24" width="26" height="26" rx="6" fill="${c}"/><rect x="18" y="48" width="24" height="11" rx="3" fill="#111"/><path d="M24 59 L22 76" stroke="#e8b98f" stroke-width="7" stroke-linecap="round"/><path d="M36 59 L38 76" stroke="#e8b98f" stroke-width="7" stroke-linecap="round"/>${back?`<circle cx="30" cy="15" r="9" fill="#3a2a1a"/><text x="30" y="43" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="15" fill="#fff" stroke="none">1</text>`:`<circle cx="30" cy="15" r="9" fill="#e8b98f"/><path d="M21 13 Q30 2 39 13 Q30 8 21 13Z" fill="#3a2a1a"/>`}</g></svg>`;
+const filmSh=(c,ink,num,front)=>`<svg viewBox="0 0 60 90"><g stroke="#111" stroke-width="1.5" stroke-linejoin="round"><path d="M18 30 L8 48" stroke="${c}" stroke-width="7" stroke-linecap="round"/><path d="M42 30 L52 46" stroke="${c}" stroke-width="7" stroke-linecap="round"/><path d="M25 62 L23 84" stroke="#e8b98f" stroke-width="7" stroke-linecap="round"/><g class="fleg"><path d="M35 62 L39 84" stroke="#e8b98f" stroke-width="7" stroke-linecap="round"/><path d="M36 84 h8" stroke="#111" stroke-width="5" stroke-linecap="round"/></g><path d="M20 84 h8" stroke="#111" stroke-width="5" stroke-linecap="round"/><rect x="17" y="24" width="26" height="28" rx="6" fill="${c}"/><rect x="18" y="50" width="24" height="13" rx="3" fill="#fff"/>${front?`<circle cx="30" cy="14" r="9" fill="#e8b98f"/><path d="M21 12 Q30 1 39 12 Q30 7 21 12Z" fill="#3a2a1a"/>`:`<circle cx="30" cy="14" r="9" fill="#3a2a1a"/>`}<text x="30" y="45" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="17" fill="${ink}" stroke="none">${num}</text></g></svg>`;
+/* o.me = tu tires : caméra derrière le tireur. Sinon tu es gardien : caméra dans les cages, le tireur est face à toi. */
+function penFilm(o){const U="#ffd400",O=/^#[0-9a-f]{6}$/i.test(o.oc||"")?o.oc:"#d02818",shc=o.me?U:O,h=shc.slice(1),lum=(.299*parseInt(h.slice(0,2),16)+.587*parseInt(h.slice(2,4),16)+.114*parseInt(h.slice(4),16))/255,ink=lum>.6?"#111":"#fff",mis=o.res=="mis",
+ txt=`<div class="fbar"><span>● RALENTI</span><b>${o.sb||""}</b></div><div class="fres">${o.res=="gol"?"BUT !":o.res=="sav"?"ARRÊT !":"RATÉ !"}</div>`;
+ if(!o.me){const bx=mis?(o.sx?50+o.sx*62:50):50+o.sx*30,by=mis?(o.sx?30:-12):o.sy?34:62;
+  return `<div class="film kv ${o.res}" style="--bx:${bx}%;--by:${by}%;--kx:${50+o.kx*27}%;--kr:${o.kx*62}deg;--ky:${o.kx?(o.sy&&o.res=="sav"?84:92):100}%;--dx:${o.sx||(o.kx?-o.kx:1)}" aria-hidden="true"><div class="fcrowd"></div><div class="fpitch"></div><div class="fspot"></div>
+  <div class="fsh">${filmSh(shc,ink,esc(String(o.num||9)),1)}</div><div class="fball">⚽</div><div class="fgk">${filmGk("#7b2ff7",1)}</div><div class="fframe"><div class="fnet"></div></div>${txt}</div>`}
+ const bx=50+o.sx*24,by=o.sy?25:44,kx=50+o.kx*22,ex=mis?(o.sx?50+o.sx*46:50):bx,ey=mis?(o.sx?30:3):by;
  return `<div class="film ${o.res}" style="--bx:${ex}%;--by:${ey}%;--kx:${kx}%;--kr:${o.kx*72}deg;--ky:${o.kx?(o.sy&&o.res=="sav"?34:44):50}%;--dx:${o.sx||(o.kx?-o.kx:1)}" aria-hidden="true"><div class="fcrowd"></div><div class="fpitch"></div><div class="fspot"></div><div class="fgoal"><div class="fnet"></div></div>
- <div class="fgk">${filmGk(o.me?"#7b2ff7":"#ff7a00")}</div><div class="fball">⚽</div><div class="fsh">${filmSh(shc,lum>.6?"#111":"#fff",esc(String(o.num||9)))}</div>
- <div class="fbar"><span>● RALENTI</span><b>${o.sb||""}</b></div><div class="fres">${o.res=="gol"?"BUT !":o.res=="sav"?"ARRÊT !":"RATÉ !"}</div></div>`}
+ <div class="fgk">${filmGk("#ff7a00")}</div><div class="fball">⚽</div><div class="fsh">${filmSh(shc,ink,esc(String(o.num||9)))}</div>${txt}</div>`}
 
 /* ---------- 🥅 Penalty ---------- */
 let PEN=null;
@@ -2084,7 +2104,12 @@ const BADGES=[
 function badgeCheck(quiet){const have=LSJ("fmbadges",[]),nw=BADGES.filter(b=>!have.includes(b[1])&&b[3]());if(!nw.length)return;LSS("fmbadges",have.concat(nw.map(b=>b[1])));if(quiet)return;
  nw.forEach((b,i)=>setTimeout(()=>{const t=document.createElement("div");t.className="btoast";t.innerHTML=`<span>${b[0]}</span><span><small>Nouveau badge !</small><b>${esc(b[1])}</b></span>`;document.body.appendChild(t);setTimeout(()=>t.remove(),3200)},i*1200))}
 function renderBadges(){badgeCheck();const have=LSJ("fmbadges",[]);
- $("#jbad").innerHTML=`<div class="more" style="margin-top:0"><h3>🏅 Tes badges : ${have.length} / ${BADGES.length}</h3><div class="bgrid">${BADGES.map(b=>{const on=have.includes(b[1]);return `<div class="bdg${on?" on":""}"><span>${on?b[0]:"🔒"}</span><b>${esc(b[1])}</b><small>${esc(b[2])}</small></div>`}).join("")}</div><p class="note">Série en cours : ${streakDays()} jour${streakDays()>1?"s":""} d'affilée. Tes badges restent sur ton téléphone.</p></div>`}
+ $("#jbad").innerHTML=`<div class="more" style="margin-top:0"><h3>🏅 Tes badges : ${have.length} / ${BADGES.length}</h3><div class="bgrid">${BADGES.map(b=>{const on=have.includes(b[1]);return `<button type="button" class="bdg${on?" on":""}" data-bg="${BADGES.indexOf(b)}"><span>${on?b[0]:"🔒"}</span><b>${esc(b[1])}</b><small>${esc(b[2])}</small></button>`}).join("")}</div><p class="note">Série en cours : ${streakDays()} jour${streakDays()>1?"s":""} d'affilée. Tes badges restent sur ton téléphone.</p></div>`}
+/* toucher un badge l'ouvre en grand, avec une petite animation discrète */
+function badgeOpen(i){const b=BADGES[i];if(!b)return;const on=LSJ("fmbadges",[]).includes(b[1]),o=document.createElement("div");o.className="bpop";o.setAttribute("role","dialog");o.setAttribute("aria-label",b[1]);
+ o.innerHTML=`<div class="bpc${on?" on":""}"><span>${on?b[0]:"🔒"}</span><b>${esc(b[1])}</b><p>${esc(b[2])}</p><small>${on?"✅ Badge gagné !":"🔒 Pas encore gagné"}</small><button type="button" class="ghost">Fermer</button></div>`;
+ const close=()=>{o.classList.add("out");setTimeout(()=>o.remove(),160)};o.addEventListener("click",e=>{if(e.target==o||e.target.closest("button"))close()});document.querySelectorAll(".bpop").forEach(x=>x.remove());document.body.appendChild(o);o.querySelector("button").focus({preventScroll:true})}
+document.addEventListener("click",e=>{const b=e.target.closest(".bdg[data-bg]");if(b)badgeOpen(+b.dataset.bg)});
 badgeCheck(true);setTimeout(()=>badgeCheck(),1500);addEventListener("hashchange",()=>setTimeout(()=>badgeCheck(),400));
 
 /* ---------- 🎨 Crée ton maillot ---------- */
@@ -2183,7 +2208,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 </script>
 <script>
 /* Mise à jour automatique (appli sur l'écran d'accueil) */
-var APPV="2026-12-22.7";
+var APPV="2026-12-22.8";
 /* les boutons ronds (thème, son) se poussent quand on fait défiler, puis reviennent */
 (()=>{let t=0,y=scrollY;addEventListener("scroll",()=>{if(Math.abs(scrollY-y)<8)return;y=scrollY;document.body.classList.add("fabh");clearTimeout(t);t=setTimeout(()=>document.body.classList.remove("fabh"),800)},{passive:true})})();
 (function(){let busy=false,last=0;async function chk(){const now=Date.now();if(busy||now-last<30000||!/^https?:/.test(location.protocol))return;busy=true;last=now;
