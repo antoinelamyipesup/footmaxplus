@@ -181,6 +181,29 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;pad
 .carl{display:block;font-weight:700;margin:0 0 12px}.carl input{display:block;width:100%;margin-top:6px;padding:11px 12px;border-radius:10px;border:2px solid var(--line);font:inherit;font-size:17px;background:var(--card);color:var(--ink);box-sizing:border-box}.carhd{display:flex;align-items:center;gap:12px}.carhd .av{width:56px;height:56px;flex:none}.carhd>div:nth-child(2){flex:1;min-width:0}.carhd b{font-size:20px;display:block}.carhd small{color:var(--soft);font-size:14px}.carnote{text-align:center;background:var(--pitch);color:#fff;border-radius:12px;padding:6px 12px}.carnote b{font:800 28px/1 "Barlow Condensed",sans-serif}.carnote small{color:#fff;display:block;font-size:12px}
 .carst{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.carst span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:14px;font-weight:600}.caro{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left}.caro span{display:flex;align-items:center;gap:8px;min-width:0}.caro svg{width:28px;height:28px;flex:none}.caro small{color:#b8860b;font-size:16px;white-space:nowrap}
 .carbil{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.carbil span{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;font-size:13px}.carbil b{display:block;font:800 26px/1.1 "Barlow Condensed",sans-serif;color:var(--pt)}.carul{margin:8px 0 12px;padding-left:20px}.carul li{margin:5px 0}.carh{margin-top:14px}.carh summary{cursor:pointer;font-weight:700;padding:6px 0}
+.film{position:relative;width:100%;max-width:420px;margin:10px auto;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#0a2a18;box-shadow:0 0 0 3px #111,0 6px 18px #0006;animation:fcam 2.6s ease-out both;container-type:inline-size}
+.film>*{position:absolute}.fcrowd{inset:0 0 62% 0;background:radial-gradient(circle,#ffd9b3 0 2px,transparent 3px) 0 0/14px 11px,radial-gradient(circle,#e0262f 0 2px,transparent 3px) 7px 5px/14px 11px,radial-gradient(circle,#4aa3ff 0 2px,transparent 3px) 3px 8px/21px 11px,#16233a}
+.fpitch{inset:38% 0 0 0;background:repeating-linear-gradient(0deg,#17914f 0 14%,#128045 14% 28%)}.fpitch::before{content:"";position:absolute;left:8%;right:8%;top:24%;height:3px;background:#ffffffcc}
+.fspot{left:50%;top:88%;width:7%;height:3%;margin:-1.5% 0 0 -3.5%;border-radius:50%;background:#fff}
+.fgoal{left:17%;right:17%;top:13%;height:47%;border:5px solid #fff;border-bottom:0;border-radius:4px 4px 0 0;box-shadow:0 0 0 1px #0005}.fnet{position:absolute;inset:0;background:repeating-linear-gradient(60deg,#ffffff55 0 1px,transparent 1px 9px),repeating-linear-gradient(-60deg,#ffffff55 0 1px,transparent 1px 9px),#0b3d2488}
+.fgk{left:50%;top:50%;width:15%;transform:translate(-50%,-62%);animation:fdive .5s .95s cubic-bezier(.2,.8,.3,1) forwards}.fgk svg,.fsh svg{display:block;width:100%;height:auto}
+.fball{left:50%;top:88%;font-size:8cqw;line-height:1;transform:translate(-50%,-50%);animation:fshot .5s 1s cubic-bezier(.25,.6,.4,1) forwards}
+.film.sav .fball{animation:fshot .42s 1s cubic-bezier(.25,.6,.4,1) forwards,fdefl .7s 1.42s ease-out forwards}.film.gol .fball{animation:fshot .5s 1s cubic-bezier(.25,.6,.4,1) forwards,fdrop .5s 1.5s ease-in forwards}
+.fsh{left:22%;top:96%;width:19%;transform:translate(-50%,-100%);animation:frun .95s linear forwards}.fleg{transform-origin:35px 62px;animation:fkick .28s .88s ease-in-out}
+.film.gol .fnet{animation:fnet .5s 1.5s ease-out}.film.gol{--sh:1}
+.fbar{left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:5px 9px;background:linear-gradient(#000a,#0000);color:#fff;font:700 3.6cqw Barlow,sans-serif}.fbar span{color:#ff5a4d;letter-spacing:.5px;animation:fblink 1s steps(2) infinite}.fbar b{background:#111c;border-radius:6px;padding:2px 8px}
+.fres{left:50%;top:44%;transform:translate(-50%,-50%) scale(0);font:800 15cqw "Barlow Condensed",sans-serif;color:#ffd400;text-shadow:0 3px 0 #000,0 0 18px #000;white-space:nowrap;animation:fpop .5s 1.65s cubic-bezier(.2,1.6,.4,1) forwards}.film.sav .fres{color:#fff}.film.mis .fres{color:#ff8a80}
+@keyframes frun{0%{left:22%;top:99%}20%{top:96.5%}40%{top:98%}60%{top:95.5%}80%{top:96.5%}100%{left:42%;top:95%}}
+@keyframes fkick{50%{transform:rotate(-55deg)}}
+@keyframes fshot{to{left:var(--bx);top:var(--by);transform:translate(-50%,-50%) scale(.42) rotate(600deg)}}
+@keyframes fdrop{from{left:var(--bx);top:var(--by);transform:translate(-50%,-50%) scale(.42)}to{left:var(--bx);top:55%;transform:translate(-50%,-50%) scale(.42) rotate(90deg)}}
+@keyframes fdefl{from{left:var(--bx);top:var(--by);transform:translate(-50%,-50%) scale(.42)}to{left:calc(var(--bx) + var(--dx)*26%);top:70%;transform:translate(-50%,-50%) scale(.6) rotate(500deg)}}
+@keyframes fdive{to{left:var(--kx);top:var(--ky);transform:translate(-50%,-62%) rotate(var(--kr))}}
+@keyframes fnet{0%,100%{transform:none}35%{transform:scale(1.06,1.1)}65%{transform:scale(.98)}}
+@keyframes fcam{0%,57%{transform:scale(1)}62%{transform:scale(1.035)}66%{transform:scale(1.02) translateX(calc(var(--sh,0)*-3px))}70%{transform:scale(1.03) translateX(calc(var(--sh,0)*3px))}100%{transform:scale(1.03)}}
+@keyframes fpop{to{transform:translate(-50%,-50%) scale(1)}}@keyframes fblink{50%{opacity:.35}}@keyframes tfade{from{opacity:0}to{opacity:1}}
+.tlate{animation:tfade .3s 1.7s both}.goal.tlate2 .z{animation:tfade .3s 1.7s both}
+@media (prefers-reduced-motion:reduce){.film,.film *{animation-duration:.01s!important;animation-delay:0s!important}}
 .xvm{margin-top:10px}.xvm summary{list-style:none;cursor:pointer;display:block;text-align:center;font-weight:700;padding:11px 12px;border-radius:12px;background:#0b6b3f;color:#fff}.xvm summary::-webkit-details-marker{display:none}.xvm[open] summary{opacity:.75}.xvh{margin:18px 0 0;font-size:20px;border-left:4px solid var(--acc);padding-left:8px}.yt{margin-top:10px}.yt b{display:block;font-size:18px;margin-bottom:6px}.ytf{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}.ytf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.ytp{display:block;width:100%;border:0;padding:0;cursor:pointer}.ytp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ytplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:#d02818;color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px #0007}.yt small{display:block;color:var(--soft);margin-top:6px}.vid small{color:#bbb}
 .more{background:var(--pitch2);border-radius:16px;padding:20px;margin-top:28px}
 .more h3{font-size:26px;margin-bottom:6px}
@@ -1350,7 +1373,7 @@ function renderMdj(){const el=$("#mdj");if(!el)return;const L=mdjList(),now=Date
  if(!day.length){const nx=L.find(x=>x.t>now);if(!nx){el.innerHTML="";return}day=L.filter(x=>pday(x.t)==pday(nx.t));tit="Prochains matchs · "+nx.lab.split(",")[0]}
  el.innerHTML=`<div class="mdj"><h3>📺 ${tit}</h3>${day.map(x=>{const live=!x.s&&now>=x.t&&now<x.t+2*36e5,done=!x.s&&now>=x.t+2*36e5,mn=live?lmin(now-x.t):"";
   return `<a class="mdr${live?" lv":""}" href="#club-${x.h}"><span class="mdh">${x.s?"Fini":live?`<i class="ldot"></i>${mn}`:x.hr}</span><span class="mdt"><b>${esc(NC(x.h))}</b><em>${x.s?x.s:live?"EN DIRECT":done?"terminé":"–"}</em><b>${esc(NC(x.a))}</b></span><span class="mdc">Ligue 1+</span>${live?`<span class="lbar"><u style="width:${Math.min(100,(now-x.t)/63e3)}%"></u></span>`:""}</a>`}).join("")}
- <p class="note">Ligue 1, 15e journée. Horaires et chaîne : <a href="https://ligue1.com/fr/articles/l1_article_5979-programmation-tv-de-la-j13-a-la-j18" target="_blank" rel="noopener">programme officiel (ligue1.com)</a>. ${day.some(x=>!x.s&&now>=x.t&&now<x.t+2*36e5)?" <b>En direct :</b> la minute est estimée d'après l'heure du coup d'envoi (pauses et arrêts de jeu non comptés). Le score s'affiche après le match, à la mise à jour de l'appli : aucune source gratuite et autorisée ne donne le score en direct à une appli comme la nôtre.":" Les scores arrivent à chaque mise à jour de l'appli."}</p></div>`}
+ ${day.some(x=>!x.s&&now>=x.t&&now<x.t+2*36e5)?`<p class="note"><b>En direct :</b> la minute est estimée d'après l'heure du coup d'envoi (pauses et arrêts de jeu non comptés). Le score s'affiche après le match, à la mise à jour de l'appli : aucune source gratuite et autorisée ne donne le score en direct à une appli comme la nôtre.</p>`:""}</div>`}
 function lmin(ms){const m=Math.floor(ms/6e4)+1;return m<=45?m+"'":m<=62?"Mi-temps":m<=107?(m-17)+"'":"90'+"}
 
 /* ---- Calendrier .ics du club favori ---- */
@@ -1533,21 +1556,21 @@ const TDIR=[["g","↖️","Gauche"],["m","⬆️","Milieu"],["d","↗️","Droit
 function tabNew(){const xi=cXI();cTab={o:pick1(OPP),sh:[10,9,8,7,6,5,4,3,2,1].map(i=>xi[i]).filter(Boolean),gk:xi[0],us:[],th:[],ph:"tir",last:null,over:false}}
 function tabMove(d){const T=cTab,me=T.ph=="tir",ai=pick1(["g","m","d"]),ok=ai!=d&&Math.random()>.08;
  if(me)T.us.push(ok);else{T.th.push(ok);if(ai==d)dfHit("arr")}
- T.last={me,d,ai,ok,who:me?T.sh[(T.us.length-1)%T.sh.length]:null};T.ph=me?"arret":"tir";
+ T.anim=true;T.last={me,d,ai,ok,who:me?T.sh[(T.us.length-1)%T.sh.length]:null};T.ph=me?"arret":"tir";
  const n=T.us.length,m=T.th.length,gu=T.us.filter(Boolean).length,gt=T.th.filter(Boolean).length;
  if(n<=5&&m<=5&&(gu+Math.max(0,5-n)<gt||gt+Math.max(0,5-m)<gu)||n==m&&n>=5&&gu!=gt){T.over=true;T.win=gu>gt;dfHit("play");if(T.win){dfHit("tab");CG.pc+=40;CG.pk.push("cla")}else CG.pc+=10}cSave()}
 function renderTab(){const T=cTab;if(!T)return`<div class="qz"><h3>🥅 Tirs au but</h3><p>Une séance de tirs au but contre un club de Ligue 1. Tu tires, puis tu plonges avec ton gardien. Choisis bien ton côté !</p><p>Victoire : <b>+1 Pochette classique</b> et +40 🪙.</p><button class="cta" id="tGo">Commencer la séance</button></div>`;
  const dots=a=>{let s="";for(let i=0;i<Math.max(5,T.us.length,T.th.length);i++)s+=`<i class="${a[i]==null?"":a[i]?"y":"n"}"></i>`;return s};
- const L=T.last,gu=T.us.filter(Boolean).length,gt=T.th.filter(Boolean).length,me=T.ph=="tir",shooter=T.sh[T.us.length%T.sh.length];
+ const an=!!(T.anim&&T.last);T.anim=false;const L=T.last,gu=T.us.filter(Boolean).length,gt=T.th.filter(Boolean).length,me=T.ph=="tir",shooter=T.sh[T.us.length%T.sh.length];
  const zone=k=>{if(!L)return"";let s="";if(L.d==k)s+=L.me?"⚽":"🧤";if(L.ai==k)s+=L.me?"🧤":"⚽";return s};
  const msg=L?(L.me?(L.ok?`⚽ <b>BUT !</b> ${esc(L.who?lastN(L.who.n):"Ton joueur")} tire ${TDN[L.d]}, le gardien plonge ${TDN[L.ai]}.`:L.d==L.ai?`🧤 Arrêté ! Le gardien a deviné ${TDN[L.d]}.`:`😮 Sur le poteau ! Tu as tiré ${TDN[L.d]}.`)
   :(L.ok?`😬 But de ${esc(T.o.n)}. Il a tiré ${TDN[L.ai]}, tu as plongé ${TDN[L.d]}.`:L.d==L.ai?`🧤 <b>ARRÊT !</b> Tu as plongé ${TDN[L.d]}, pile au bon endroit !`:`😅 Ouf, sur la barre ! Il a tiré ${TDN[L.ai]}.`)):"C'est parti ! Tu tires en premier.";
  return `<div class="cmatch"><div class="csb"><span>Toi</span><b>${gu} - ${gt}</b><span>${esc(T.o.n)}</span></div>
  <div class="tdots"><span>Toi</span>${dots(T.us)}</div><div class="tdots"><span>Eux</span>${dots(T.th)}</div>
- <p class="tmsg">${msg}</p>
+ <p class="tmsg${an?" tlate":""}">${msg}</p>
  ${T.over?`<div class="cres ${T.win?"V":"D"}"><b>${T.win?"🏆 Tu gagnes la séance !":"😢 Perdu, de peu !"}</b><p>${T.win?"+1 Pochette classique et +40 🪙":"+10 🪙. Retente ta chance !"}</p><div class="cbtns">${T.win?'<button class="cta" id="cOpenLast">🎁 Ouvrir ma pochette</button>':""}<button class="${T.win?"ghost":"cta"}" id="tGo">Rejouer</button></div></div>`
  :`<p class="tq"><b>${me?`⚽ À toi de tirer${shooter?` avec ${esc(lastN(shooter.n))}`:""} ! Où vises-tu ?`:`🧤 ${esc(T.o.n)} va tirer. De quel côté plonges-tu ?`}</b></p>`}
- <div class="goal">${TDIR.map(([k,a,l])=>T.over?`<span class="z">${zone(k)}</span>`:`<button data-td="${k}"><span class="z">${zone(k)}</span><span>${a}</span><span>${l}</span></button>`).join("")}</div></div>`}
+ ${an?penFilm({sx:{g:-1,m:0,d:1}[L.me?L.d:L.ai],sy:T.us.length%2,kx:{g:-1,m:0,d:1}[L.me?L.ai:L.d],res:L.ok?"gol":(L.me?L.d:L.ai)==(L.me?L.ai:L.d)?"sav":"mis",me:L.me,oc:(CLUBS.find(x=>x[0]==T.o.k)||[])[2],num:L.me&&L.who&&L.who.num||9,sb:`TOI ${gu} - ${gt} ${esc(T.o.k||"")}`}):""}<div class="goal${an?" tlate2":""}">${TDIR.map(([k,a,l])=>T.over?`<span class="z">${zone(k)}</span>`:`<button data-td="${k}"><span class="z">${zone(k)}</span><span>${a}</span><span>${l}</span></button>`).join("")}</div></div>`}
 /* plus ou moins */
 function pomNext(a){let b;do b=pick1(CPOOL);while(b==a||rt(b)==rt(a));return cKey(b)}
 function pomNew(){const a=pick1(CPOOL);cPom={a:cKey(a),b:pomNext(a),s:0,rev:false,over:false}}
@@ -1856,6 +1879,16 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-my]");if(!
  if(g===p){s.won=true;s.ser=(s.ser||0)+1;s.tot=(s.tot||0)+1;s.best=Math.max(s.best||0,s.ser);if(s.h==1)s.one=1}else{s.tries.push(g.n);if(s.h<6)s.h++}
  LSS("fmmys",s);renderMys();badgeCheck()});
 
+
+/* ---------- 🎬 La petite vidéo du tir (tirs au but) ---------- */
+const filmGk=c=>`<svg viewBox="0 0 60 80"><g stroke="#111" stroke-width="1.5" stroke-linejoin="round"><path d="M17 30 L4 8" stroke="${c}" stroke-width="8" stroke-linecap="round"/><path d="M43 30 L56 8" stroke="${c}" stroke-width="8" stroke-linecap="round"/><circle cx="4" cy="7" r="6" fill="#fff"/><circle cx="56" cy="7" r="6" fill="#fff"/><rect x="17" y="24" width="26" height="26" rx="6" fill="${c}"/><rect x="18" y="48" width="24" height="11" rx="3" fill="#111"/><path d="M24 59 L22 76" stroke="#e8b98f" stroke-width="7" stroke-linecap="round"/><path d="M36 59 L38 76" stroke="#e8b98f" stroke-width="7" stroke-linecap="round"/><circle cx="30" cy="15" r="9" fill="#e8b98f"/><path d="M21 13 Q30 2 39 13 Q30 8 21 13Z" fill="#3a2a1a"/></g></svg>`;
+const filmSh=(c,ink,num)=>`<svg viewBox="0 0 60 90"><g stroke="#111" stroke-width="1.5" stroke-linejoin="round"><path d="M18 30 L8 48" stroke="${c}" stroke-width="7" stroke-linecap="round"/><path d="M42 30 L52 46" stroke="${c}" stroke-width="7" stroke-linecap="round"/><path d="M25 62 L23 84" stroke="#e8b98f" stroke-width="7" stroke-linecap="round"/><g class="fleg"><path d="M35 62 L39 84" stroke="#e8b98f" stroke-width="7" stroke-linecap="round"/><path d="M36 84 h8" stroke="#111" stroke-width="5" stroke-linecap="round"/></g><path d="M20 84 h8" stroke="#111" stroke-width="5" stroke-linecap="round"/><rect x="17" y="24" width="26" height="28" rx="6" fill="${c}"/><rect x="18" y="50" width="24" height="13" rx="3" fill="#fff"/><circle cx="30" cy="14" r="9" fill="#3a2a1a"/><text x="30" y="45" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="17" fill="${ink}" stroke="none">${num}</text></g></svg>`;
+function penFilm(o){const U="#ffd400",O=/^#[0-9a-f]{6}$/i.test(o.oc||"")?o.oc:"#d02818",shc=o.me?U:O,h=shc.slice(1),lum=(.299*parseInt(h.slice(0,2),16)+.587*parseInt(h.slice(2,4),16)+.114*parseInt(h.slice(4),16))/255,
+ bx=50+o.sx*24,by=o.sy?25:44,kx=50+o.kx*22,mis=o.res=="mis",ex=mis?(o.sx?50+o.sx*46:50):bx,ey=mis?(o.sx?30:3):by;
+ return `<div class="film ${o.res}" style="--bx:${ex}%;--by:${ey}%;--kx:${kx}%;--kr:${o.kx*72}deg;--ky:${o.kx?(o.sy&&o.res=="sav"?34:44):50}%;--dx:${o.sx||(o.kx?-o.kx:1)}" aria-hidden="true"><div class="fcrowd"></div><div class="fpitch"></div><div class="fspot"></div><div class="fgoal"><div class="fnet"></div></div>
+ <div class="fgk">${filmGk(o.me?"#7b2ff7":"#ff7a00")}</div><div class="fball">⚽</div><div class="fsh">${filmSh(shc,lum>.6?"#111":"#fff",esc(String(o.num||9)))}</div>
+ <div class="fbar"><span>● RALENTI</span><b>${o.sb||""}</b></div><div class="fres">${o.res=="gol"?"BUT !":o.res=="sav"?"ARRÊT !":"RATÉ !"}</div></div>`}
+
 /* ---------- 🥅 Penalty ---------- */
 let PEN=null;
 const PZ=[[-1,0],[0,0],[1,0],[-1,1],[0,1],[1,1]];
@@ -1864,7 +1897,7 @@ function renderPen(){const el=$("#jpen");if(!PEN){const rec=+(LS.get("fmpen")||0
   el.innerHTML=`<div class="more" style="margin-top:0"><h3>🥅 Mini-jeu de penalty</h3><p style="margin:0 0 10px">Une séance de 5 tirs au but chacun. Quand tu tires, touche l'endroit du but où tu veux frapper. Quand tu es gardien, touche le côté où tu plonges !</p>${rec?`<p>Ton record : <b>${rec}</b> but${rec>1?"s":""} sur 5.</p>`:""}<button class="add" id="penGo" type="button">Jouer la séance</button></div>`;$("#penGo").onclick=penNew;return}
  const P=PEN,tir=P.role=="tir",fin=P.i>=10;
  el.innerHTML=`<div class="more" style="margin-top:0"><div class="pensc"><span>Toi <b>${P.me}</b></span><span>${fin?"Fin !":tir?`Tir n°${Math.floor(P.i/2)+1} : <b>tu tires</b>`:`Tir n°${Math.floor(P.i/2)+1} : <b>tu es gardien</b>`}</span><span><b>${P.cpu}</b> Ordi</span></div>
- <div class="pgoal" id="pgoal">${PZ.map((z,i)=>`<button class="pz" data-pz="${i}" ${fin||P.busy?"disabled":""} aria-label="Zone ${i+1}"></button>`).join("")}<div class="pgk" id="pgk">🧤</div><div class="pball" id="pball">⚽</div></div>
+ <div id="pfilm"></div><div class="pgoal" id="pgoal">${PZ.map((z,i)=>`<button class="pz" data-pz="${i}" ${fin||P.busy?"disabled":""} aria-label="Zone ${i+1}"></button>`).join("")}<div class="pgk" id="pgk">🧤</div><div class="pball" id="pball">⚽</div></div>
  <div class="plog">${P.log.map(x=>`<span class="${x[1]?"ok":"ko"}">${x[0]=="me"?"🙂":"🤖"} ${x[1]?"⚽":"❌"}</span>`).join("")}</div>
  <p class="pmsg2" id="pmsg">${fin?(P.me>P.cpu?"🏆 Tu gagnes la séance !":P.me<P.cpu?"😢 L'ordi gagne cette fois.":"🤝 Égalité !"):tir?"Touche une zone du but pour tirer.":"Touche une zone pour plonger."}</p>
  ${fin?`<button class="add" id="penGo" type="button">Rejouer</button>`:""}</div>`;
@@ -1874,11 +1907,10 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-pz]");if(!
  P.busy=true;const g=$("#pgoal"),gk=$("#pgk"),bl=$("#pball"),W=g.clientWidth,Hh=g.clientHeight;
  g.querySelectorAll(".pz").forEach(x=>x.disabled=true);
  const zx=i=>PZ[i][0]*W*.33,zy=i=>-Hh*(PZ[i][1]?.28:.68);
- gk.style.transform=`translate(${zx(dive)}px,${PZ[dive][1]?0:-Hh*.3}px) rotate(${PZ[dive][0]*60}deg)`;
- bl.style.transform=`translate(${zx(shot)}px,${goal||shot==dive?zy(shot):-Hh*1.1}px) scale(.6)`;
+ $("#pfilm").innerHTML=penFilm({sx:PZ[shot][0],sy:PZ[shot][1]?0:1,kx:PZ[dive][0],res:goal?"gol":shot==dive?"sav":"mis",me:tir,num:tir?10:9,sb:`TOI ${P.me} - ${P.cpu} ORDI`});$("#pmsg").textContent=tir?"Tu t'élances…":"L'ordi s'élance…";$("#pfilm").scrollIntoView({block:"nearest",behavior:"smooth"});
  setTimeout(()=>{if(tir){if(goal)P.me++}else if(goal)P.cpu++;P.log.push([tir?"me":"cpu",goal]);$("#pmsg").textContent=goal?(tir?"⚽ BUUUT !":"Aïe, l'ordi marque…"):(tir?"❌ Raté !":"🧤 ARRÊT ! Bravo !");
   setTimeout(()=>{P.i++;P.role=P.i%2?"gk":"tir";P.busy=false;
-   /* fin anticipée si plus possible de revenir */const left=me=>5-P.log.filter(x=>x[0]==me).length;if(P.me+left("me")<P.cpu||P.cpu+left("cpu")<P.me)P.i=10;renderPen()},900)},650)});
+   /* fin anticipée si plus possible de revenir */const left=me=>5-P.log.filter(x=>x[0]==me).length;if(P.me+left("me")<P.cpu||P.cpu+left("cpu")<P.me)P.i=10;renderPen()},1400)},1750)});
 
 /* ===== Nouveautés du 21/12 : quiz des drapeaux, mode carrière, duel de stats ===== */
 const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)],nshuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1897,7 +1929,7 @@ function renderFlag(){const el=$("#jflag"),rec=+(LS.get("fmflag")||0);
  :`<div class="flbig">${flagOf(q.ans)}</div><p class="flq">C'est le drapeau de quel pays ?</p><div class="ngl">${q.opts.map((o,i)=>`<button class="qo${d?(o==q.ans?" ok":i==q.done?" ko":""):""}" data-fl="${i}" ${d?"disabled":""}>${esc(o)}</button>`).join("")}</div>`}
  ${d?`<p class="flr">${q.opts[q.done]==q.ans?"✅ Bonne réponse !":`❌ Raté : c'était ${esc(q.ans)}.`}${pl?`<br><small>Un joueur de ce pays : <b>${esc(pl.n)}</b> (${esc(pl.club)}).</small>`:""}</p><button class="add" id="flNx" type="button">${F.i==9?"Voir mon score":"Drapeau suivant"}</button>`:""}</div>`;
  const nx=$("#flNx");if(nx)nx.onclick=()=>{F.i++;if(F.i<10)flagNext();renderFlag()}}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-fl]");if(!b||!FQ||!FQ.q||FQ.q.done!=null)return;const q=FQ.q;q.done=+b.dataset.fl;if(q.opts[q.done]==q.ans)FQ.s++;renderFlag()});
+document.addEventListener("click",e=>{const b=e.target.closest("#jflag [data-fl]");if(!b||!FQ||!FQ.q||FQ.q.done!=null)return;const q=FQ.q;q.done=+b.dataset.fl;if(q.opts[q.done]==q.ans)FQ.s++;renderFlag()});
 
 /* ---------- ⚔️ Duel de stats ---------- */
 const DUP=PL.filter(p=>p.real==2&&p.pos!="Gardien"&&p.m>=6&&typeof p.b=="number"&&typeof p.pd=="number");
@@ -1966,7 +1998,9 @@ const CAREV=[
  ["🌍 Un grand match t'attend dans un stade plein à craquer.",[["Je respire et je joue simple au début",2,0],["Je veux tout faire tout seul",-1,0],["Je profite de l'ambiance",1,1]]]];
 const carClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function carLoad(){return LSJ("fmcar",null)}function carSave(c){LSS("fmcar",c)}
-function carStart(name,pos){const l=nshuf(carL1().filter(c=>c[1]<=74)).slice(0,3);carSave({v:1,n:name||"Max",pos,age:16,note:52+rnd(5),pop:0,club:null,lvl:0,ph:"club",offers:l,hist:[],tit:0,c1:0,bo:0,tb:0,tp:0,tm:0,sel:0,ev:[],ei:0})}
+/* La note affichée va de 25 (débutant de 16 ans) à 95 (légende) ; en interne le calcul reste sur 52-95 */
+const carN=n=>Math.round(25+(n-52)*70/43);
+function carStart(name,pos){const l=nshuf(carL1().filter(c=>c[1]<=74)).slice(0,3);carSave({v:1,n:name||"Max",pos,age:16,note:52+rnd(3),pop:0,club:null,lvl:0,ph:"club",offers:l,hist:[],tit:0,c1:0,bo:0,tb:0,tp:0,tm:0,sel:0,ev:[],ei:0})}
 function carSeason(c){const N=c.note,gap=N-c.lvl,r=()=>.75+Math.random()*.5;
  /* rarement : une blessure (peu de matchs) ou une mauvaise passe (moins de réussite), et la note baisse */
  const inj=c.age>=17&&Math.random()<.07,bad=!inj&&c.age>=17&&Math.random()<.07,INJ=["une entorse de la cheville","une blessure à la cuisse","une blessure au genou","une fracture du pied","une blessure à l'épaule"];
@@ -1997,7 +2031,7 @@ function renderCar(){const el=$("#jcar"),c=carLoad();
  <button class="add" id="carGo" type="button" style="margin-top:12px">Commencer ma carrière</button><p class="note">C'est un jeu : les clubs sont vrais, mais ta carrière est inventée. Pas d'argent, tout reste sur ton téléphone.</p></div>`;
   let pos="Attaquant";el.querySelectorAll("[data-cp]").forEach(b=>b.onclick=()=>{pos=b.dataset.cp;el.querySelectorAll("[data-cp]").forEach(x=>x.classList.toggle("on",x===b))});
   $("#carGo").onclick=()=>{carStart($("#carN").value.trim().slice(0,14),pos);renderCar()};return}
- const head=`<div class="carhd"><span class="av kv">${kit({n:c.n,c:(CLUBS.find(x=>x[1]==c.club)||[])[2]||"#0b6b3f",num:c.pos=="Gardien"?1:c.pos=="Défenseur"?4:c.pos=="Milieu"?8:9})}</span><div><b>${esc(c.n)}</b><small>${esc(c.pos)} · ${c.age} ans${c.club?" · "+esc(c.club):""}</small></div><div class="carnote"><b>${c.note}</b><small>note</small></div></div>
+ const head=`<div class="carhd"><span class="av kv">${kit({n:c.n,c:(CLUBS.find(x=>x[1]==c.club)||[])[2]||"#0b6b3f",num:c.pos=="Gardien"?1:c.pos=="Défenseur"?4:c.pos=="Milieu"?8:9})}</span><div><b>${esc(c.n)}</b><small>${esc(c.pos)} · ${c.age} ans${c.club?" · "+esc(c.club):""}</small></div><div class="carnote"><b>${carN(c.note)}</b><small>note</small></div></div>
  <div class="carst"><span>🏆 ${c.tit} championnat${c.tit>1?"s":""}</span><span>🏆 ${c.cup||0} coupe${(c.cup||0)>1?"s":""}</span><span>⭐ ${c.c1} C1</span><span>🥇 ${c.bo} Ballon${c.bo>1?"s":""} d'or</span><span>⚽ ${c.tb} buts</span></div>`;
  const offers=l=>l.map((o,i)=>`<button class="qo caro" data-co="${i}"><span>${crest(o[0])} <b>${esc(o[0])}</b></span><small>${carStars(o[1])}</small></button>`).join("");
  let body="";
@@ -2006,7 +2040,7 @@ function renderCar(){const el=$("#jcar"),c=carLoad();
  else if(c.ph=="bilan"){const S=c.hist[c.hist.length-1];body=`<div class="ptot">Bilan de la saison ${c.hist.length} · ${esc(S.club)}</div>
  <div class="carbil"><span><b>${S.m}</b>matchs</span>${c.pos=="Gardien"?`<span><b>${S.cs}</b>matchs sans but encaissé</span>`:`<span><b>${S.b}</b>buts</span><span><b>${S.pd}</b>passes déc.</span>`}${c.pos=="Défenseur"?`<span><b>${S.cs}</b>matchs sans but encaissé</span>`:""}</div>
  <ul class="carul">${S.inj?`<li>🩹 <b>Blessure :</b> ${esc(S.inj)}. Tu as manqué une grande partie de la saison et tu perds un peu de niveau. Courage, ça revient !</li>`:S.bad?"<li>🌧️ <b>Mauvaise passe :</b> rien ne voulait rentrer cette saison. Ça arrive même aux plus grands !</li>":""}${S.m<10&&!S.inj?(carClamp(Math.round((c.lvl-58)/7),1,5)>1?"<li>😕 Tu as très peu joué. Un club avec moins d'étoiles t'aiderait peut-être.</li>":"<li>😕 Tu as très peu joué. Continue de bien travailler à l'entraînement : ta chance va venir !</li>"):""}${S.pos?`<li>${S.tit?"🏆":"📊"} ${esc(S.lg)} : ${esc(S.club)} termine <b>${S.pos==1?"1er, CHAMPION !":S.pos+"e"}</b> sur ${S.nb}.</li>`:S.tit?"<li>🏆 <b>Champion !</b> Ton club gagne le championnat.</li>":""}${S.cup?`<li>🏆 <b>Vainqueur de la ${CARCUP[S.lg]||"Coupe de France"} !</b></li>`:""}${S.c1?"<li>⭐ Ligue des champions : <b>VAINQUEUR !</b></li>":S.st1>=0?`<li>⭐ Ligue des champions : éliminé <b>${CARC1[S.st1]}</b>.</li>`:S.pos?"<li>⭐ Ligue des champions : pas qualifié cette saison.</li>":""}${S.sel?"<li>🇫🇷 Tu es appelé en équipe de France !</li>":""}
- ${S.rank==1?"<li>🥇 <b>TU GAGNES LE BALLON D'OR !!!</b></li>":S.rank?`<li>🥇 Ballon d'or : tu termines <b>${S.rank}e</b>.</li>`:""}<li>📈 Ta note : ${S.note} → <b>${c.note}</b> ${c.note>S.note?"(en progrès)":c.note<S.note?"(en baisse)":""}</li></ul>
+ ${S.rank==1?"<li>🥇 <b>TU GAGNES LE BALLON D'OR !!!</b></li>":S.rank?`<li>🥇 Ballon d'or : tu termines <b>${S.rank}e</b>.</li>`:""}<li>📈 Ta note : ${carN(S.note)} → <b>${carN(c.note)}</b> ${c.note>S.note?"(en progrès)":c.note<S.note?"(en baisse)":""}</li></ul>
  <button class="add" id="carNx" type="button">${c.age>=37?"Voir ma carrière":"Continuer"}</button>`}
  else if(c.ph=="fin")body=`<h3 style="margin:10px 0 6px">🎬 Fin de carrière à ${c.age-1} ans</h3><p>${c.bo?`Légende ! ${c.bo} Ballon${c.bo>1?"s":""} d'or.`:c.c1||c.tit+(c.cup||0)>=3?"Une très belle carrière !":"Une carrière honnête. Tu feras mieux la prochaine fois !"}</p>
  <div class="carbil"><span><b>${c.tm}</b>matchs</span><span><b>${c.tb}</b>buts</span><span><b>${c.tp}</b>passes déc.</span><span><b>${c.tit}</b>championnats</span><span><b>${c.cup||0}</b>coupes</span><span><b>${c.c1}</b>C1</span><span><b>${c.bo}</b>Ballons d'or</span></div>`;
@@ -2018,8 +2052,8 @@ function renderCar(){const el=$("#jcar"),c=carLoad();
 document.addEventListener("click",e=>{const o=e.target.closest("[data-co]"),v=e.target.closest("[data-ce]");if(!o&&!v)return;const c=carLoad();if(!c)return;
  if(o&&c.ph=="club"){const i=+o.dataset.co;if(i>=0){c.club=c.offers[i][0];c.lvl=c.offers[i][1]}c.seen=(c.seen||[]).filter(i=>i<CAREV.length);let pool=CAREV.map((_,i)=>i).filter(i=>!c.seen.includes(i));if(pool.length<3){c.seen=[];pool=CAREV.map((_,i)=>i)}c.ev=nshuf(pool).slice(0,3);c.seen.push(...c.ev);c.eo=c.ev.map(()=>nshuf([0,1,2]));c.ei=0;c.ph="ev"}
  else if(v&&c.ph=="ev"){const ch=CAREV[c.ev[c.ei]][1][+v.dataset.ce];c.bn=(c.bn||0)+ch[1];c.pop=carClamp(c.pop+ch[2],-5,30);c.ei++;
-  if(c.ei>=3){c.note=carClamp(c.note+Math.round((c.bn||0)/(c.age<=24?3:6)),40,95);c.bn=0;const S=carSeason(c);c.hist.push(S);c.tm+=S.m;c.tb+=S.b;c.tp+=S.pd;if(S.tit)c.tit++;if(S.cup)c.cup=(c.cup||0)+1;if(S.c1)c.c1++;if(S.sel)c.sel++;if(S.rank==1){c.bo++;LSS("fmcarbo",(LSJ("fmcarbo",0)||0)+1)}
-   c.note=carClamp(c.note+carGrow(c,S),40,95);c.age++;c.ph="bilan"}}
+  if(c.ei>=3){c.note=carClamp(c.note+Math.round((c.bn||0)/(c.age<=24?3:6)),46,95);c.bn=0;const S=carSeason(c);c.hist.push(S);c.tm+=S.m;c.tb+=S.b;c.tp+=S.pd;if(S.tit)c.tit++;if(S.cup)c.cup=(c.cup||0)+1;if(S.c1)c.c1++;if(S.sel)c.sel++;if(S.rank==1){c.bo++;LSS("fmcarbo",(LSJ("fmcarbo",0)||0)+1)}
+   c.note=carClamp(c.note+carGrow(c,S),46,95);c.age++;c.ph="bilan"}}
  else return;carSave(c);renderCar();badgeCheck()});
 
 /* ---------- 🏅 Badges ---------- */
@@ -2147,7 +2181,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 </script>
 <script>
 /* Mise à jour automatique (appli sur l'écran d'accueil) */
-var APPV="2026-12-22.5";
+var APPV="2026-12-22.6";
 /* les boutons ronds (thème, son) se poussent quand on fait défiler, puis reviennent */
 (()=>{let t=0,y=scrollY;addEventListener("scroll",()=>{if(Math.abs(scrollY-y)<8)return;y=scrollY;document.body.classList.add("fabh");clearTimeout(t);t=setTimeout(()=>document.body.classList.remove("fabh"),800)},{passive:true})})();
 (function(){let busy=false,last=0;async function chk(){const now=Date.now();if(busy||now-last<30000||!/^https?:/.test(location.protocol))return;busy=true;last=now;
