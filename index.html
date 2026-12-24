@@ -287,6 +287,7 @@ footer b{color:#fff}
 .vbtn{padding:9px 8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer}.vbtn.on{background:#ffd400;color:#111;border-color:#ffd400;font-weight:700}
 .lang{background:transparent;color:#fff;border:2px solid #fff8;border-radius:10px;padding:6px 10px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;min-height:40px}
 .chd{display:flex;justify-content:space-between;align-items:center;background:var(--pitch2);border:1px solid var(--line);border-radius:16px;padding:12px 16px}.chd b{display:block;font-size:20px}.chd small{color:var(--soft)}
+button.chd{width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer}button.chd:active{transform:scale(.98)}.chd .chl{display:block;margin-top:4px;color:var(--pt);font-weight:700;font-size:14px}
 .cst{font-size:34px;font-weight:800;color:var(--pt);text-align:center;line-height:1}.cst small{display:block;font-size:12px;color:var(--soft);font-weight:600}
 .cvs{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0;padding:14px 16px;border-radius:16px;background:linear-gradient(120deg,#14234b,#0b6b3f);color:#fff}.cvs small{display:block;opacity:.85}.cvs b{display:block;font-size:20px}.cvs .cta{padding:12px 16px;border-radius:12px;font-weight:800;white-space:nowrap}
 .ccard{width:96px;border-radius:14px;padding:6px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#111;cursor:pointer;box-shadow:0 3px 10px #0004;position:relative;background:linear-gradient(160deg,#e9eef0,#b9c3c7)}
@@ -1646,7 +1647,7 @@ function renderPacks(){const s=CG.pk.map((t,i)=>{const[nm,n,,col]=PK[t];return`<
  <p class="note">Les 🪙 pièces se gagnent en jouant. Ce sont des pièces de jeu : pas de vrai argent, rien à acheter.</p>
  <details class="ff"><summary>❔ Les raretés</summary><p class="note">🟫 Bronze : note sous 55 · ⬜ Argent : 55 à 69 · 🟨 Or : 70 et plus · ✨ Brillante : très rare (1 carte sur 20), +3 à la note. Si tu reçois une carte que tu as déjà, elle monte d'un niveau (★, sa note monte un peu, jusqu'à ★5).</p></details>`}
 function renderAlbum(){const C=cClubs(),tot=CPOOL.length,have=CG.col.filter(k=>CPOOL.some(p=>cKey(p)==k)).length;
- return `<div class="qz"><b>📚 Album Ligue 1 : ${have} / ${tot} cartes</b><i class="qzb"><u style="width:${have/tot*100}%"></u></i><p class="note" style="margin:8px 0 0">Remplis la moitié d'un club : Pochette Or. Le club complet : Pochette Max !</p></div>
+ return `<div class="qz" id="calb"><b>📚 Album Ligue 1 : ${have} / ${tot} cartes</b><i class="qzb"><u style="width:${have/tot*100}%"></u></i><p class="note" style="margin:8px 0 0">Remplis la moitié d'un club : Pochette Or. Le club complet : Pochette Max !</p></div>
  <div class="albl">${C.map(c=>`<button class="alr${cAlb==c.sq?" on":""}" data-al="${esc(c.sq)}"><b>${esc(c.n)}${CG.cl[c.sq]==2?" 🏅":""}</b><small>${c.have}/${c.all.length}</small><i class="qzb"><u style="width:${c.have/c.all.length*100}%"></u></i></button>${cAlb==c.sq?`<div class="cgrid">${c.all.slice().sort((a,b)=>XIP.indexOf(a.pos)-XIP.indexOf(b.pos)||rt(b)-rt(a)).map(p=>CG.col.includes(cKey(p))?card(p):`<div class="ccard miss"><b>?</b><small>${CPOS[p.pos]}</small><small class="cc">${esc(lastN(p.n))}</small></div>`).join("")}</div>`:""}`).join("")}</div>`}
 function renderDefis(){const all=CG.df.every(d=>d.c);return `<div class="qz"><h3>🎯 Défis du jour</h3><p>Chaque défi réussi = <b>1 Pochette classique</b>. Les 3 réussis = <b>Pochette Or en bonus</b> ! Nouveaux défis demain.</p>
  ${CG.df.map((d,i)=>{const[l,n]=DFS[d.k],ok=d.p>=n;return`<div class="dfr${d.c?" done":""}"><div><b>${d.c?"✅ ":ok?"🎉 ":""}${l}</b><i class="qzb"><u style="width:${d.p/n*100}%"></u></i><small>${d.p}/${n}</small></div>${d.c?"<small>Récupéré</small>":ok?`<button class="cta" data-df="${i}">Récupérer</button>`:""}</div>`}).join("")}
@@ -1664,7 +1665,7 @@ const CMODES=[["champ","🏟️ Championnat"],["tab","🥅 Tirs au but"],["pom",
 function renderCartes(){const el=$("#jcarte");if(!CG){el.innerHTML=`<div class="qz"><h3>🃏 Cartes Max</h3><p>Collectionne les vrais joueurs de Ligue 1 ! Ouvre des pochettes, monte ton équipe, joue des matchs, des tirs au but et le jeu du Plus ou moins. Chaque victoire te fait gagner des cartes.</p><p class="note">100 % gratuit : pas d'argent, rien à acheter. Ta progression reste sur ton téléphone.</p><button class="cta" id="cGo">Recevoir mes 18 premières cartes</button></div>`;return}
  cFix();if(cOpen)return renderOpen();if(cMatch)return renderCMatch();
  const nb=b=>b?`<i>${b}</i>`:"",badge={pk:CG.pk.length+(CG.gift?0:1),df:dfReady()};
- el.innerHTML=`<div class="chd"><div><b>🃏 ${CG.col.length} cartes</b><small>🪙 ${CG.pc} pièces · ${CG.pk.length} pochette${CG.pk.length>1?"s":""} à ouvrir</small></div><div class="cst">${cN(tStr(cXI(),cRt).all)}<small>note équipe</small></div></div>
+ el.innerHTML=`<button class="chd" data-cm="alb"><span><b>🃏 ${CG.col.length} cartes</b><small>🪙 ${CG.pc} pièces · ${CG.pk.length} pochette${CG.pk.length>1?"s":""} à ouvrir</small>${cMode=="alb"?"":'<span class="chl">📚 Voir ma collection ›</span>'}</span><span class="cst">${cN(tStr(cXI(),cRt).all)}<small>note équipe</small></span></button>
  <div class="cnav">${CMODES.map(([k,l])=>`<button class="chip${k==cMode?" on":""}" data-cm="${k}">${l}${nb(badge[k])}</button>`).join("")}</div>
  ${cMsg?`<div class="cban">${cMsg.trim()}</div>`:""}
  ${!CG.gift?`<div class="cgift"><b>🎁 Ta pochette du jour (5 cartes) est prête !</b><button class="cta" id="cGift">Ouvrir</button></div>`:""}
@@ -1678,7 +1679,7 @@ function renderCMatch(){const M=cMatch,el=$("#jcarte"),e=M.ev[M.i];
  <div class="clog">${M.log.slice().reverse().map(t=>`<p>${t}</p>`).join("")||'<p>Coup d\'envoi ! À chaque action, choisis ta tactique.</p>'}</div></div>`}
 $("#jcarte").addEventListener("click",e=>{const t=e.target,id=(t.closest("[id]")||{}).id||"",q=s=>t.closest(s);const cs=q("[data-cs]"),cp=q("[data-cp]"),mv=q("[data-mv]"),cm=q("[data-cm]"),fl=q("[data-fl]"),po=q("[data-po]"),buy=q("[data-buy]"),df=q("[data-df]"),al=q("[data-al]"),td=q("[data-td]"),pm=q("[data-pm]");cMsg="";const top=()=>{const h=$("header");scrollTo({top:$("#jcarte").getBoundingClientRect().top+scrollY-(h?h.offsetHeight:0)-8})};
  if(id=="cGo"){cStart();renderCartes()}
- else if(cm){cMode=cm.dataset.cm;cSlot=null;renderJeux()}
+ else if(cm){cMode=cm.dataset.cm;cSlot=null;renderJeux();if(cm.matches(".chd"))$("#calb").scrollIntoView({behavior:"smooth",block:"center"})}
  else if(fl&&cOpen){cOpen.f.add(+fl.dataset.fl);renderOpen()}
  else if(id=="oAll"&&cOpen){cOpen.r.forEach((r,i)=>cOpen.f.add(i));renderOpen()}
  else if(id=="oDone"){cOpen=null;renderCartes();top()}
@@ -2217,7 +2218,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 </script>
 <script>
 /* Mise à jour automatique (appli sur l'écran d'accueil) */
-var APPV="2026-12-24.1";
+var APPV="2026-12-24.2";
 /* les boutons ronds (thème, son) se poussent quand on fait défiler, puis reviennent */
 (()=>{let t=0,y=scrollY;addEventListener("scroll",()=>{if(Math.abs(scrollY-y)<8)return;y=scrollY;document.body.classList.add("fabh");clearTimeout(t);t=setTimeout(()=>document.body.classList.remove("fabh"),800)},{passive:true})})();
 (function(){let busy=false,last=0;async function chk(){const now=Date.now();if(busy||now-last<30000||!/^https?:/.test(location.protocol))return;busy=true;last=now;
