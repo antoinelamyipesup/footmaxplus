@@ -220,7 +220,7 @@ button.bdg{font:inherit;color:inherit;cursor:pointer;width:100%;transition:trans
 .bpc span{font-size:64px;line-height:1.1;display:block}.bpc>b{display:block;font-size:22px;margin-top:6px}.bpc p{margin:6px 0 10px;color:var(--soft)}.bpc small{display:block;font-weight:700;margin-bottom:14px}.bpc .ghost{min-height:44px;padding:0 22px}
 @keyframes bpf{from{opacity:0}}@keyframes bpz{from{opacity:0;transform:translateY(6px) scale(.96)}}
 @media (prefers-reduced-motion:reduce){.bpop,.bpc{animation:none}}
-.film.wait,.film.wait *{animation:none!important}.film.wait .fball{top:60.5%;left:53%}.film.wait .fsh{top:60%}.film.wait .fgk{transform:translate(-50%,-58%)}.film.wait .fspot{top:61%;left:53%}.film.wait .fbar span{color:#fff}
+.film.wait,.film.wait *{animation:none!important}.film.wait .fball{top:60.5%;left:53%}.film.wait .fsh{top:60%}.film.wait .fgk{transform:translate(-50%,-58%)}.film.wait .fspot{top:61%;left:53%}.fbar span.fcam{color:#fff;animation:none}
 .fpick{inset:0;display:grid;grid-template-columns:repeat(3,1fr)}.fpick button{background:none;border:0;border-right:1px dashed #ffffff66;color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:17%;text-shadow:0 1px 3px #000,0 0 8px #000}.fpick button:last-child{border-right:0}.fpick button span:first-child{font-size:30px}.fpick button:active{background:#fff3}
 .fstack{display:grid}.fstack>*{grid-area:1/1;width:100%}.film.fover{z-index:2;cursor:pointer;animation:fcam 2.6s ease-out both,fout .35s 3.1s forwards}@keyframes fout{to{opacity:0;visibility:hidden}}
 .xvm{margin-top:10px}.xvm summary{list-style:none;cursor:pointer;display:block;text-align:center;font-weight:700;padding:11px 12px;border-radius:12px;background:#0b6b3f;color:#fff}.xvm summary::-webkit-details-marker{display:none}.xvm[open] summary{opacity:.75}.xvh{margin:18px 0 0;font-size:20px;border-left:4px solid var(--acc);padding-left:8px}.yt{margin-top:10px}.yt b{display:block;font-size:18px;margin-bottom:6px}.ytf{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}.ytf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.ytp{display:block;width:100%;border:0;padding:0;cursor:pointer}.ytp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ytplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:#d02818;color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px #0007}.yt small{display:block;color:var(--soft);margin-top:6px}.vid small{color:#bbb}
@@ -1944,7 +1944,7 @@ function penWait(oc,sb,btns){const O=/^#[0-9a-f]{6}$/i.test(oc||"")?oc:"#d02818"
  return `<div class="film kv wait"><div class="fcrowd"></div><div class="fpitch"></div><div class="fspot"></div><div class="fsh">${filmSh(O,lum>.6?"#111":"#fff","9",1)}</div><div class="fball">⚽</div><div class="fgk">${filmGk("#7b2ff7",1)}</div><div class="fframe"><div class="fnet"></div></div><div class="fbar"><span class="fcam">🧤 TU ES GARDIEN</span><b>${sb||""}</b></div><div class="fpick">${btns}</div></div>`}
 /* o.me = tu tires : caméra derrière le tireur. Sinon tu es gardien : caméra dans les cages, le tireur est face à toi. */
 function penFilm(o){const U="#ffd400",O=/^#[0-9a-f]{6}$/i.test(o.oc||"")?o.oc:"#d02818",shc=o.me?U:O,h=shc.slice(1),lum=(.299*parseInt(h.slice(0,2),16)+.587*parseInt(h.slice(2,4),16)+.114*parseInt(h.slice(4),16))/255,ink=lum>.6?"#111":"#fff",mis=o.res=="mis",
- txt=`<div class="fbar"><span>● RALENTI</span><b>${o.sb||""}</b></div><div class="fres">${o.res=="gol"?"BUT !":o.res=="sav"?"ARRÊT !":"RATÉ !"}</div>`;
+ txt=`<div class="fbar"><span class="fcam">${o.me?"⚽ TON TIR":"🧤 TU ES GARDIEN"}</span><b>${o.sb||""}</b></div><div class="fres">${o.res=="gol"?"BUT !":o.res=="sav"?"ARRÊT !":"RATÉ !"}</div>`;
  if(!o.me){const bx=mis?(o.sx?50+o.sx*62:50):50+o.sx*30,by=mis?(o.sx?30:-12):o.sy?34:62;
   return `<div class="film kv ${o.res}${o.cls||""}" style="--bx:${bx}%;--by:${by}%;--kx:${50+o.kx*27}%;--kr:${o.kx*62}deg;--ky:${o.kx?(o.sy&&o.res=="sav"?84:92):100}%;--dx:${o.sx||(o.kx?-o.kx:1)}" aria-hidden="true"><div class="fcrowd"></div><div class="fpitch"></div><div class="fspot"></div>
   <div class="fsh">${filmSh(shc,ink,esc(String(o.num||9)),1)}</div><div class="fball">⚽</div><div class="fgk">${filmGk("#7b2ff7",1)}</div><div class="fframe"><div class="fnet"></div></div>${txt}</div>`}
@@ -2227,7 +2227,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 </script>
 <script>
 /* Mise à jour automatique (appli sur l'écran d'accueil) */
-var APPV="2026-12-26.1";
+var APPV="2026-12-26.2";
 /* les boutons ronds (thème, son) se poussent quand on fait défiler, puis reviennent */
 (()=>{let t=0,y=scrollY;addEventListener("scroll",()=>{if(Math.abs(scrollY-y)<8)return;y=scrollY;document.body.classList.add("fabh");clearTimeout(t);t=setTimeout(()=>document.body.classList.remove("fabh"),800)},{passive:true})})();
 (function(){let busy=false,last=0;async function chk(){const now=Date.now();if(busy||now-last<30000||!/^https?:/.test(location.protocol))return;busy=true;last=now;
