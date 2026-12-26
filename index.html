@@ -222,7 +222,7 @@ button.bdg{font:inherit;color:inherit;cursor:pointer;width:100%;transition:trans
 @media (prefers-reduced-motion:reduce){.bpop,.bpc{animation:none}}
 .film.wait,.film.wait *{animation:none!important}.film.wait .fball{top:60.5%;left:53%}.film.wait .fsh{top:60%}.film.wait .fgk{transform:translate(-50%,-58%)}.film.wait .fspot{top:61%;left:53%}.fbar span.fcam{color:#fff;animation:none}
 .fpick{inset:0;display:grid;grid-template-columns:repeat(3,1fr)}.fpick button{background:none;border:0;border-right:1px dashed #ffffff66;color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:17%;text-shadow:0 1px 3px #000,0 0 8px #000}.fpick button:last-child{border-right:0}.fpick button span:first-child{font-size:30px}.fpick button:active{background:#fff3}
-.fstack{display:grid}.fstack>*{grid-area:1/1;width:100%}.film.fover{z-index:2;cursor:pointer;animation:fcam 2.6s ease-out both,fout .3s 2.4s forwards}.tlate3{animation:tfade .3s 2.5s both}@keyframes fout{to{opacity:0;visibility:hidden}}
+.fstack{display:grid}.fstack>.goal{height:auto;aspect-ratio:16/10;max-width:420px;margin:10px auto;box-sizing:border-box}.fstack>*{grid-area:1/1;width:100%}.film.fover{z-index:2;cursor:pointer;animation:fcam 2.6s ease-out both,fout .3s 2.4s forwards}.tlate3{animation:tfade .3s 2.5s both}@keyframes fout{to{opacity:0;visibility:hidden}}
 .xvm{margin-top:10px}.xvm summary{list-style:none;cursor:pointer;display:block;text-align:center;font-weight:700;padding:11px 12px;border-radius:12px;background:#0b6b3f;color:#fff}.xvm summary::-webkit-details-marker{display:none}.xvm[open] summary{opacity:.75}.xvh{margin:18px 0 0;font-size:20px;border-left:4px solid var(--acc);padding-left:8px}.yt{margin-top:10px}.yt b{display:block;font-size:18px;margin-bottom:6px}.ytf{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}.ytf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.ytp{display:block;width:100%;border:0;padding:0;cursor:pointer}.ytp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ytplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:#d02818;color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px #0007}.yt small{display:block;color:var(--soft);margin-top:6px}.vid small{color:#bbb}
 .more{background:var(--pitch2);border-radius:16px;padding:20px;margin-top:28px}
 .more h3{font-size:26px;margin-bottom:6px}
@@ -1616,17 +1616,17 @@ function tabMove(d){const T=cTab,me=T.ph=="tir",ai=pick1(["g","m","d"]),ok=ai!=d
 function renderTab(){const T=cTab;if(!T)return`<div class="qz"><h3>🥅 Tirs au but</h3><p>Une séance de tirs au but contre un club de Ligue 1. Tu tires, puis tu plonges avec ton gardien. Choisis bien ton côté !</p><p>Victoire : <b>+1 Pochette classique</b> et +40 🪙.</p><button class="cta" id="tGo">Commencer la séance</button></div>`;
  const dots=a=>{let s="";for(let i=0;i<Math.max(5,T.us.length,T.th.length);i++)s+=`<i class="${a[i]==null?"":a[i]?"y":"n"}"></i>`;return s};
  const an=!!(T.anim&&T.last);T.anim=false;const L=T.last,gu=T.us.filter(Boolean).length,gt=T.th.filter(Boolean).length,me=T.ph=="tir",shooter=T.sh[T.us.length%T.sh.length];
- const zone=k=>{if(!L)return"";let s="";if(L.d==k)s+=L.me?"⚽":"🧤";if(L.ai==k)s+=L.me?"🧤":"⚽";return s};
+ const zone=k=>{if(!L||!T.over)return"";let s="";if(L.d==k)s+=L.me?"⚽":"🧤";if(L.ai==k)s+=L.me?"🧤":"⚽";return s};
  const msg=L?(L.me?(L.ok?`⚽ <b>BUT !</b> ${esc(L.who?lastN(L.who.n):"Ton joueur")} tire ${TDN[L.d]}, le gardien plonge ${TDN[L.ai]}.`:L.d==L.ai?`🧤 Arrêté ! Le gardien a deviné ${TDN[L.d]}.`:`😮 Sur le poteau ! Tu as tiré ${TDN[L.d]}.`)
   :(L.ok?`😬 But de ${esc(T.o.n)}. Il a tiré ${TDN[L.ai]}, tu as plongé ${TDN[L.d]}.`:L.d==L.ai?`🧤 <b>ARRÊT !</b> Tu as plongé ${TDN[L.d]}, pile au bon endroit !`:`😅 Ouf, sur la barre ! Il a tiré ${TDN[L.ai]}.`)):"C'est parti ! Tu tires en premier.";
  return `<div class="cmatch"><div class="csb"><span>Toi</span><b>${gu} - ${gt}</b><span>${esc(T.o.n)}</span></div>
  <div class="tdots"><span>Toi</span>${dots(T.us)}</div><div class="tdots"><span>Eux</span>${dots(T.th)}</div>
  <p class="tmsg${an?" tlate":""}">${msg}</p>
  ${T.over?`<div class="cres ${T.win?"V":"D"}"><b>${T.win?"🏆 Tu gagnes la séance !":"😢 Perdu, de peu !"}</b><p>${T.win?"+1 Pochette classique et +40 🪙":"+10 🪙. Retente ta chance !"}</p><div class="cbtns">${T.win?'<button class="cta" id="cOpenLast">🎁 Ouvrir ma pochette</button>':""}<button class="${T.win?"ghost":"cta"}" id="tGo">Rejouer</button></div></div>`
- :`<p class="tq${an&&!me?" tlate3":""}"><b>${me?`⚽ À toi de tirer${shooter?` avec ${esc(lastN(shooter.n))}`:""} ! Où vises-tu ?`:`🧤 ${esc(T.o.n)} va tirer. De quel côté plonges-tu ?`}</b></p>`}
+ :`<p class="tq${an?" tlate3":""}"><b>${me?`⚽ À toi de tirer${shooter?` avec ${esc(lastN(shooter.n))}`:""} ! Où vises-tu ?`:`🧤 ${esc(T.o.n)} va tirer. De quel côté plonges-tu ?`}</b></p>`}
  ${(()=>{const F=c=>penFilm({sx:{g:-1,m:0,d:1}[L.me?L.d:L.ai],sy:T.us.length%2,kx:{g:-1,m:0,d:1}[L.me?L.ai:L.d],res:L.ok?"gol":(L.me?L.d:L.ai)==(L.me?L.ai:L.d)?"sav":"mis",me:L.me,oc:(CLUBS.find(x=>x[0]==T.o.k)||[])[2],num:L.me&&L.who&&L.who.num||9,cls:c,sb:`TOI ${gu} - ${gt} ${esc(T.o.k||"")}`}),sb=`TOI ${gu} - ${gt} ${esc(T.o.k||"")}`;
   if(!T.over&&!me)return `<div class="fstack">${penWait((CLUBS.find(x=>x[0]==T.o.k)||[])[2],sb,TDIR.map(([k,a,l])=>`<button data-td="${k}" aria-label="Plonger ${TDN[k]}"><span>${a}</span><span>${l}</span></button>`).join(""))}${an?F(" fover"):""}</div>`;
-  return `${an?F(""):""}<div class="goal${an?" tlate2":""}">${TDIR.map(([k,a,l])=>T.over?`<span class="z">${zone(k)}</span>`:`<button data-td="${k}"><span class="z">${zone(k)}</span><span>${a}</span><span>${l}</span></button>`).join("")}</div>`})()}</div></div>`}
+  const G=`<div class="goal${an?" tlate2":""}">${TDIR.map(([k,a,l])=>T.over?`<span class="z">${zone(k)}</span>`:`<button data-td="${k}"><span class="z">${zone(k)}</span><span>${a}</span><span>${l}</span></button>`).join("")}</div>`;return T.over?`${an?F(""):""}${G}`:`<div class="fstack">${G}${an?F(" fover"):""}</div>`})()}</div></div>`}
 /* plus ou moins */
 function pomNext(a){let b;do b=pick1(CPOOL);while(b==a||rt(b)==rt(a));return cKey(b)}
 function pomNew(){const a=pick1(CPOOL);cPom={a:cKey(a),b:pomNext(a),s:0,rev:false,over:false}}
@@ -2227,7 +2227,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 </script>
 <script>
 /* Mise à jour automatique (appli sur l'écran d'accueil) */
-var APPV="2026-12-26.3";
+var APPV="2026-12-26.5";
 /* les boutons ronds (thème, son) se poussent quand on fait défiler, puis reviennent */
 (()=>{let t=0,y=scrollY;addEventListener("scroll",()=>{if(Math.abs(scrollY-y)<8)return;y=scrollY;document.body.classList.add("fabh");clearTimeout(t);t=setTimeout(()=>document.body.classList.remove("fabh"),800)},{passive:true})})();
 (function(){let busy=false,last=0;async function chk(){const now=Date.now();if(busy||now-last<30000||!/^https?:/.test(location.protocol))return;busy=true;last=now;
