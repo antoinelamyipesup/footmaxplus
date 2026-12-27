@@ -39,7 +39,7 @@ nav{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;m
 .tblw{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:14px}.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th,.tbl td{padding:9px 8px;text-align:center;border-bottom:1px solid var(--line)}.tbl th{background:var(--pitch);color:#fff;font-weight:600}.tbl .tl{text-align:left}.tbl tr[data-club]{cursor:pointer}.tbl tbody tr:hover{background:var(--pitch2)}.tbl tbody tr:last-child td{border-bottom:0}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle}
 nav a{color:#fff;text-decoration:none;font-weight:600;padding:10px 14px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
 nav a.on{background:#fff;color:#0b6b3f}
-.res.A{background:var(--card);color:var(--soft);border:2px dashed var(--line)}.mrow{display:flex;gap:12px;align-items:center}.mrow.cup{border-left:5px solid var(--sun,#ffd400)}.bil{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.bil span{background:var(--pitch2);border-radius:10px;padding:6px 10px;font-size:14px}.bil b{font-size:17px}.mtbl{max-width:520px}.tcl{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.tcl button{display:flex;align-items:center;gap:8px;text-align:left;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:inherit;font-weight:700;cursor:pointer;min-height:48px}.tcl button.fra{grid-column:1/-1;background:#0a2a6b;color:#fff;border:0;font-size:18px}.pico{display:none}.vid{margin:10px 0 18px}.vid b{display:block;margin-bottom:6px}.vid .twitter-tweet{margin:0 auto}#snd{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;width:52px;height:52px;border-radius:50%;border:0;background:var(--pitch);color:#fff;font-size:24px;box-shadow:0 4px 14px #0004;cursor:pointer}#mus{position:fixed;right:14px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:30;width:min(300px,calc(100vw - 28px));background:#111;border-radius:12px;overflow:hidden;box-shadow:0 6px 20px #0006}#mus iframe{width:100%;aspect-ratio:16/9;border:0;display:block}.mh{display:flex;justify-content:space-between;align-items:center;color:#fff;padding:6px 6px 6px 12px;font-size:14px}.mh button{background:none;border:0;color:#fff;font-size:18px;min-width:40px;min-height:36px;cursor:pointer}.bdg{font-style:normal;font-size:11px;font-weight:700;text-transform:uppercase;border-radius:5px;padding:1px 6px;margin-left:4px;vertical-align:2px}.bdg.off{background:#1d8a55;color:#fff}.mbtn{margin-top:10px;width:100%;padding:12px;border-radius:12px;border:2px solid var(--pitch);background:var(--card);color:var(--pt);font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+.res.A{background:var(--card);color:var(--soft);border:2px dashed var(--line)}.mrow{display:flex;gap:12px;align-items:center}.mrow.cup{border-left:5px solid var(--sun,#ffd400)}.bil{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.bil span{background:var(--pitch2);border-radius:10px;padding:6px 10px;font-size:14px}.bil b{font-size:17px}.mtbl{max-width:520px}.tcl{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.tcl button{display:flex;align-items:center;gap:8px;text-align:left;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:inherit;font-weight:700;cursor:pointer;min-height:48px}.tcl button.fra{grid-column:1/-1;background:#0a2a6b;color:#fff;border:0;font-size:18px}.pico{display:none}.vid{margin:10px 0 18px}.vid b{display:block;margin-bottom:6px}.vid .twitter-tweet{margin:0 auto}.bdg{font-style:normal;font-size:11px;font-weight:700;text-transform:uppercase;border-radius:5px;padding:1px 6px;margin-left:4px;vertical-align:2px}.bdg.off{background:#1d8a55;color:#fff}.mbtn{margin-top:10px;width:100%;padding:12px;border-radius:12px;border:2px solid var(--pitch);background:var(--card);color:var(--pt);font:inherit;font-weight:700;cursor:pointer;min-height:44px}
 @media (max-width:389px){header nav a{padding:10px 2px;gap:3px}}
 @media (max-width:430px){nav{gap:0}nav a{padding:10px 3.5px;font-size:13px}nav .ptx{display:none}nav .pico{display:inline}header .wrap{padding-inline:max(12px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-right,0px))}nav .count{min-width:18px}}
 .count{background:var(--acc);color:#fff;border-radius:99px;font-size:13px;padding:0 7px;line-height:20px}
@@ -208,8 +208,6 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;pad
 .jgb{position:relative;width:100%;max-width:min(440px,calc((100svh - 150px)*.87));margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 0 0 3px #111,0 8px 24px #0006}#jcv{display:block;width:100%;height:auto;aspect-ratio:400/460;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
 #jcv:focus-visible{outline-offset:-3px}#jov{position:absolute;inset:0;display:grid;place-items:center;padding:14px;background:#04120b8c;overflow:auto}#jov[hidden]{display:none}
 .jgc{background:#fff;color:#04120b;border-radius:18px;padding:16px 18px;max-width:320px;width:100%;text-align:center;box-shadow:0 10px 30px #0008;animation:jgin .3s cubic-bezier(.2,1.4,.4,1)}.jgc p{margin:8px 0;line-height:1.4}.jgtt{font:800 26px/1.1 "Barlow Condensed",sans-serif}.jgn{font:800 72px/1 "Barlow Condensed",sans-serif;color:#0b6b3f;margin-top:4px}.jgn small{font-size:22px;margin-left:6px}.jgc .cbtns{justify-content:center}
-/* le petit lecteur de musique se range sous le jeu au lieu de cacher les pieds */
-body:has(#v-jeux:not([hidden]) #jjong:not([hidden])) #mus{width:200px}
 .jgf,.jgw{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:10px}.jgf button,.jgw button{background:#e7f3ec;color:#04120b;padding:0 12px;font-size:15px;white-space:nowrap}#jov.ed{background:none;place-items:end center}#jov.ed .jgc{animation:none;padding:10px 14px 14px}#jov.ed .jgw{margin:0 0 8px}#jov.ed .jgw:last-child{margin:0}#jov.ed .jgw b{min-width:56px;font-size:20px}#jov.ed .cta{background:var(--acc);color:#fff}
 @keyframes jgin{from{transform:scale(.8);opacity:0}}@media (prefers-reduced-motion:reduce){.jgc{animation:none}}
 .film.kv .fspot{top:62%;width:4%;height:1.6%;margin:-.8% 0 0 -2%}.film.kv .fpitch::before{top:10%;left:20%;right:20%}
@@ -278,7 +276,7 @@ footer b{color:#fff}
 .ff{background:var(--pitch2);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:12px 0}.ff summary{font-weight:700;font-size:18px;cursor:pointer}.ff label{display:block;margin-top:10px;font-weight:600}
 .ff h4{margin:16px 0 6px}.ffm{margin:6px 0}.ffm em{font-style:normal;background:var(--pitch);color:#fff;border-radius:6px;padding:1px 7px;margin:0 4px}
 #thm{position:fixed;right:18px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:30;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;box-shadow:0 4px 14px #0003;cursor:pointer}
-#snd,#thm{transition:transform .25s,opacity .25s}body.fabh #snd,body.fabh #thm{transform:translateX(90px);opacity:0;pointer-events:none}
+#thm{transition:transform .25s,opacity .25s}body.fabh #thm{transform:translateX(90px);opacity:0;pointer-events:none}
 #thmt{position:fixed;right:72px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:30;background:#000c;color:#fff;padding:7px 12px;border-radius:10px;font-size:14px}
 .mdj,.jds,.savais,.vote{background:var(--pitch2);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:14px}
 .mdj h3,.jds h3,.vote h3{margin:0 0 10px;font-size:21px}
@@ -456,8 +454,7 @@ nav.tabbar a{flex:1 1 0;display:flex;flex-direction:column;align-items:center;ju
 nav.tabbar a .ti{font-size:22px;line-height:1}nav.tabbar a .tl{white-space:nowrap}
 nav.tabbar a.on{background:#ffffff22;color:#fff}nav.tabbar a.on .tl{color:#ffd400}
 body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
-#snd,#thm,#thmt{display:none!important}
-#mus{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+#thm,#thmt{display:none!important}
 .subnav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:14px 0 16px;padding:2px 0 4px;-webkit-overflow-scrolling:touch}.subnav::-webkit-scrollbar{display:none}.subnav:empty{display:none}
 .subnav a{flex:none;white-space:nowrap;text-decoration:none;background:var(--pitch2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:700;font-size:15px;min-height:40px;display:inline-flex;align-items:center}
 .subnav a.on{background:var(--pitch);color:#fff;border-color:var(--pitch)}
@@ -545,7 +542,6 @@ header .wrap{min-height:52px;gap:8px}header .brand{font-size:24px}header .blogo{
  <section class="wrap">
   <div class="plist2">
    <button type="button" class="prw" data-pl="thm"><span>🌗</span><b>Thème clair ou sombre</b><small id="plThm"></small></button>
-   <button type="button" class="prw" data-pl="snd"><span>🎵</span><b>Musique : GIMS &amp; Sting, « Reste »</b><small id="plSnd"></small></button>
    <button type="button" class="prw" data-pl="lang" style="display:none"><span>🌍</span><b>Langue</b><small id="plLang"></small></button>
    <a class="prw" href="#jeux/bad"><span>🏅</span><b>Mes badges</b><small>›</small></a>
   </div>
@@ -1174,7 +1170,7 @@ function renderTeam(id){const[lg,si]=id.split("-"),L=LG[lg],i=+si;if(!L||!L.t[i]
 const VIDS=[];/* résumés YouTube retirés le 21/12 : la LFP bloque leur lecture hors de YouTube */
 const VJ=[];/* résumés YouTube retirés le 21/12 : la LFP bloque leur lecture hors de YouTube */
 const vidHTML=list=>list.map(v=>`<div class="yt"><b>${esc(v[3])}</b><button class="ytf ytp" type="button" data-y="${v[4]}" data-t="${esc(v[3])}" aria-label="Lire : ${esc(v[3])}"><img src="https://i.ytimg.com/vi/${v[4]}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="ytplay">▶</span></button><small>Source : chaîne YouTube officielle ${esc(v[5])} (la Ligue de football professionnel).</small></div>`).join("");
-document.addEventListener("click",e=>{const b=e.target.closest(".ytp");if(!b)return;const d=document.createElement("div");d.className="ytf";{const mc=document.getElementById("mclose"),mu=document.getElementById("mus");if(mc&&mu&&!mu.hidden)mc.click()}/* une seule vidéo à la fois : on coupe la musique */
+document.addEventListener("click",e=>{const b=e.target.closest(".ytp");if(!b)return;const d=document.createElement("div");d.className="ytf";
  /* lecteur officiel YouTube (même code que « Partager > Intégrer ») : youtube.com + referrerpolicy + origin, sinon erreur 153 ou vidéo refusée */
  const og=/^https?:/.test(location.protocol)?"&origin="+encodeURIComponent(location.origin):"";
  d.innerHTML=`<iframe src="https://www.youtube.com/embed/${b.dataset.y}?playsinline=1&rel=0&autoplay=1${og}" title="${b.dataset.t}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe><button type="button" class="ytgo" data-yo="${b.dataset.y}">La vidéo ne démarre pas ? Ouvre-la dans YouTube ▶️</button>`;b.replaceWith(d)});
@@ -2301,9 +2297,7 @@ function renderJong(){const el=$("#jjong");if(!$("#jcv")){el.innerHTML=`<div cla
   c.addEventListener("pointerdown",e=>{if(J&&J.on){e.preventDefault();jTap(e.timeStamp)}});c.addEventListener("keydown",e=>{if((e.key==" "||e.key=="Enter")&&!e.repeat){e.preventDefault();jTap(e.timeStamp)}});
   if(document.fonts&&document.fonts.load)document.fonts.load('800 30px "Barlow Condensed"').then(()=>{JBG.length=0;jDraw()}).catch(()=>{})}
  if(!J){jNew();J.on=false;J.idle=true;J.h.t=.9;J.ball=jPos(J.h,.9)}else if(J.on)J.pause=true;
- jDraw();jOver();
- /* musique ouverte : on remonte le jeu pour que le lecteur ne cache pas les boutons */
- if(!$("#mus").hidden)setTimeout(()=>{if(jSeen())scrollTo({top:$("#jcv").getBoundingClientRect().top+scrollY-$("header").offsetHeight-8})},0)}
+ jDraw();jOver();}
 
 /* ---------- 🏅 Badges ---------- */
 const BADGES=[
@@ -2368,9 +2362,9 @@ function favCal(){const box=$("#favbox .fbx");if(!box||!FAV||box.querySelector("
  const ics=box.querySelector(".icsb");box.insertBefore(d,ics||box.querySelector(".fgo"))}
 const _rfb=renderFavBox;renderFavBox=function(){_rfb();favCal()};favCal();
 /* ---------- Page Plus et « À la une » (21/12) ---------- */
-function plusSync(){const t=document.getElementById("thm"),m=document.getElementById("mus"),l=document.getElementById("lang");
+function plusSync(){const t=document.getElementById("thm"),l=document.getElementById("lang");
  const T={"🌓":"Automatique","🌙":"Sombre","☀️":"Clair"};$("#plThm").textContent=t?(T[t.textContent]||"")+" ›":"";
- $("#plSnd").textContent=m&&!m.hidden?"🔊 en marche":"🔇 coupée";$("#plLang").textContent=l&&l.textContent=="FR"?"English › Français":"Français › English"}
+ $("#plLang").textContent=l&&l.textContent=="FR"?"English › Français":"Français › English"}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pl]");if(!b)return;const el=document.getElementById(b.dataset.pl);if(el)el.click();setTimeout(plusSync,50)});
 function renderUne(){const el=$("#une");if(!el)return;const c=document.querySelector("#v-resumes details.choc summary");
  el.innerHTML=`<h3 class="sec" style="margin-top:6px">📰 À la une</h3><div class="une">${c?`<a href="#resumes"><small>${c.querySelector("small").textContent} · Info choc</small><b>${esc(c.querySelector("b").textContent)}</b></a>`:""}<a href="#resumes/mercato"><small>Mercato</small><b>Les transferts et les rumeurs</b></a><a href="#classements"><small>Compétitions</small><b>Tous les classements, de la Ligue 1 au classement FIFA</b></a></div>`}
@@ -2379,14 +2373,8 @@ renderMdj();renderJds();renderSavais();renderMap();setInterval(renderMdj,30000);
 sel=null;renderShop();renderCart();renderPlayers();route();
 }
 </script>
-<button id="snd" aria-label="Mettre la musique" title="Musique">🔇</button>
 <button id="thm" aria-label="Changer le thème">🌓</button><div id="thmt" hidden></div>
-<div id="mus" hidden><div class="mh"><b>GIMS &amp; Sting · Reste</b><button id="mclose" aria-label="Couper la musique">✕</button></div><div id="mframe"></div></div>
 <script>
-(function(){const b=document.getElementById("snd"),m=document.getElementById("mus"),f=document.getElementById("mframe");
-function set(on){if(on)f.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/0Ev-6PYtI34?autoplay=1&playsinline=1&start=35" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="GIMS et Sting, Reste (clip officiel)"></iframe>';else f.innerHTML="";m.hidden=!on;b.textContent=on?"🔊":"🔇";b.setAttribute("aria-label",on?"Couper la musique":"Mettre la musique")}
-let auto=true;b.onclick=e=>{e.stopPropagation();auto=false;set(m.hidden)};document.getElementById("mclose").onclick=e=>{e.stopPropagation();auto=false;set(false)};
-const first=e=>{if(e&&e.target&&e.target.closest&&e.target.closest("#thm"))return;removeEventListener("pointerdown",first,true);if(auto&&m.hidden)set(true);auto=false};addEventListener("pointerdown",first,true)})();
 (function(){const b=document.getElementById("thm"),t=document.getElementById("thmt"),M=["auto","dark","light"],I={auto:"🌓",dark:"🌙",light:"☀️"},T={auto:"Thème automatique (comme ton téléphone)",dark:"Mode sombre",light:"Mode clair"};
 let m="auto",tm;try{m=localStorage.getItem("fmtheme")||"auto"}catch(e){}
 function ap(){const r=document.documentElement;if(m=="auto")r.removeAttribute("data-theme");else r.dataset.theme=m;b.textContent=I[m];b.setAttribute("aria-label",T[m]+", touche pour changer");b.title=T[m]}
@@ -2439,7 +2427,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 </script>
 <script>
 /* Mise à jour automatique (appli sur l'écran d'accueil) */
-var APPV="2026-12-27.4";
+var APPV="2026-12-27.5";
 /* les boutons ronds (thème, son) se poussent quand on fait défiler, puis reviennent */
 (()=>{let t=0,y=scrollY;addEventListener("scroll",()=>{if(Math.abs(scrollY-y)<8)return;y=scrollY;document.body.classList.add("fabh");clearTimeout(t);t=setTimeout(()=>document.body.classList.remove("fabh"),800)},{passive:true})})();
 (function(){let busy=false,last=0;async function chk(){const now=Date.now();if(busy||now-last<30000||!/^https?:/.test(location.protocol))return;busy=true;last=now;
