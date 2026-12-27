@@ -1,7 +1,7 @@
 /* Foot Kart : construction d'un circuit en 3D (route, terrain, tribunes, mer, neige, arbres…). */
 import * as T from "../golf/three.min.js";
 import{fuse,mat,hasard,bruit,doux,TEMPS,ciel,monts,espece,plante,brins,imgFeuilles,imgSapin,tex,toile,geo}from"../golf/monde.js?v=3";
-import{piste,MARGE,TREMPLIN}from"./piste.js?v=2";
+import{piste,MARGE,TREMPLIN}from"./piste.js?v=3";
 const TAU=Math.PI*2,clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,lerp=(a,b,t)=>a+(b-a)*t;
 const Lam=o=>new T.MeshLambertMaterial(o),VC=()=>Lam({vertexColors:true}),Bas=o=>new T.MeshBasicMaterial({toneMapped:false,...o});
 const S=(x,y,z,a,b,c,col,rx=0,ry=0,rz=0,n=10)=>[new T.SphereGeometry(1,n,Math.round(n*.7)),col,mat(x,y,z,a,b,c,rx,ry,rz)];
@@ -59,7 +59,7 @@ export function construireCircuit(ren,C,opt={}){
  const teinte=(x,z,h)=>{const n=bruit(x/13+3,z/13)*.6+bruit(x/4.3,z/4.3)*.4;tc.copy(c1).lerp(n<.5?c2:c3,Math.abs(n-.5)*1.7);if(C.id=="neige")tc.lerp(cG,doux(1.05,.9,lac(x,z))*.85);if(th.mer&&h!=null){tc.lerp(cM,doux(.75,.1,h)*.55);tc.lerp(cP,doux(-.1,-2,h)*.8)}return tc};
  for(let j=0,k=0;j<D;j++)for(let i=0;i<W;i++,k++){const[d,h]=relief(X[i],Z[j]);dist[k]=d;pos.set([X[i],h,Z[j]],k*3);const q=teinte(X[i],Z[j],h);col.set([q.r,q.g,q.b],k*3);uv.set([X[i]/5,Z[j]/5],k*2);if(i<W-1&&j<D-1)idx.push(k,k+W,k+1,k+1,k+W,k+W+1)}
  const gT=new T.BufferGeometry();gT.setAttribute("position",new T.BufferAttribute(pos,3));gT.setAttribute("color",new T.BufferAttribute(col,3));gT.setAttribute("uv",new T.BufferAttribute(uv,2));gT.setIndex(idx);gT.computeVertexNormals();
- const tS=texSol(r,!!th.mer),gS=grain(r,C.id=="stade"?"herbe":C.id=="plage"?"sable":"neige"),gB=grain(r,"bitume"),kG=C.id=="stade"?2.4:3.2,mSol=avecGrain(Lam({vertexColors:true,map:tS}),gS,kG,kG);const ter=add(new T.Mesh(gT,mSol));ter.receiveShadow=true;ter.frustumCulled=false;
+ const tS=texSol(r,!!th.mer),gS=grain(r,C.id=="stade"?"herbe":C.id=="plage"?"sable":"neige"),gB=(()=>{const t=grain(r,"bitume");t.repeat.set(10,16);return t})(),kG=C.id=="stade"?2.4:3.2,mSol=avecGrain(Lam({vertexColors:true,map:tS}),gS,kG,kG);const ter=add(new T.Mesh(gT,mSol));ter.receiveShadow=true;ter.frustumCulled=false;
  const cherche=(A,v)=>{let a=0,b=A.length-1;while(b-a>1){const m=a+b>>1;A[m]<=v?a=m:b=m}return a};
  M.haut=(x,z)=>{const i=clamp(cherche(X,x),0,W-2),j=clamp(cherche(Z,z),0,D-2),u=(x-X[i])/(X[i+1]-X[i]),v=(z-Z[j])/(Z[j+1]-Z[j]),h=(a,b)=>pos[(b*W+a)*3+1];return u+v<1?h(i,j)+(h(i+1,j)-h(i,j))*u+(h(i,j+1)-h(i,j))*v:h(i+1,j+1)+(h(i,j+1)-h(i+1,j+1))*(1-u)+(h(i+1,j)-h(i+1,j+1))*(1-v)};
  M.loin=(x,z)=>{let b=1e18;for(const i of ech){const q=(P.x[i]-x)**2+(P.z[i]-z)**2;if(q<b)b=q}return Math.sqrt(b)};
@@ -69,10 +69,10 @@ export function construireCircuit(ren,C,opt={}){
  const bande=(L,s0,s1,m,{dy=0,lu=1,ls=1,c=null,ram=false}={})=>{const n=Math.max(2,Math.ceil((s1-s0)/(ram?.5:1.6))),Po=[],U=[],Co_=[],I=[],w=L.length;for(let i=0;i<=n;i++){const s=s0+(s1-s0)*i/n;for(let j=0;j<w;j++){const[d,h]=L[j];P.pos(s,d,o3);const y=(ram?P.sol(s,d):o3.y)+h+dy;Po.push(o3.x,y,o3.z);if(lu=="sol"){U.push(o3.x/5,o3.z/5)}else U.push(lu=="haut"?(s-s0)/ls:j/(w-1)*lu,lu=="haut"?j/(w-1):(s-s0)/ls);if(c){const q=c(o3.x,o3.z,s,j);Co_.push(q.r,q.g,q.b)}if(i<n&&j<w-1){const a=i*w+j;I.push(a,a+1,a+w,a+1,a+w+1,a+w)}}}
   const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(Po,3));g.setAttribute("uv",new T.Float32BufferAttribute(U,2));if(c)g.setAttribute("color",new T.Float32BufferAttribute(Co_,3));g.setIndex(I);g.computeVertexNormals();const o=add(new T.Mesh(g,m));o.receiveShadow=true;return o};
  M.bande=bande;const L_=P.L,morceaux=4,bois=new T.Color("#a9794c"),double=T.DoubleSide;
- for(let k=0;k<morceaux;k++){const a=L_*k/morceaux,b=L_*(k+1)/morceaux,cv=(x,z,s)=>P.ponton(s)>.4?bois:teinte(x,z,null),mV=avecGrain(Lam({vertexColors:true,map:tS,side:double}),gS,kG,kG);
-  bande([[-bordD-2.2,-2.2],[-bordD-.3,-.02],[-hw-.6,0]],a,b,mV,{lu:"sol",c:cv});bande([[hw+.6,0],[bordD+.3,-.02],[bordD+2.2,-2.2]],a,b,mV,{lu:"sol",c:cv})}
+ for(let k=0;k<morceaux;k++){const a=L_*k/morceaux,b=L_*(k+1)/morceaux,usee=new T.Color(C.id=="stade"?"#8a7448":C.id=="plage"?"#c39a63":"#aebfdc"),cv=(bord)=>(x,z,s,j)=>P.ponton(s)>.4?bois:j==bord?teinte(x,z,null).lerp(usee,.35+.5*bruit(s/3.1,j*9)):teinte(x,z,null),mV=avecGrain(Lam({vertexColors:true,map:tS,side:double}),gS,kG,kG);
+  bande([[-bordD-2.2,-2.2],[-bordD-.3,-.02],[-hw-2,0],[-hw-.6,0]],a,b,mV,{lu:"sol",c:cv(3)});bande([[hw+.6,0],[hw+2,0],[bordD+.3,-.02],[bordD+2.2,-2.2]],a,b,mV,{lu:"sol",c:cv(0)})}
  const zones=[];{const sp=C.ponton?["planches",...C.ponton]:C.glace?["glace",...C.glace]:null;if(sp){zones.push(["route",0,sp[1]],sp,["route",sp[2],1])}else zones.push(["route",0,.5],["route",.5,1])}
- const TR={};for(const[g,a,b]of zones){const t=TR[g]||(TR[g]=texRoute(th.route,r,g));bande([[-hw,0],[-hw/2,0],[0,0],[hw/2,0],[hw,0]],a*L_,b*L_,g=="glace"?new T.MeshStandardMaterial({map:t,roughness:.18}):avecGrain(Lam({map:t}),gB,g=="planches"?5:10,g=="planches"?5:16),{dy:.03,ls:24})}
+ const TR={};for(const[g,a,b]of zones){const t=TR[g]||(TR[g]=texRoute(th.route,r,g));bande([[-hw,0],[-hw/2,0],[0,0],[hw/2,0],[hw,0]],a*L_,b*L_,g=="glace"?new T.MeshStandardMaterial({map:t,roughness:.18}):avecGrain(new T.MeshStandardMaterial({map:t,roughness:g=="planches"?.7:.78,bumpMap:gB,bumpScale:g=="planches"?.6:1.6}),gB,g=="planches"?5:10,g=="planches"?5:16),{dy:.03,ls:24})}
  const tB=tex(toile(64,64,x=>{x.fillStyle=th.bord[0];x.fillRect(0,0,64,32);x.fillStyle=th.bord[1];x.fillRect(0,32,64,32)}),true),mB=avecGrain(Lam({map:tB}),gB,.6,3);
  for(let k=0;k<2;k++)for(const s of[-1,1]){const q=[[hw-.15,.035],[hw+.3,.11],[hw+.8,.0]].map(([d,h])=>[d*s,h]);bande(s<0?q.reverse():q,L_*k/2,L_*(k+1)/2,mB,{ls:4,dy:.01})}
  const tP=texPanneau(...th.panneau);for(const s of[-1,1])for(let k=0;k<morceaux;k++){const t=k%2==0,q=[[bordD*s,-.15],[bordD*s,1.05]];bande(q,L_*k/morceaux,L_*(k+1)/morceaux,(th.nuit?Bas:Lam)({map:s<0?tP:(M.tP2||(M.tP2=(()=>{const t=tP.clone();t.wrapS=T.RepeatWrapping;t.repeat.x=-1;t.needsUpdate=true;return t})())),side:double}),{lu:"haut",ls:25})}
@@ -122,8 +122,10 @@ export function construireCircuit(ren,C,opt={}){
  const bx=(x,z,R)=>{const b=opt.ballon();b.scale.setScalar(R);b.position.set(x,M.haut(x,z)+R*.93,z);b.rotation.set(r()*3,r()*3,0);add(b);cache.push([x,z,R,R])};
  const montgolfiere=(x,y,z,R,c)=>{const g=new T.Group(),b=opt.ballon();b.scale.setScalar(R);g.add(b);g.add(new T.Mesh(fuse([Co(0,-R*1.12,0,R*.62,R*.8,c,Math.PI,0,0,20),B(0,-R*1.95,0,R*.42,R*.3,R*.42,"#8a5a34"),...[-1,1].flatMap(u=>[-1,1].map(v=>Cy(u*R*.17,-R*1.65,v*R*.17,.05,.05,R*.5,"#6a4a30",0,0,0,4)))]),VC()));g.position.set(x,y,z);add(g);M.anime.push(t=>{g.position.y=y+Math.sin(t*.35+x)*2.4;g.rotation.y=t*.06})};
 
+ /* le sol est plus sombre au pied des arbres */
+ const ombrer=(L,R)=>{const A=gT.attributes.color;for(const a of L){const i0=cherche(X,a.x-R),i1=cherche(X,a.x+R)+1,j0=cherche(Z,a.z-R),j1=cherche(Z,a.z+R)+1;for(let j=j0;j<=j1&&j<D;j++)for(let i=i0;i<=i1&&i<W;i++){const q=Math.hypot(X[i]-a.x,Z[j]-a.z)/R;if(q<1){const k=j*W+i,f=1-.34*(1-q*q);A.setXYZ(k,A.getX(k)*f,A.getY(k)*f,A.getZ(k)*f)}}}A.needsUpdate=true};
  /* ---- arbres ---- */
- const foret=(esp,L,teintes,tx,pinS)=>{const e=espece(esp,r),m=plante(Lam({map:tx,vertexColors:true,alphaTest:.42,side:double}),{fond:1,bal:"(.02+position.y*.009)"}),tC=a=>teintes[(a.q*97|0)%teintes.length],pres=L.filter(a=>a.d<24&&!leger),loin=L.filter(a=>!(a.d<24&&!leger));
+ const foret=(esp,L,teintes,tx,pinS)=>{ombrer(L,5.5);const e=espece(esp,r),m=plante(Lam({map:tx,vertexColors:true,alphaTest:.42,side:double}),{fond:1,bal:"(.02+position.y*.009)"}),tC=a=>teintes[(a.q*97|0)%teintes.length],pres=L.filter(a=>a.d<24&&!leger),loin=L.filter(a=>!(a.d<24&&!leger));
   poser(e.t,VC(),L,debout,1);const p=poser(e.p,m,pres,debout,1,tC),l=poser(e.l,m,loin,debout,0,tC)};
 
  if(C.id=="stade"){
@@ -169,6 +171,9 @@ export function construireCircuit(ren,C,opt={}){
   const mA=new T.ShaderMaterial({transparent:true,depthWrite:false,side:double,blending:T.AdditiveBlending,uniforms:{t:TEMPS},vertexShader:"varying vec2 u;uniform float t;void main(){u=uv;vec3 p=position;p.y+=sin(uv.x*14.+t*.25)*14.;p.xz*=1.+.06*sin(uv.x*23.+t*.2);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}",fragmentShader:"varying vec2 u;uniform float t;void main(){float r=.55+.45*sin(u.x*90.+t*.7+sin(u.x*31.-t*.3)*3.),l=smoothstep(0.,.12,u.y)*pow(1.-u.y,1.7),b=smoothstep(0.,.15,u.x)*smoothstep(1.,.85,u.x);vec3 c=mix(vec3(.12,1.,.55),vec3(.55,.25,1.),smoothstep(.1,.85,u.y));gl_FragColor=vec4(c*r*l*b*1.15,1.);}"});
   for(const[R,a,h,l]of[[430,.4,60,2.4],[520,2.6,80,2.1],[470,4.6,70,1.9]]){const m=add(new T.Mesh(new T.CylinderGeometry(R,R,150,90,1,true,a,l),mA));m.position.y=h+75;m.renderOrder=-8;m.frustumCulled=false}}
  foule(gens);
+ /* drapeaux qui flottent le long de la ligne droite */
+ {const L=[];for(let s=-52;s<=60;s+=8){P.pos(s,bordD+.9,o3);if(P.ponton(s)>0)continue;L.push({x:o3.x,z:o3.z,y:M.haut(o3.x,o3.z),a:o3.a-Math.PI/2,c:[th.bord[0],th.panneau[0],"#ffd400"][L.length%3]})}
+  poser(new T.CylinderGeometry(.035,.05,5.4,8).translate(0,2.7,0),new T.MeshStandardMaterial({color:"#e8edf2",roughness:.35}),L,debout,1);const g=new T.PlaneGeometry(1.7,1.05,12,4).translate(.88,4.8,0),m=Lam({side:double});m.onBeforeCompile=s=>{s.uniforms.uT=TEMPS;s.vertexShader="uniform float uT;varying float vO;\n"+s.vertexShader.replace("#include <begin_vertex>","vec3 transformed=position;{float f=instanceMatrix[3].x*.7+instanceMatrix[3].z;float o=sin(position.x*4.2-uT*6.5+f);transformed.z+=o*.16*position.x;transformed.y-=.08*position.x*position.x;vO=cos(position.x*4.2-uT*6.5+f)*min(1.,position.x);}");s.fragmentShader="varying float vO;\n"+s.fragmentShader.replace("#include <color_fragment>","#include <color_fragment>\ndiffuseColor.rgb*=1.+.28*vO;")};m.customProgramCacheKey=()=>"drap";poser(g,m,L,debout,0,a=>a.c)}
  /* personnes au bord de la piste, par petits groupes */
  if(C.id!="neige"){const L=[];suit(26,s=>{if(P.ponton(s)>0||r()<.35)return;const c=r()<.5?-1:1,n=4+r()*6|0;for(let i=0;i<n;i++){P.pos(s+i*.85,c*(bordD+1.5+r()*1.5),o3);L.push({x:o3.x,z:o3.z,y:M.haut(o3.x,o3.z)+.1,a:o3.a+c*Math.PI/2,s:1.25})}});foule(L)}
 

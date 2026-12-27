@@ -1,5 +1,5 @@
 /* Foot Kart : les règles de la course (conduite, adversaires, bonus). Aucun dessin ici : on peut donc la tester sans écran. */
-import{piste,MARGE}from"./piste.js?v=2";
+import{piste,MARGE}from"./piste.js?v=3";
 const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,TAU=Math.PI*2,ang=a=>Math.atan2(Math.sin(a),Math.cos(a));
 /* ---- réglages ---- */
 export const VMAX=34.5,PES=30,TOURS=3,NB=8;
@@ -61,8 +61,10 @@ export function course(C,{niveau=1,joueur=0,rnd=Math.random,tours=TOURS}={}){
   k.sti+=(st-k.sti)*Math.min(1,dt*(gl?4.5:10));
   /* dérapage : on garde appuyé en tournant, on lâche pour avoir le turbo */
   if(k.air){if(c.dr&&!k.drA&&!k.fig){k.fig=1;ev("figure",k)}}
-  else if(c.dr&&!k.derive&&Math.abs(st)>.22&&k.v>13&&k.tete<=0){k.derive=Math.sign(st);k.charge=0;k.palier=0;ev("derape",k)}
-  if(k.derive&&(!c.dr||k.v<10)){if(k.palier&&k.tete<=0&&!c.dr){k.boost=Math.max(k.boost,TURBO[k.palier-1]);ev("turbo",k,k.palier)}k.derive=0;k.charge=0;k.palier=0}
+  else if(c.dr&&!k.derive&&k.tete<=0){/* le bouton réagit toujours : petit saut, puis dérapage du côté du volant ; volant droit : du côté du virage qui arrive */
+   if(!k.drA)ev("hop",k);let se=Math.abs(st)>.08?Math.sign(st):0;if(!se&&k.humain){let q=0;for(let j=2;j<=26;j+=4)q+=P.k[P.m(k.idx+j)]/7;if(Math.abs(q)>.011)se=Math.sign(q)}
+   if(se&&k.v>7){k.derive=se;k.charge=0;k.palier=0;ev("derape",k)}}
+  if(k.derive&&(!c.dr||k.v<6)){if(k.palier&&k.tete<=0&&!c.dr){k.boost=Math.max(k.boost,TURBO[k.palier-1]);ev("turbo",k,k.palier)}k.derive=0;k.charge=0;k.palier=0}
   if(k.derive&&!k.air){k.charge+=dt*(1+.35*st*k.derive);const p=k.charge>PALIERS[1]?2:k.charge>PALIERS[0]?1:0;if(p>k.palier){k.palier=p;ev("palier",k,p)}}
   k.drA=c.dr;
   const w=(k.derive?k.derive*(GLISSE[0]+GLISSE[1]*k.sti*k.derive):k.sti*VIRAGE)*Math.min(1,k.v/11)*(k.air?.35:1);k.a-=w*dt;
