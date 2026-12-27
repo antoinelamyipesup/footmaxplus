@@ -2319,7 +2319,7 @@ function mNext(from,T){const j=J2,n=j.n,R=(a,b)=>a+Math.random()*(b-a),m=jMix(n)
  if(!T&&!k&&n>=4&&Math.random()<.1)k="or";
  t=T||t;j.h=mHop(from,q,t,Math.max(84,84+(1.5-t)*110));j.h.lv=lv;j.h.k=k;j.h.w=k=="tour"?pick([-1,1])*55:0;if(k)jNote(k=="feu"?300:700,k=="feu"?900:1200,.18,.07);
  /* de temps en temps une bosse sur la route, visible à l'avance */
- if(!T&&n>=8&&j.bump==null&&Math.random()<.16)j.bump=MX+330}
+ if(!T&&n>=8&&j.bump==null&&Math.random()<.16)j.bump=MX+j.sp*1.4}
 function mNew(){J2={on:true,n:0,lives:3,combo:0,best:0,tr:0,a:0,w:0,h:null,rot:0,fx:[],pops:[],shake:0,st:0,bgk:1,flash:0,trail:[],time:0,dist:0,over:0,pause:false,trick:0,trk:0,crash:0,bonus:0,up:0,bump:null,sp:0,r0:mRec()};
  J2.h=mHop([330,-24],34,2.1,-60);J2.ball=mPos(J2.h,0)}
 const mPop=(t,x,y,c,sz=34)=>{if(J2.pops.length>3)J2.pops.shift();J2.pops.push({t,x,y,c,sz,a:0})};
@@ -2341,7 +2341,7 @@ function mEnd(){const j=J2;j.on=false;j.end=true;const old=mRec();j.rec=j.n>old;
  j.pc=j.n+j.tr*5+j.bonus;j.pk=jPacks(j.n);if(CG){cFix();CG.pc+=j.pc;for(let i=0;i<j.pk;i++)CG.pk.push("cla");cSave()}
  mOver();badgeCheck()}
 function mStep(dt){const j=J2,h=j.h;j.time+=dt;
- const v=j.crash?0:215+Math.min(90,j.n*1.2);j.sp+=(v-j.sp)*Math.min(1,dt*(j.crash?7:3));j.dist+=j.sp*dt;
+ const v=j.crash?0:460+Math.min(260,j.n*4);j.sp+=(v-j.sp)*Math.min(1,dt*(j.crash?7:3));j.dist+=j.sp*dt;
  j.shake=Math.max(0,j.shake-dt);j.bgk=Math.min(1,j.bgk+dt/.9);j.flash=Math.max(0,j.flash-dt*1.6);
  for(const f of j.fx){f.a+=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=520*dt}j.fx=j.fx.filter(f=>f.a<f.l);
  for(const p of j.pops)p.a+=dt;j.pops=j.pops.filter(p=>p.a<1);
@@ -2389,6 +2389,8 @@ function mBg(i,l){const key=i+l;if(MBG[key])return MBG[key];const c=document.cre
 const MRO=[["#4a4f58","#fff"],["#40384a","#ffd9a0"],["#23283a","#ffd400"],["#a9adbb","#6c7080"],["#ff8fd0","#fff"]];
 function mScene(x,i,al){const j=J2;x.globalAlpha=al;x.drawImage(mBg(i,"s"),0,0,JW,JH);
  for(const[l,s]of[["f",.12],["n",.6]]){const o=(j.dist*s)%JW;x.drawImage(mBg(i,l),-o,0,JW,JH);x.drawImage(mBg(i,l),JW-o,0,JW,JH)}
+ /* traits de vitesse */
+ if(!JCALM&&j.sp>300){x.strokeStyle="#fff";x.lineCap="round";for(let k=0;k<7;k++){const L=40+k%3*25,X=JW+L-(j.dist*(1.5+k%3*.25)+k*173)%(JW+2*L);x.globalAlpha=al*Math.min(.5,(j.sp-300)/700);x.lineWidth=1.5+k%2;x.beginPath();x.moveTo(X,140+k*33);x.lineTo(X+L,140+k*33);x.stroke()}x.globalAlpha=al}
  x.fillStyle=MRO[i][0];x.fillRect(-8,384,JW+16,90);x.fillStyle=MRO[i][1];x.fillRect(-8,384,JW+16,3);const o=j.dist%80;for(let k=-1;k<6;k++)x.fillRect(k*80-o+20,424,44,6);x.globalAlpha=1}
 /* ----- la moto et son pilote, vus de côté ----- */
 function mBike(x){const j=J2,f=CLUBS.find(c=>c[0]==FAV),sh=f&&/^#[0-9a-f]{6}$/i.test(f[2])?f[2]:"#ffd400",li=jLum(sh)>.6,ink=li?"#111":"#fff",sho=li?"#14234b":"#fff",sk=JSK[jMe.sk]||JSK[1],[hs,hc]=JHR[jMe.h]||JHR[0],OL="#15171c",mc=MCO[jMe.mo||0]||MCO[0];
@@ -2596,7 +2598,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 </script>
 <script>
 /* Mise à jour automatique (appli sur l'écran d'accueil) */
-var APPV="2026-12-27.6";
+var APPV="2026-12-27.7";
 /* les boutons ronds (thème, son) se poussent quand on fait défiler, puis reviennent */
 (()=>{let t=0,y=scrollY;addEventListener("scroll",()=>{if(Math.abs(scrollY-y)<8)return;y=scrollY;document.body.classList.add("fabh");clearTimeout(t);t=setTimeout(()=>document.body.classList.remove("fabh"),800)},{passive:true})})();
 (function(){let busy=false,last=0;async function chk(){const now=Date.now();if(busy||now-last<30000||!/^https?:/.test(location.protocol))return;busy=true;last=now;
