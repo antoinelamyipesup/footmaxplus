@@ -1,10 +1,10 @@
 /* Foot Kart : construction d'un circuit en 3D (route, terrain, tribunes, mer, neige, arbres…). */
 import * as T from "../golf/three.min.js";
-import{fuse,mat,hasard,bruit,doux,TEMPS,ciel,monts,espece,plante,imgFeuilles,imgSapin,tex,toile,geo}from"../golf/monde.js?v=2";
-import{piste,MARGE,TREMPLIN}from"./piste.js";
+import{fuse,mat,hasard,bruit,doux,TEMPS,ciel,monts,espece,plante,brins,imgFeuilles,imgSapin,tex,toile,geo}from"../golf/monde.js?v=3";
+import{piste,MARGE,TREMPLIN}from"./piste.js?v=2";
 const TAU=Math.PI*2,clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,lerp=(a,b,t)=>a+(b-a)*t;
 const Lam=o=>new T.MeshLambertMaterial(o),VC=()=>Lam({vertexColors:true}),Bas=o=>new T.MeshBasicMaterial({toneMapped:false,...o});
-const S=(x,y,z,a,b,c,col,rx=0,ry=0,rz=0,n=14)=>[new T.SphereGeometry(1,n,Math.round(n*.7)),col,mat(x,y,z,a,b,c,rx,ry,rz)];
+const S=(x,y,z,a,b,c,col,rx=0,ry=0,rz=0,n=10)=>[new T.SphereGeometry(1,n,Math.round(n*.7)),col,mat(x,y,z,a,b,c,rx,ry,rz)];
 const B=(x,y,z,a,b,c,col,rx=0,ry=0,rz=0)=>[new T.BoxGeometry(1,1,1),col,mat(x,y,z,a,b,c,rx,ry,rz)];
 const Cy=(x,y,z,r1,r2,h,col,rx=0,ry=0,rz=0,n=10)=>[new T.CylinderGeometry(r1,r2,h,n),col,mat(x,y,z,1,1,1,rx,ry,rz)];
 const Co=(x,y,z,r,h,col,rx=0,ry=0,rz=0,n=12)=>[new T.ConeGeometry(r,h,n),col,mat(x,y,z,1,1,1,rx,ry,rz)];
@@ -15,20 +15,30 @@ export const pingouin=()=>fuse([S(0,.62,0,.42,.6,.38,"#1d2333"),S(0,.55,.1,.34,.
 export const crabe=()=>fuse([S(0,.5,0,.75,.42,.52,"#e8502e"),S(0,.42,.12,.6,.3,.42,"#ff8b5c"),...[-1,1].flatMap(s=>[Cy(s*.22,.95,.25,.05,.05,.35,"#e8502e"),S(s*.22,1.15,.27,.13,.14,.13,"#ffffff"),S(s*.22,1.17,.37,.06,.07,.05,"#101010"),S(s*.95,.75,.3,.16,.16,.16,"#e8502e"),S(s*1.12,1.05,.4,.3,.26,.2,"#e8502e",0,0,s*.4),S(s*1.2,1.3,.4,.13,.22,.14,"#ff8b5c",0,0,-s*.4),...[0,1,2].map(i=>Cy(s*.8,.26,-.3+i*.25,.05,.03,.62,"#c23c1e",0,0,s*.9))])]);
 
 /* ---------- textures dessinées ---------- */
-function texRoute(col,r,genre){return tex(toile(256,512,(x,w,h)=>{const c=new T.Color(col).getStyle();x.fillStyle=c;x.fillRect(0,0,w,h);
-  if(genre=="planches"){for(let i=0;i<16;i++){const l=.82+r()*.3;x.fillStyle=`rgb(${176*l|0},${124*l|0},${78*l|0})`;x.fillRect(0,i*32,w,32);x.fillStyle="#5d3c22";x.fillRect(0,i*32,w,3);for(let k=0;k<5;k++){x.fillStyle=`rgba(70,40,20,${.08+r()*.12})`;x.fillRect(r()*w,i*32+5+r()*24,40+r()*90,1.5)}x.fillStyle="#4a3020";for(const q of[14,w-16])x.fillRect(q,i*32+15,4,4)}return}
-  if(genre=="glace"){const g=x.createLinearGradient(0,0,w,0);g.addColorStop(0,"#a6dcf7");g.addColorStop(.5,"#d3f1ff");g.addColorStop(1,"#a6dcf7");x.fillStyle=g;x.fillRect(0,0,w,h);x.strokeStyle="#ffffffb0";for(let i=0;i<26;i++){x.lineWidth=1+r()*2;let a=r()*w,b=r()*h;x.beginPath();x.moveTo(a,b);for(let k=0;k<4;k++)x.lineTo(a+=(r()-.5)*70,b+=(r()-.5)*90);x.stroke()}return}
-  for(let i=0;i<5200;i++){const l=r()<.5?255:0;x.fillStyle=`rgba(${l},${l},${l},${r()*.09})`;const q=1+r()*2;x.fillRect(r()*w,r()*h,q,q)}
-  x.fillStyle="#ffffffe0";x.fillRect(9,0,7,h);x.fillRect(w-16,0,7,h);x.fillStyle="#ffffff8c";x.fillRect(w/2-3,0,6,h*.42)}),true)}
-const texSol=(r,mer)=>tex(toile(256,256,(x,w)=>{x.fillStyle="#f1f1f1";x.fillRect(0,0,w,w);for(let i=0;i<6500;i++){const l=205+r()*50|0;x.strokeStyle=`rgba(${l},${l},${l},.75)`;x.lineWidth=mer?1.4:1;const a=r()*w,b=r()*w;x.beginPath();x.moveTo(a,b);x.lineTo(a+(r()-.5)*(mer?2:4),b-(mer?1:3+r()*5));x.stroke()}}),true);
-const texPanneau=(a,b)=>{const t=tex(toile(2048,96,(x,w,h)=>{x.fillStyle=a;x.fillRect(0,0,w,h);x.textAlign="center";x.textBaseline="middle";["FOOT MAX +","⚽","FOOT KART","🏁"].forEach((m,i)=>{const X=[300,700,1250,1750][i];x.font=`800 ${m.length>3?76:62}px ${POL}`;x.fillStyle=b;x.fillText(m,X,h/2+5)});x.fillStyle=b;x.fillRect(0,0,w,5);x.fillRect(0,h-5,w,5)}),true);return t};
+function texRoute(col,r,genre){const t=tex(toile(1024,2048,(x,w,h)=>{x.fillStyle=new T.Color(col).getStyle();x.fillRect(0,0,w,h);
+  if(genre=="planches"){const n=32,H=h/n;for(let i=0;i<n;i++){const l=.8+r()*.32,y=i*H;x.fillStyle=`rgb(${176*l|0},${124*l|0},${78*l|0})`;x.fillRect(0,y,w,H);for(let k=0;k<34;k++){x.fillStyle=`rgba(${r()<.6?"62,34,16":"235,190,140"},${.05+r()*.14})`;x.fillRect(r()*w,y+6+r()*(H-10),60+r()*420,.8+r()*1.8)}if(r()<.6){const a=r()*w,b=y+H/2;x.strokeStyle="#5a351c90";for(let q=2;q<13;q+=3){x.lineWidth=1.4;x.beginPath();x.ellipse(a,b,q*2.4,q,0,0,TAU);x.stroke()}}x.fillStyle="#ffffff24";x.fillRect(0,y+5,w,2);x.fillStyle="#3d2412";x.fillRect(0,y,w,5);for(const q of[46,w*.35,w*.65,w-50])for(const v of[.3,.72]){x.fillStyle="#2b2a2c";x.beginPath();x.arc(q,y+H*v,4.2,0,TAU);x.fill();x.fillStyle="#b9bcc4";x.beginPath();x.arc(q-1,y+H*v-1,1.5,0,TAU);x.fill()}}return}
+  if(genre=="glace"){const g=x.createLinearGradient(0,0,w,0);g.addColorStop(0,"#97d2f2");g.addColorStop(.5,"#cdeefd");g.addColorStop(1,"#97d2f2");x.fillStyle=g;x.fillRect(0,0,w,h);for(let i=0;i<70;i++){const a=r()*w,b=r()*h,q=60+r()*160,g2=x.createRadialGradient(a,b,0,a,b,q);g2.addColorStop(0,"#ffffff50");g2.addColorStop(1,"#fff0");x.fillStyle=g2;x.fillRect(a-q,b-q,q*2,q*2)}for(let i=0;i<120;i++){x.strokeStyle=r()<.5?"#ffffffc0":"#5fa9d880";x.lineWidth=.8+r()*2.4;let a=r()*w,b=r()*h;x.beginPath();x.moveTo(a,b);for(let k=0;k<6;k++)x.lineTo(a+=(r()-.5)*150,b+=(r()-.5)*170);x.stroke()}return}
+  /* bitume : plaques réparées, traces de pneus, fissures bouchées au goudron */
+  for(let i=0;i<9;i++){const l=r()<.5?255:0;x.fillStyle=`rgba(${l},${l},${l},.05)`;x.fillRect(r()*w*.8,r()*h*.9,120+r()*330,90+r()*280)}
+  for(const[c,la,al]of[[.3,120,.17],[.42,90,.13],[.6,100,.13],[.72,120,.17]]){const g=x.createLinearGradient(c*w-la,0,c*w+la,0);g.addColorStop(0,"#0000");g.addColorStop(.5,`rgba(8,8,12,${al})`);g.addColorStop(1,"#0000");x.fillStyle=g;x.fillRect(c*w-la,0,la*2,h)}
+  for(let i=0;i<9;i++){const y=r()*h*.7,a=(.2+r()*.6)*w,l=250+r()*500,c=(r()-.5)*170;for(const q of[0,92]){const g=x.createLinearGradient(0,y,0,y+l),n=.1+r()*.16;g.addColorStop(0,"rgba(10,10,14,0)");g.addColorStop(.35,`rgba(10,10,14,${n})`);g.addColorStop(.7,`rgba(10,10,14,${n})`);g.addColorStop(1,"rgba(10,10,14,0)");x.strokeStyle=g;x.lineWidth=15;x.beginPath();x.moveTo(a+q,y);x.quadraticCurveTo(a+q+c*.2,y+l*.5,a+q+c,y+l);x.stroke()}}
+  x.strokeStyle="#14151b9c";for(let i=0;i<7;i++){x.lineWidth=2.5+r()*3;let a=r()*w,b=r()*h;x.beginPath();x.moveTo(a,b);for(let k=0;k<7;k++)x.lineTo(a+=(r()-.5)*70,b+=(r()-.3)*90);x.stroke()}
+  x.fillStyle="#f6f6f2";x.fillRect(34,0,27,h);x.fillRect(w-61,0,27,h);x.fillStyle="#f6f6f2c8";for(const y of[0,.5])x.fillRect(w/2-10,y*h,20,h*.2);
+  /* peinture usée */
+  const cs=new T.Color(col).getStyle();x.fillStyle=cs;for(let i=0;i<900;i++){const q=r();x.globalAlpha=.25+r()*.5;x.fillRect(q<.4?34+r()*27:q<.8?w-61+r()*27:w/2-10+r()*20,r()*h,1+r()*4,1+r()*7)}x.globalAlpha=1}),true);t.anisotropy=ANI;return t}
+let ANI=8;
+/* grain très fin, vu de près : il multiplie la couleur du sol. genre : bitume, herbe, sable ou neige */
+const grain=(r,g)=>{const t=new T.CanvasTexture(toile(512,512,x=>{x.fillStyle="#808080";x.fillRect(0,0,512,512);const n=g=="herbe"?9000:g=="bitume"?15000:9000;for(let i=0;i<n;i++){const a=r()*512,b=r()*512;if(g=="herbe"){const l=60+r()*150|0;x.strokeStyle=`rgba(${l},${l},${l},.8)`;x.lineWidth=1.2+r()*1.4;x.beginPath();x.moveTo(a,b);x.quadraticCurveTo(a+(r()-.5)*8,b-9,a+(r()-.5)*20,b-14-r()*16);x.stroke()}else if(g=="bitume"){const l=r()<.5?58+r()*50|0:150+r()*95|0;x.fillStyle=`rgba(${l},${l},${l},.7)`;x.beginPath();x.ellipse(a,b,1+r()*3.2,1+r()*2.6,r()*3,0,TAU);x.fill()}else{const l=(g=="neige"?112:92)+r()*(g=="neige"?52:78)|0,q=1+r()*(g=="neige"?5:2);x.fillStyle=`rgba(${l},${l},${l},.6)`;x.beginPath();x.arc(a,b,q,0,TAU);x.fill()}}}));t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=ANI;return t};
+const avecGrain=(m,t,u,v)=>{m.onBeforeCompile=s=>{s.uniforms.uGr={value:t};s.fragmentShader="uniform sampler2D uGr;\n"+s.fragmentShader.replace("#include <map_fragment>",`#include <map_fragment>\n{vec2 g=vMapUv*vec2(${u.toFixed(2)},${v.toFixed(2)});float q=texture2D(uGr,g).r*2.,q2=texture2D(uGr,g*.27+.37).r*2.;diffuseColor.rgb*=mix(1.,q,.62)*mix(1.,q2,.38);}`)};m.customProgramCacheKey=()=>"gr"+u+"_"+v;return m};
+const texSol=(r,mer)=>tex(toile(512,512,(x,w)=>{x.fillStyle="#f1f1f1";x.fillRect(0,0,w,w);for(let i=0;i<19000;i++){const l=205+r()*50|0;x.strokeStyle=`rgba(${l},${l},${l},.75)`;x.lineWidth=mer?1.4:1;const a=r()*w,b=r()*w;x.beginPath();x.moveTo(a,b);x.lineTo(a+(r()-.5)*(mer?2:4),b-(mer?1:3+r()*5));x.stroke()}}),true);
+const texPanneau=(a,b)=>{const t=tex(toile(4096,192,(x,w,h)=>{x.scale(2,2);w/=2;h/=2;x.fillStyle=a;x.fillRect(0,0,w,h);x.textAlign="center";x.textBaseline="middle";["FOOT MAX +","⚽","FOOT KART","🏁"].forEach((m,i)=>{const X=[300,700,1250,1750][i];x.font=`800 ${m.length>3?76:62}px ${POL}`;x.fillStyle=b;x.fillText(m,X,h/2+5)});x.fillStyle=b;x.fillRect(0,0,w,5);x.fillRect(0,h-5,w,5);x.fillStyle="#0000004d";for(let i=0;i<w;i+=128)x.fillRect(i,0,1.6,h)}),true);t.anisotropy=ANI;return t};
 const texFleches=c=>tex(toile(128,128,x=>{x.fillStyle=c[0];x.fillRect(0,0,128,128);x.fillStyle=c[1];for(const y of[0,64]){x.beginPath();x.moveTo(8,y+56);x.lineTo(64,y+14);x.lineTo(120,y+56);x.lineTo(120,y+34);x.lineTo(64,y-8);x.lineTo(8,y+34);x.fill()}}),true);
 export const rond=()=>tex(toile(32,32,x=>{x.fillStyle="#fff";x.beginPath();x.arc(16,16,15,0,TAU);x.fill()}));
 const halo=()=>tex(toile(64,64,x=>{const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,"#fff");g.addColorStop(.25,"#ffffffb0");g.addColorStop(1,"#fff0");x.fillStyle=g;x.fillRect(0,0,64,64)}));
 
 /* ---------- le circuit complet ---------- */
 export function construireCircuit(ren,C,opt={}){
- const r=hasard(C.graine*977),P=piste(C),th=C.theme,sc=new T.Scene(),leger=!!opt.leger,M={P,C,scene:sc,anime:[]},hw=C.larg,bordD=hw+MARGE,add=o=>{sc.add(o);return o};
+ ANI=Math.min(16,ren.capabilities.getMaxAnisotropy());const r=hasard(C.graine*977),P=piste(C),th=C.theme,sc=new T.Scene(),leger=!!opt.leger,M={P,C,scene:sc,anime:[]},hw=C.larg,bordD=hw+MARGE,add=o=>{sc.add(o);return o};
  const cache=[];/* rectangles sans arbres : [x, z, demi-largeur, demi-longueur] */
  let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(let i=0;i<P.N;i++){x0=Math.min(x0,P.x[i]);x1=Math.max(x1,P.x[i]);z0=Math.min(z0,P.z[i]);z1=Math.max(z1,P.z[i])}
  M.cadre=[x0,z0,x1,z1];
@@ -49,7 +59,7 @@ export function construireCircuit(ren,C,opt={}){
  const teinte=(x,z,h)=>{const n=bruit(x/13+3,z/13)*.6+bruit(x/4.3,z/4.3)*.4;tc.copy(c1).lerp(n<.5?c2:c3,Math.abs(n-.5)*1.7);if(C.id=="neige")tc.lerp(cG,doux(1.05,.9,lac(x,z))*.85);if(th.mer&&h!=null){tc.lerp(cM,doux(.75,.1,h)*.55);tc.lerp(cP,doux(-.1,-2,h)*.8)}return tc};
  for(let j=0,k=0;j<D;j++)for(let i=0;i<W;i++,k++){const[d,h]=relief(X[i],Z[j]);dist[k]=d;pos.set([X[i],h,Z[j]],k*3);const q=teinte(X[i],Z[j],h);col.set([q.r,q.g,q.b],k*3);uv.set([X[i]/5,Z[j]/5],k*2);if(i<W-1&&j<D-1)idx.push(k,k+W,k+1,k+1,k+W,k+W+1)}
  const gT=new T.BufferGeometry();gT.setAttribute("position",new T.BufferAttribute(pos,3));gT.setAttribute("color",new T.BufferAttribute(col,3));gT.setAttribute("uv",new T.BufferAttribute(uv,2));gT.setIndex(idx);gT.computeVertexNormals();
- const tS=texSol(r,!!th.mer),mSol=Lam({vertexColors:true,map:tS});const ter=add(new T.Mesh(gT,mSol));ter.receiveShadow=true;ter.frustumCulled=false;
+ const tS=texSol(r,!!th.mer),gS=grain(r,C.id=="stade"?"herbe":C.id=="plage"?"sable":"neige"),gB=grain(r,"bitume"),kG=C.id=="stade"?2.4:3.2,mSol=avecGrain(Lam({vertexColors:true,map:tS}),gS,kG,kG);const ter=add(new T.Mesh(gT,mSol));ter.receiveShadow=true;ter.frustumCulled=false;
  const cherche=(A,v)=>{let a=0,b=A.length-1;while(b-a>1){const m=a+b>>1;A[m]<=v?a=m:b=m}return a};
  M.haut=(x,z)=>{const i=clamp(cherche(X,x),0,W-2),j=clamp(cherche(Z,z),0,D-2),u=(x-X[i])/(X[i+1]-X[i]),v=(z-Z[j])/(Z[j+1]-Z[j]),h=(a,b)=>pos[(b*W+a)*3+1];return u+v<1?h(i,j)+(h(i+1,j)-h(i,j))*u+(h(i,j+1)-h(i,j))*v:h(i+1,j+1)+(h(i,j+1)-h(i+1,j+1))*(1-u)+(h(i+1,j)-h(i+1,j+1))*(1-v)};
  M.loin=(x,z)=>{let b=1e18;for(const i of ech){const q=(P.x[i]-x)**2+(P.z[i]-z)**2;if(q<b)b=q}return Math.sqrt(b)};
@@ -59,11 +69,11 @@ export function construireCircuit(ren,C,opt={}){
  const bande=(L,s0,s1,m,{dy=0,lu=1,ls=1,c=null,ram=false}={})=>{const n=Math.max(2,Math.ceil((s1-s0)/(ram?.5:1.6))),Po=[],U=[],Co_=[],I=[],w=L.length;for(let i=0;i<=n;i++){const s=s0+(s1-s0)*i/n;for(let j=0;j<w;j++){const[d,h]=L[j];P.pos(s,d,o3);const y=(ram?P.sol(s,d):o3.y)+h+dy;Po.push(o3.x,y,o3.z);if(lu=="sol"){U.push(o3.x/5,o3.z/5)}else U.push(lu=="haut"?(s-s0)/ls:j/(w-1)*lu,lu=="haut"?j/(w-1):(s-s0)/ls);if(c){const q=c(o3.x,o3.z,s,j);Co_.push(q.r,q.g,q.b)}if(i<n&&j<w-1){const a=i*w+j;I.push(a,a+1,a+w,a+1,a+w+1,a+w)}}}
   const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(Po,3));g.setAttribute("uv",new T.Float32BufferAttribute(U,2));if(c)g.setAttribute("color",new T.Float32BufferAttribute(Co_,3));g.setIndex(I);g.computeVertexNormals();const o=add(new T.Mesh(g,m));o.receiveShadow=true;return o};
  M.bande=bande;const L_=P.L,morceaux=4,bois=new T.Color("#a9794c"),double=T.DoubleSide;
- for(let k=0;k<morceaux;k++){const a=L_*k/morceaux,b=L_*(k+1)/morceaux,cv=(x,z,s)=>P.ponton(s)>.4?bois:teinte(x,z,null),mV=Lam({vertexColors:true,map:tS,side:double});
+ for(let k=0;k<morceaux;k++){const a=L_*k/morceaux,b=L_*(k+1)/morceaux,cv=(x,z,s)=>P.ponton(s)>.4?bois:teinte(x,z,null),mV=avecGrain(Lam({vertexColors:true,map:tS,side:double}),gS,kG,kG);
   bande([[-bordD-2.2,-2.2],[-bordD-.3,-.02],[-hw-.6,0]],a,b,mV,{lu:"sol",c:cv});bande([[hw+.6,0],[bordD+.3,-.02],[bordD+2.2,-2.2]],a,b,mV,{lu:"sol",c:cv})}
  const zones=[];{const sp=C.ponton?["planches",...C.ponton]:C.glace?["glace",...C.glace]:null;if(sp){zones.push(["route",0,sp[1]],sp,["route",sp[2],1])}else zones.push(["route",0,.5],["route",.5,1])}
- for(const[g,a,b]of zones){const t=texRoute(th.route,r,g);t.anisotropy=8;bande([[-hw,0],[-hw/2,0],[0,0],[hw/2,0],[hw,0]],a*L_,b*L_,g=="glace"?new T.MeshStandardMaterial({map:t,roughness:.18}):Lam({map:t}),{dy:.03,ls:g=="planches"?16:12})}
- const tB=tex(toile(64,64,x=>{x.fillStyle=th.bord[0];x.fillRect(0,0,64,32);x.fillStyle=th.bord[1];x.fillRect(0,32,64,32)}),true),mB=Lam({map:tB});
+ const TR={};for(const[g,a,b]of zones){const t=TR[g]||(TR[g]=texRoute(th.route,r,g));bande([[-hw,0],[-hw/2,0],[0,0],[hw/2,0],[hw,0]],a*L_,b*L_,g=="glace"?new T.MeshStandardMaterial({map:t,roughness:.18}):avecGrain(Lam({map:t}),gB,g=="planches"?5:10,g=="planches"?5:16),{dy:.03,ls:24})}
+ const tB=tex(toile(64,64,x=>{x.fillStyle=th.bord[0];x.fillRect(0,0,64,32);x.fillStyle=th.bord[1];x.fillRect(0,32,64,32)}),true),mB=avecGrain(Lam({map:tB}),gB,.6,3);
  for(let k=0;k<2;k++)for(const s of[-1,1]){const q=[[hw-.15,.035],[hw+.3,.11],[hw+.8,.0]].map(([d,h])=>[d*s,h]);bande(s<0?q.reverse():q,L_*k/2,L_*(k+1)/2,mB,{ls:4,dy:.01})}
  const tP=texPanneau(...th.panneau);for(const s of[-1,1])for(let k=0;k<morceaux;k++){const t=k%2==0,q=[[bordD*s,-.15],[bordD*s,1.05]];bande(q,L_*k/morceaux,L_*(k+1)/morceaux,(th.nuit?Bas:Lam)({map:s<0?tP:(M.tP2||(M.tP2=(()=>{const t=tP.clone();t.wrapS=T.RepeatWrapping;t.repeat.x=-1;t.needsUpdate=true;return t})())),side:double}),{lu:"haut",ls:25})}
  /* ligne de départ, turbos, tremplins */
@@ -72,6 +82,9 @@ export function construireCircuit(ren,C,opt={}){
  {const t=tex(toile(128,128,x=>{x.fillStyle="#1b2440";x.fillRect(0,0,128,128);x.fillStyle="#ffd400";for(let i=-1;i<5;i++){x.beginPath();x.moveTo(0,i*42+40);x.lineTo(64,i*42);x.lineTo(128,i*42+40);x.lineTo(128,i*42+60);x.lineTo(64,i*42+20);x.lineTo(0,i*42+60);x.fill()}}),true);
   for(const q of P.tremplins){const l=TREMPLIN.larg;bande([[q.d-l,.02],[q.d,.02],[q.d+l,.02]],q.s+.05,q.s+TREMPLIN.long-.05,Lam({map:t}),{dy:.05,ls:4,ram:true});for(const s of[-1,1])bande(s<0?[[q.d-l,-1.6],[q.d-l,.02]]:[[q.d+l,.02],[q.d+l,-1.6]],q.s+.05,q.s+TREMPLIN.long-.05,Lam({color:"#ffd400",side:double}),{dy:.05,ram:true});
    P.pos(q.s+TREMPLIN.long-.05,q.d,o3);const f=add(new T.Mesh(new T.PlaneGeometry(l*2,TREMPLIN.haut),Lam({color:"#ffd400",side:double})));f.position.set(o3.x,o3.y+TREMPLIN.haut/2+.05,o3.z);f.rotation.y=o3.a}}
+
+ /* rail en métal au-dessus des panneaux */
+ {const m=new T.MeshStandardMaterial({color:"#dfe5ec",roughness:.35,side:double});for(const s of[-1,1])for(let k=0;k<morceaux;k++){const q=[[bordD-.08,1.03],[bordD-.05,1.12],[bordD+.09,1.12],[bordD+.12,1.03]].map(([d,h])=>[d*s,h]);bande(s<0?q.reverse():q,L_*k/morceaux,L_*(k+1)/morceaux,m)}}
 
  /* ---- le but géant du départ ---- */
  {const g=new T.Group(),w=hw+2.2,h=7.4;P.pos(1.5,0,o3);g.position.set(o3.x,o3.y,o3.z);g.rotation.y=o3.a;const bl="#ffffff",L=[Cy(-w,h/2,0,.22,.22,h,bl),Cy(w,h/2,0,.22,.22,h,bl),Cy(0,h,0,.22,.22,w*2+.4,bl,0,0,Math.PI/2)];
@@ -85,6 +98,14 @@ export function construireCircuit(ren,C,opt={}){
  const libre=(x,z,m=0)=>!cache.some(([a,b,u,v])=>Math.abs(x-a)<u+m&&Math.abs(z-b)<v+m);
  const semis=(n,ok,mg=55)=>{const L=[];for(let i=0;i<n*12&&L.length<n;i++){const x=lerp(x0-mg,x1+mg,r()),z=lerp(z0-mg,z1+mg,r()),d=M.loin(x,z);if(!libre(x,z,2))continue;const h=M.haut(x,z);if(ok(x,z,d,h))L.push({x,z,d,y:h,a:r()*TAU,s:.8+r()*.5,q:r()})}return L};
  const suit=(pasS,f)=>{for(let s=pasS/2;s<L_;s+=pasS)f(s)};
+
+ /* ---- piles de pneus à l'extérieur des virages ---- */
+ {const L=[[],[]],c=th.bord;let j=0;for(let s=0;s<L_;s+=1.02){const i=P.m(Math.round(s/P.pas)),k=(P.k[P.m(i-9)]+P.k[i]+P.k[P.m(i+9)])/3;if(Math.abs(k)<.026||P.ponton(s)>0)continue;P.pos(s,-Math.sign(k)*(bordD-.52),o3);L[(j++>>2)&1].push({x:o3.x,z:o3.z,y:o3.y,a:s*2.1})}
+  const pn=q=>fuse([0,1,2,3].flatMap(i=>[[new T.TorusGeometry(.33,.16,6,12),i%2?q:"#24262c",mat(0,.15+i*.29,0,1,1,.95,1.57)],[new T.CylinderGeometry(.2,.2,.05,10),"#121317",mat(0,.15+i*.29,0)]]));L.forEach((l,i)=>poser(pn(i?c[1]:c[0]),VC(),l,debout,1))}
+ /* ---- touffes d'herbe au bord de la route, rangées par morceaux : on ne dessine que ceux qui sont près ---- */
+ M.touffes=[];if(C.id!="neige"){const pl=C.id=="plage",nb=pl?(leger?300:1100):(leger?2200:7200),R=new Map();for(let i=0;i<nb;i++){const s=r()*L_,c=r()<.5?-1:1,u=r(),d=c*(pl?bordD+1.5+u*9:u<.62?hw+1.2+r()*(MARGE-1.6):bordD+.5+r()*7);if(P.ponton(s)>0)continue;P.pos(s,d,o3);const y=Math.abs(d)<bordD?o3.y:M.haut(o3.x,o3.z);if(pl&&y<1)continue;if(C.id=="stade"&&bruit(o3.x/2.6,o3.z/2.6)<.42)continue;const k=Math.floor(s/22);(R.get(k)||R.set(k,[]).get(k)).push({x:o3.x,z:o3.z,y:y-.03,a:r()*TAU,s:.7+r()*.65,q:r()})}
+  const mG=plante(Lam({vertexColors:true,side:double}),{bal:"position.y*position.y*.3"}),g1=pl?brins(r,10,.8,.014,.2,"#a08a4c","#e6d79a"):brins(r,9,.34,.015,.2,"#4f8a2c","#a5d655"),g2=pl?null:fuse([[brins(r,5,.3,.012,.12,"#4f8a2c","#8cc248"),"#6fae3d"],...[0,1,2].map(i=>[new T.CircleGeometry(.055,7),i%2?"#ffffff":"#ffd94a",mat(Math.cos(i*2.1)*.12,.27+i*.03,Math.sin(i*2.1)*.12,1,1,1,-1.2,0,0)])]);
+  for(const l of R.values())for(const[g,q]of[[g1,l.filter(a=>pl||a.q<.9)],[g2,pl?[]:l.filter(a=>a.q>=.9)]]){const I=g&&poser(g,mG,q,debout,0);if(I){I.receiveShadow=true;M.touffes.push(I)}}}
 
  /* ---- supporters : ils sautent grâce à la carte graphique ---- */
  const corps=fuse([[new T.CylinderGeometry(.2,.26,.62,6),"#ffffff",mat(0,.4,0)],[new T.CylinderGeometry(.05,.05,.5,4),"#ffffff",mat(.27,.72,0,1,1,1,0,0,-.35)],[new T.CylinderGeometry(.05,.05,.5,4),"#ffffff",mat(-.27,.72,0,1,1,1,0,0,.35)]]),tetes=fuse([[new T.SphereGeometry(.17,7,5),"#ffffff",mat(0,.9,0)]]);
@@ -102,7 +123,7 @@ export function construireCircuit(ren,C,opt={}){
  const montgolfiere=(x,y,z,R,c)=>{const g=new T.Group(),b=opt.ballon();b.scale.setScalar(R);g.add(b);g.add(new T.Mesh(fuse([Co(0,-R*1.12,0,R*.62,R*.8,c,Math.PI,0,0,20),B(0,-R*1.95,0,R*.42,R*.3,R*.42,"#8a5a34"),...[-1,1].flatMap(u=>[-1,1].map(v=>Cy(u*R*.17,-R*1.65,v*R*.17,.05,.05,R*.5,"#6a4a30",0,0,0,4)))]),VC()));g.position.set(x,y,z);add(g);M.anime.push(t=>{g.position.y=y+Math.sin(t*.35+x)*2.4;g.rotation.y=t*.06})};
 
  /* ---- arbres ---- */
- const foret=(esp,L,teintes,tx,pinS)=>{const e=espece(esp,r),m=plante(Lam({map:tx,vertexColors:true,alphaTest:.42,side:double}),{fond:1,bal:"(.02+position.y*.009)"}),tC=a=>teintes[(a.q*97|0)%teintes.length],pres=L.filter(a=>a.d<30&&!leger),loin=L.filter(a=>!(a.d<30&&!leger));
+ const foret=(esp,L,teintes,tx,pinS)=>{const e=espece(esp,r),m=plante(Lam({map:tx,vertexColors:true,alphaTest:.42,side:double}),{fond:1,bal:"(.02+position.y*.009)"}),tC=a=>teintes[(a.q*97|0)%teintes.length],pres=L.filter(a=>a.d<24&&!leger),loin=L.filter(a=>!(a.d<24&&!leger));
   poser(e.t,VC(),L,debout,1);const p=poser(e.p,m,pres,debout,1,tC),l=poser(e.l,m,loin,debout,0,tC)};
 
  if(C.id=="stade"){
@@ -170,9 +191,9 @@ export function construireCircuit(ren,C,opt={}){
    }`}),e=add(new T.Mesh(new T.PlaneGeometry(1500,1500),m));e.rotation.x=-Math.PI/2;e.position.set((x0+x1)/2,0,(z0+z1)/2);e.renderOrder=2;e.frustumCulled=false}
 
  /* ---- lumière et ciel ---- */
- const sol=new T.Vector3(...th.soleil).normalize();sc.fog=new T.Fog(th.brume,...th.brumeD);const di=add(new T.DirectionalLight(new T.Color(th.solC),th.solI)),SM=leger?1024:2048,E=38;di.castShadow=true;di.shadow.mapSize.set(SM,SM);Object.assign(di.shadow.camera,{left:-E,right:E,top:E,bottom:-E,near:1,far:200});di.shadow.bias=-.0007;di.shadow.normalBias=.08;sc.add(di.target);
+ const sol=new T.Vector3(...th.soleil).normalize();sc.fog=new T.Fog(th.brume,...th.brumeD);const di=add(new T.DirectionalLight(new T.Color(th.solC),th.solI)),SM=leger?1024:2048,E=30;di.castShadow=true;di.shadow.mapSize.set(SM,SM);Object.assign(di.shadow.camera,{left:-E,right:E,top:E,bottom:-E,near:1,far:200});di.shadow.bias=-.0007;di.shadow.normalBias=.08;sc.add(di.target);
  add(new T.HemisphereLight(th.cielH,th.cielB,th.cielI));const g=2*E/SM*8;M.ombres=(x,y,z)=>{x=Math.round(x/g)*g;z=Math.round(z/g)*g;di.target.position.set(x,y,z);di.position.set(x,y,z).addScaledVector(sol,100)};
  const mo=monts(th,C.graine);add(ciel(ren,th,sol,C.graine));add(mo);if(M.mer)mo.scale.y=.45;M.anime.push((t,c)=>{mo.position.set(c.position.x,0,c.position.z)});
- M.avant=(t,cam)=>{TEMPS.value=t;for(const f of M.anime)f(t,cam)};
+ const vT=new T.Vector3();M.avant=(t,cam)=>{TEMPS.value=t;for(const h of M.touffes){const b=h.boundingSphere;h.visible=vT.copy(b.center).sub(cam.position).length()-b.radius<(leger?32:62)}for(const f of M.anime)f(t,cam)};
  M.jeter=()=>sc.traverse(o=>{if(o.geometry)o.geometry.dispose();const m=o.material;if(m){for(const k in m)if(m[k]&&m[k].isTexture)m[k].dispose();if(m.uniforms)for(const k in m.uniforms){const u=m.uniforms[k].value;if(u&&u.isTexture)u.dispose()}m.dispose()}});
  return M}
