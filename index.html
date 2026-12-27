@@ -2307,9 +2307,30 @@ const MST=["","🌇 Coucher de soleil !","🌃 La ville la nuit !","🌙 Tu roul
 const MCO=["#e0262f","#1f6fe0","#17a35b","#ff8a1f","#8a35d6","#1c1f26"],MTR=["SALTO !","SANS LES MAINS !"];
 let J2=null,mRaf=0,mLast=0;const MBG={};
 const mRec=()=>+(LS.get("fmmoto")||0);
-const mWh=a=>{const r=a*Math.PI/180;return[MX+MW*Math.cos(r),MY-MW*Math.sin(r)]},mPt=q=>{const w=mWh(q);return[w[0]+14,w[1]-45]};
-function mHop(a,q,T,top){const b=mPt(q);top=Math.min(top,a[1]-24,b[1]-24);const u=Math.sqrt(a[1]-top),g=2*((u+Math.sqrt(b[1]-top))/T)**2;return{a,b,q,T,g,v:-Math.sqrt(2*g)*u,t:0,w:0,k:"",lv:0}}
-const mPos=(h,t)=>[h.a[0]+(h.b[0]-h.a[0])*t/h.T+(h.w&&t<h.T?h.w*Math.sin(t/h.T*6.283):0),h.a[1]+h.v*t+h.g*t*t/2];
+const mWh=a=>{const r=a*Math.PI/180;return[MX+MW*Math.cos(r),MY-MW*Math.sin(r)]},mPt=(q,f=0)=>{const w=mWh(q+f);return[w[0]+14,w[1]-45]};
+/* le ballon est en chute libre : même pesanteur MG pour tous (le ballon de plage, très léger, tombe moins vite). Plus on le tape fort, plus il monte et plus il met de temps à redescendre */
+const MG=560;
+function mHop(a,q,T,g=MG,f=0){const b=mPt(q,f);return{a,b,q,T,g,v:(b[1]-a[1])/T-g*T/2,t:0,w:0,k:"",lv:0}}
+const mThrow=()=>mHop([JW+30,150],34,1.7,MG,mAhead(1.7));
+/* ----- le parcours : une suite de morceaux [début, longueur, hauteur au départ, dénivelé] reliés en douceur ; il se fabrique au fur et à mesure ----- */
+const mSeg=(L,d)=>{const S=J2.seg,z=S[S.length-1];S.push([z[0]+z[1],L,z[2]+z[3],d])};
+function mRoad(d){const j=J2,S=j.seg,R=(a,b)=>a+Math.random()*(b-a);
+ for(let z=S[S.length-1];z[0]+z[1]<d;z=S[S.length-1]){const h=z[2]+z[3],q=Math.random();
+  if(j.flat)mSeg(900,0);
+  else if(q<.22){const u=h>300?-1:1;for(let k=0;k<4;k++)mSeg(430,k%2?-75*u:75*u)}/* petites collines */
+  else{const L=R(1000,1500);mSeg(L,L*R(.17,.25)*(h>380?-1:h<120?1:pick([-1,1])));if(q>.75)mSeg(R(300,600),0)}}}
+function mH(d){const S=J2.seg;for(let i=S.length-1;i>=0;i--){const z=S[i];if(d>=z[0]){const u=Math.min(1,(d-z[0])/z[1]);return z[2]+z[3]*(1-Math.cos(u*3.14159))/2}}return S[0][2]}
+/* pente sous la moto, en degrés (les deux roues touchent la route) */
+const mSl=d=>Math.atan2(mH(d+MW)-mH(d),MW)*57.2958;
+const mV=(j,sl)=>(1000+Math.min(500,j.n*8))*(1-Math.sin(sl/57.2958)*.9);
+/* pente qu'il y aura dans T secondes, pour lancer le ballon au bon endroit */
+function mAhead(T){const j=J2;let d=j.dist,v=j.sp;for(let t=0;t<T;t+=1/60){v+=(mV(j,mSl(d))-v)*.05;d+=v/60}return mSl(d)}
+/* looping : la moto en fait le tour toute seule pendant que le ballon est très haut */
+const LR=210,LT=1.3,mIn=()=>J2.loop&&J2.loop.p<1;
+/* h.w = effet : le ballon qui tourne est dévié sur le côté en courbe régulière */
+const mPos=(h,t)=>{const u=t/h.T;return[h.a[0]+(h.b[0]-h.a[0])*u+(u<1?h.w*4*u*(1-u):0),h.a[1]+h.v*t+h.g*t*t/2]};
+/* ballon raté : il garde son élan, rebondit sur la route en perdant de la force, et reste derrière la moto */
+function mFree(h){h.free=.001;h.vx=(h.b[0]-h.a[0])/h.T;h.vy=h.v+h.g*h.t}
 /* tolérance en degrés autour du cercle (facile, moyen, difficile) */
 const mTol=h=>[24,21,18][h.lv];
 function mNext(from,T){const j=J2,n=j.n,R=(a,b)=>a+Math.random()*(b-a),m=jMix(n),r=Math.random();let lv=n<4||T?0:r<m[0]?0:r<m[0]+m[1]?1:2,k="",t,q;if(lv==2&&j.h.lv==2)lv=n<40?0:1;
@@ -2317,47 +2338,59 @@ function mNext(from,T){const j=J2,n=j.n,R=(a,b)=>a+Math.random()*(b-a),m=jMix(n)
  else if(lv==1){t=R(1.12,1.28);q=R(18,50)}
  else{k=pick(["feu","tour",""]);t=k=="feu"?R(.86,.95):R(1,1.1);q=R(18,54)}
  if(!T&&!k&&n>=4&&Math.random()<.1)k="or";
- t=T||t;j.h=mHop(from,q,t,Math.max(84,84+(1.5-t)*110));j.h.lv=lv;j.h.k=k;j.h.w=k=="tour"?pick([-1,1])*55:0;if(k)jNote(k=="feu"?300:700,k=="feu"?900:1200,.18,.07);
+ t=T||t;const f=mAhead(t);q=Math.min(q,64-f);j.h=mHop(from,q,t,k=="plage"?380:MG,f);j.h.lv=lv;j.h.k=k;j.h.w=k=="tour"?pick([-1,1])*42:0;if(k)jNote(k=="feu"?300:700,k=="feu"?900:1200,.18,.07);
  /* de temps en temps une bosse sur la route, visible à l'avance */
- if(!T&&n>=8&&j.bump==null&&Math.random()<.16)j.bump=MX+j.sp*1.4}
-function mNew(){J2={on:true,n:0,lives:3,combo:0,best:0,tr:0,a:0,w:0,h:null,rot:0,fx:[],pops:[],shake:0,st:0,bgk:1,flash:0,trail:[],time:0,dist:0,over:0,pause:false,trick:0,trk:0,crash:0,bonus:0,up:0,bump:null,sp:0,r0:mRec()};
- J2.h=mHop([330,-24],34,2.1,-60);J2.ball=mPos(J2.h,0)}
+ if(!T&&n>=8&&!j.flat&&j.bump==null&&Math.random()<.16)j.bump=MX+j.sp*1.4}
+function mNew(){J2={on:true,n:0,lives:3,combo:0,best:0,tr:0,a:0,w:0,h:null,rot:0,fx:[],pops:[],shake:0,st:0,bgk:1,flash:0,trail:[],time:0,dist:0,over:0,pause:false,trick:0,trk:0,crash:0,bonus:0,up:0,bump:null,sp:0,wr:0,rs:-5,sq:0,sl:0,z:1,seg:[[-3000,4200,0,0]],flat:false,loop:null,nl:5,r0:mRec()};
+ J2.h=mThrow();J2.ball=mPos(J2.h,0)}
 const mPop=(t,x,y,c,sz=34)=>{if(J2.pops.length>3)J2.pops.shift();J2.pops.push({t,x,y,c,sz,a:0})};
 function mBurst(x,y,n,cols){if(JCALM)return;for(let i=0;i<n;i++){const a=Math.random()*6.28,v=60+Math.random()*190;J2.fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,c:cols[i%cols.length],a:0,l:.45+Math.random()*.35,r:2+Math.random()*3})}}
-function mTap(){const j=J2;if(!j||!j.on)return;if(j.pause){j.pause=false;mGo();return}if(j.trick||j.crash||j.over)return;
+function mTap(){const j=J2;if(!j||!j.on)return;if(j.pause){j.pause=false;mGo();return}if(j.trick||j.crash||j.over||mIn())return;
  /* plus la roue est déjà haute, moins le coup de gaz lève la moto ; taper sans arrêt fait quand même basculer */
- j.w=Math.max(j.w*.4,0)+130*(1-j.a/125);j.a=Math.max(j.a,.5);jNote(85,210,.26,.16,"sawtooth");
+ j.w=Math.max(j.w*.4,0)+165*(1-j.a/125);j.a=Math.max(j.a,.5);jNote(85,210,.26,.16,"sawtooth");
  if(!JCALM)for(let i=0;i<5;i++)j.fx.push({x:MX-22,y:MRD-4,vx:-60-Math.random()*110,vy:-20-Math.random()*60,c:"#d9d4c8",a:0,l:.4,r:3+Math.random()*3})}
-function mHit(pos,perf){const j=J2,h=j.h,kb=JKB[h.k];j.n++;let T=0;if(kb&&kb[2]){j.bonus+=kb[2];mBurst(pos[0],pos[1],16,[kb[1],"#fff"])}jNote(190,70,.12,.5);
+function mHit(pos,perf){const j=J2,h=j.h,kb=JKB[h.k];j.n++;let T=0;if(kb&&kb[2]){j.bonus+=kb[2];mBurst(pos[0],pos[1],16,[kb[1],"#fff"])}j.sq=1;j.rs=-7-Math.random()*5;jNote(190,70,.12,.5);
  if(perf){j.combo++;const f=JGA[(j.combo-1)%10];jNote(f,f,.22,.12,"triangle");j.best=Math.max(j.best,j.combo);mBurst(pos[0],pos[1],14,["#ffd400","#fff","#ff9f1a"]);
-  if(j.combo%5==0){j.trk=j.tr%2;j.tr++;j.trick=.001;T=2.1;j.bump=null;j.pops=[];mPop(MTR[j.trk]+" +5 🪙",200,150,"#ffd400",38);jTune([784,988,1175]);if(j.combo%10==0&&j.lives<3&&j.up<2){j.up++;j.lives++;mPop("+1 ❤️",200,196,"#fff",30)}}else mPop("PARFAIT !",pos[0],pos[1]-44,"#ffd400",30)}
+  if(j.combo%5==0){j.trk=j.tr%2;j.tr++;j.trick=.001;T=1.75;j.bump=null;j.pops=[];mPop(MTR[j.trk]+" +5 🪙",200,150,"#ffd400",38);jTune([784,988,1175]);if(j.combo%10==0&&j.lives<3&&j.up<2){j.up++;j.lives++;mPop("+1 ❤️",200,196,"#fff",30)}}else mPop("PARFAIT !",pos[0],pos[1]-44,"#ffd400",30)}
  else{j.combo=0;mBurst(pos[0],pos[1],5,["#fff"]);mPop("BIEN !",pos[0],pos[1]-44,"#fff",26)}
  try{if(navigator.vibrate)navigator.vibrate(perf?18:9)}catch(e){}
  if(j.r0>=5&&j.n==j.r0+1){j.pops=j.pops.slice(-1);mPop("🏆 RECORD BATTU !",200,235,"#4dff88",32);jTune([659,784,1047,1319]);for(let i=0;i<4;i++)mBurst(60+i*93,120,12,["#ffd400","#ff3d2e","#4aa3ff","#4dff88"])}
  const s=jStage(j.n);if(s!=j.st){j.st=s;j.bgk=0;j.flash=1;mPop(MST[s],200,110,"#fff",30)}
+ /* un looping toutes les 12 touches environ : la route devient plate juste avant */
+ if(j.n>=j.nl-2&&!j.flat){j.flat=true;const S=j.seg;while(S.length>1&&S[S.length-1][0]>j.dist+700)S.pop()}
+ if(j.n>=j.nl&&!T&&!j.loop){mRoad(j.dist+5200);const D=j.dist+j.sp*.5;if(j.seg.every(z=>z[0]+z[1]<j.dist-150||z[0]>D+3600||!z[3])){j.loop={D,p:0};j.bump=null;j.bonus+=10;j.h=mHop(pos,34,.5+LT+.8);j.pops=[];mPop("LOOPING ! +10 🪙",200,265,"#ffd400",40);jTune([523,659,784,1047,1319]);return}}
  mNext(pos,T)}
 function mLose(msg){const j=J2;j.lives--;j.combo=0;j.shake=.35;j.bump=null;jNote(240,60,.4,.3,"sawtooth");if(j.pops.length>1)j.pops=[];mPop(msg,200,175,"#ff8a80",38);if(j.lives<=0)j.over=.001}
 function mEnd(){const j=J2;j.on=false;j.end=true;const old=mRec();j.rec=j.n>old;if(j.rec)LS.set("fmmoto",j.n);
  j.pc=j.n+j.tr*5+j.bonus;j.pk=jPacks(j.n);if(CG){cFix();CG.pc+=j.pc;for(let i=0;i<j.pk;i++)CG.pk.push("cla");cSave()}
  mOver();badgeCheck()}
 function mStep(dt){const j=J2,h=j.h;j.time+=dt;
- const v=j.crash?0:460+Math.min(260,j.n*4);j.sp+=(v-j.sp)*Math.min(1,dt*(j.crash?7:3));j.dist+=j.sp*dt;
+ const lp=mIn(),v=j.crash?0:mV(j,j.sl);j.sp+=(v-j.sp)*Math.min(1,dt*(j.crash?7:3));
+ if(lp&&j.dist+j.sp*dt>=j.loop.D){j.dist=j.loop.D;j.a=j.w=0;j.loop.p+=dt/LT;if(j.loop.p>=1){j.loop.p=1;j.flat=false;j.nl=j.n+11}}else j.dist+=j.sp*dt;
+ if(j.loop&&j.dist>j.loop.D+1500)j.loop=null;mRoad(j.dist+1600);while(j.seg.length>2&&j.seg[1][0]<j.dist-1000)j.seg.shift();j.sl=mSl(j.dist);
+ j.z+=((lp?.56:1)-j.z)*Math.min(1,dt*6);j.wr+=Math.min(j.sp,480)/MR*dt;
  j.shake=Math.max(0,j.shake-dt);j.bgk=Math.min(1,j.bgk+dt/.9);j.flash=Math.max(0,j.flash-dt*1.6);
  for(const f of j.fx){f.a+=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=520*dt}j.fx=j.fx.filter(f=>f.a<f.l);
  for(const p of j.pops)p.a+=dt;j.pops=j.pops.filter(p=>p.a<1);
  /* la moto */
- if(j.crash){j.crash+=dt;j.a=Math.min(98,j.a+90*dt);if(j.crash>1.15&&!j.over){j.crash=0;j.a=j.w=0;j.h=mHop([330,-24],34,2.1,-60)}}
+ if(j.crash){j.crash+=dt;j.a=Math.min(98,j.a+90*dt);if(j.crash>1.15&&!j.over){j.crash=0;j.a=j.w=0;j.h=mThrow()}}
  else if(j.trick){j.trick+=dt/.95;j.a+=((j.trk?48:0)-j.a)*Math.min(1,dt*9);if(j.trick>=1){j.trick=0;j.w=0}}
- else if(j.a>0||j.w>0){j.w-=190*dt;j.a+=j.w*dt;if(j.a<=0){j.a=0;j.w=0;if(!j.over)jNote(120,60,.08,.12)}
+ else if(j.a>0||j.w>0){j.w-=300*dt;j.a+=j.w*dt;if(j.a<=0){j.a=0;j.w=0;if(!j.over)jNote(120,60,.08,.12)}
   if(j.a>=MFALL&&!j.over){j.crash=.001;jTune([500,380,260],.12);mLose("TROP HAUT !")}}
- if(j.bump!=null){const b=j.bump;j.bump-=j.sp*dt;if(b>MX&&j.bump<=MX&&!j.crash&&!j.trick){j.w=Math.max(j.w,0)+50;j.a=Math.max(j.a,.5);j.shake=.12;jNote(150,80,.1,.25);mPop("BOSSE !",MX,250,"#ffb35c",28)}if(j.bump<-60)j.bump=null}
+ if(j.bump!=null){const b=j.bump;j.bump-=j.sp*dt;if(b>MX&&j.bump<=MX&&!j.crash&&!j.trick){j.w=Math.max(j.w,0)+60;j.a=Math.max(j.a,.5);j.shake=.12;jNote(150,80,.1,.25);mPop("BOSSE !",MX,250,"#ffb35c",28)}if(j.bump<-60)j.bump=null}
  /* le ballon */
- if(j.crash){j.ball[1]=Math.min(MRD-15,j.ball[1]+420*dt);j.ball[0]+=40*dt}
- else{h.t+=dt;j.ball=mPos(h,h.t);if(h.off)j.ball[0]+=(h.off+=dt)*46;const w=mWh(j.a),fall=h.v+h.g*h.t>0,d=Math.hypot(j.ball[0]-w[0],j.ball[1]-w[1]),e=Math.abs(j.a-h.q);
-  if(!j.over&&!j.trick&&!h.off&&fall&&j.a>7&&(d<46||(h.t>=h.T&&h.t<h.T+.05&&e<=mTol(h))))mHit(j.ball.slice(),e<=11);
-  else{if(!h.off&&h.t>h.T&&j.a<=7&&d<46)h.off=.001;
-   if(j.ball[1]>=MRD-15){j.ball[1]=MRD-15;mBurst(j.ball[0],MRD-6,8,["#fff","#c9ccd6"]);if(j.over){h.a=j.ball.slice();h.b=[j.ball[0]+60,MRD-15];h.off=0;h.t=0;h.T=.7;h.g=900;h.v=-315}else{mLose(j.a>h.q?"TROP HAUT !":"LÈVE LA ROUE !");const p=j.ball.slice();j.h=j.lives>0?mHop(p,34,1.9,84):Object.assign(mHop(p,0,.7,300),{b:[p[0]+60,p[1]]});}}}}
- j.rot+=dt*5;j.trail.push(j.ball.slice());if(j.trail.length>12)j.trail.shift();
+ const w=mWh(j.a+j.sl),gy=MRD-15-mH(j.dist+j.ball[0]-MX)+mH(j.dist);let d;if(j.crash&&!h.free){mFree(h);h.lost=true}
+ if(h.free){h.free+=dt;h.vy+=h.g*dt;j.ball[0]+=h.vx*dt;j.ball[1]+=h.vy*dt;
+  /* vg = vitesse de la route sous le ballon (elle monte ou descend selon la pente) */const vg=h.gy==null?0:Math.max(-400,Math.min(400,(gy-h.gy)/dt)),rv=h.vy-vg;h.gy=gy;
+  if(j.ball[1]>=gy){j.ball[1]=gy;if(rv>0)h.vy=vg-.62*rv;if(rv>65){h.vx=h.vx*.5-j.sp*.2;j.rs=9;j.sq=.8;jNote(150,60,.09,.25)}
+   if(!h.lost){h.lost=true;h.free=.001;mBurst(j.ball[0],MRD-6,8,["#fff","#c9ccd6"]);if(!j.over)mLose(j.a>h.q?"TROP HAUT !":"LÈVE LA ROUE !")}}
+  if(h.lost&&h.free>.85&&!j.crash&&!j.over)j.h=mThrow()}
+ else{h.t+=dt;j.ball=mPos(h,h.t);d=Math.hypot(j.ball[0]-w[0],j.ball[1]-w[1]);
+  if(!j.trick&&!mIn()&&h.v+h.g*h.t>0&&d<47){if(j.a>7&&!j.over)mHit(j.ball.slice(),Math.abs(j.a-h.q)<=11);
+   else{/* roue au sol : le ballon rebondit mollement dessus et part devant */mFree(h);const X=(j.ball[0]-w[0])/d,Y=(j.ball[1]-w[1])/d,q=h.vx*X+h.vy*Y;h.vx=h.vx-1.45*q*X+70;h.vy-=1.45*q*Y;j.sq=.6}}
+  else if(j.ball[1]>=gy)mFree(h)}
+ j.sq=Math.max(0,j.sq-dt*7);j.rs*=1-dt*.25;
+ j.rot+=dt*j.rs;j.trail.push(j.ball.slice());if(j.trail.length>12)j.trail.shift();
  if(j.over&&j.on&&(j.over+=dt)>1.3)mEnd()}
 /* ----- décors : ciel fixe, fond et bord de route qui défilent ; chaque morceau se répète tous les 400 ----- */
 function mBg(i,l){const key=i+l;if(MBG[key])return MBG[key];const c=document.createElement("canvas");c.width=JW*2;c.height=JH*2;const x=c.getContext("2d");x.scale(2,2);
@@ -2380,32 +2413,43 @@ function mBg(i,l){const key=i+l;if(MBG[key])return MBG[key];const c=document.cre
  if(l=="n"){
   if(i<3){/* supporters derrière les panneaux Foot Max + */
    const cr=["#e0262f","#4aa3ff","#ffd400","#fff","#1d8a55","#ff9f1a"];for(let r=0;r<2;r++)for(let k=0;k<25;k++){const px=k*16+r*8+R()*3,py=330+r*9+R()*3,q=cr[Math.floor(R()*6)],s=["#f0c39c","#c98d62","#7a4a2c"][Math.floor(R()*3)];wrap(px,()=>{x.fillStyle=q;x.fillRect(-5,py+4,10,12);disc(0,py,4.5,s)})}
-   if(i){x.fillStyle=i==1?"#5a154a40":"#050b2266";x.fillRect(0,320,JW,34)}
+   if(i){x.fillStyle=i==1?"#5a154a40":"#050b2266";x.globalCompositeOperation="source-atop";x.fillRect(0,320,JW,34);x.globalCompositeOperation="source-over"}
    x.fillStyle="#0a3d25";x.fillRect(0,350,JW,24);x.fillStyle="#ffd400";x.font='800 18px "Barlow Condensed",sans-serif';x.textAlign="center";for(let k=0;k<3;k++)x.fillText("FOOT MAX +",67+k*133,368);
    x.fillStyle=["#2aa55a","#2f8a4b","#1c8a4c"][i];x.fillRect(0,374,JW,12)}
   if(i==3){x.fillStyle="#8a8e9e";x.fillRect(0,352,JW,40);[[50,366,24,6],[190,372,30,6],[320,364,20,5]].forEach(([a,b,r,q])=>{x.fillStyle="#6f7383";x.beginPath();x.ellipse(a,b,r,q,0,0,7);x.fill()});x.strokeStyle="#ddd";x.lineWidth=3;x.beginPath();x.moveTo(110,366);x.lineTo(110,292);x.stroke();x.fillStyle="#0b6b3f";x.fillRect(111,293,50,30);x.fillStyle="#ffd400";x.font='800 15px "Barlow Condensed",sans-serif';x.textAlign="center";x.fillText("MAX +",136,314)}
   if(i==4){x.fillStyle="#7a2cc4";x.fillRect(0,354,JW,40);[[40,"#ff4d8d"],[170,"#3fa9ff"],[290,"#ff9f1a"]].forEach(([a,q])=>{x.fillStyle="#fff";x.fillRect(a-3,308,6,64);disc(a,302,19,q);x.strokeStyle="#fff";x.lineWidth=3;x.beginPath();x.arc(a,302,11,.4,5);x.stroke()});for(let k=0;k<18;k++)disc(8+R()*384,362+R()*20,2+R()*2,["#ffd400","#ff8fd0","#7fe3ff"][k%3])}}
  return MBG[key]=c}
 const MRO=[["#4a4f58","#fff"],["#40384a","#ffd9a0"],["#23283a","#ffd400"],["#a9adbb","#6c7080"],["#ff8fd0","#fff"]];
-function mScene(x,i,al){const j=J2;x.globalAlpha=al;x.drawImage(mBg(i,"s"),0,0,JW,JH);
- for(const[l,s]of[["f",.12],["n",.6]]){const o=(j.dist*s)%JW;x.drawImage(mBg(i,l),-o,0,JW,JH);x.drawImage(mBg(i,l),JW-o,0,JW,JH)}
+const mCam=x=>{const z=J2.z;x.translate(MX,MRD);x.scale(z,z);x.translate(-MX,-MRD)};
+function mScene(x,i,al){const j=J2;x.globalAlpha=al;x.drawImage(mBg(i,"s"),-8,-8,JW+16,JH+16);
+ {const o=(j.dist*.14)%JW,y=Math.min(30,mH(j.dist)*.05);x.drawImage(mBg(i,"f"),-o,y,JW,JH);x.drawImage(mBg(i,"f"),JW-o,y,JW,JH);x.fillStyle=["#5fae78","#55204f","#0c1733","#6c7080","#9a38c8"][i];x.fillRect(0,JH+y-90,JW,90)}
  /* traits de vitesse */
- if(!JCALM&&j.sp>300){x.strokeStyle="#fff";x.lineCap="round";for(let k=0;k<7;k++){const L=40+k%3*25,X=JW+L-(j.dist*(1.5+k%3*.25)+k*173)%(JW+2*L);x.globalAlpha=al*Math.min(.5,(j.sp-300)/700);x.lineWidth=1.5+k%2;x.beginPath();x.moveTo(X,140+k*33);x.lineTo(X+L,140+k*33);x.stroke()}x.globalAlpha=al}
- x.fillStyle=MRO[i][0];x.fillRect(-8,384,JW+16,90);x.fillStyle=MRO[i][1];x.fillRect(-8,384,JW+16,3);const o=j.dist%80;for(let k=-1;k<6;k++)x.fillRect(k*80-o+20,424,44,6);x.globalAlpha=1}
+ if(!JCALM&&j.sp>300&&!mIn()){x.strokeStyle="#fff";x.lineCap="round";for(let k=0;k<10;k++){const L=60+k%3*45,X=JW+L-(j.dist*(1.5+k%3*.25)+k*173)%(JW+2*L);x.globalAlpha=al*Math.min(.6,(j.sp-300)/1200);x.lineWidth=1.5+k%2;x.beginPath();x.moveTo(X,120+k*26);x.lineTo(X+L,120+k*26);x.stroke()}x.globalAlpha=al}
+ /* tout ce qui suit colle au relief de la route ; la caméra recule pendant les loopings */
+ x.save();mCam(x);const h0=mH(j.dist),X0=MX-(MX+10)/j.z,X1=MX+(JW-MX+10)/j.z,gy=X=>MRD-mH(j.dist+X-MX)+h0,bt=MRD+90/j.z,st=40,sc=mBg(i,"n"),ox=j.dist-MX;
+ for(let k=Math.floor((X0+ox)/st);k*st-ox<X1;k++){const X=k*st-ox,a=gy(X),b=gy(X+st),u=((k*st)%JW+JW)%JW;x.save();x.transform(1,(b-a)/st,0,1,X,a);x.drawImage(sc,u*2,560,st*2,226,0,280-MRD,st+.7,113);x.restore()}
+ const line=(o,A,B)=>{x.beginPath();x.moveTo(A,gy(A)+o);for(let X=A+16;X<B;X+=16)x.lineTo(X,gy(X)+o);x.lineTo(B,gy(B)+o)};
+ line(-8,X0,X1);x.lineTo(X1,bt);x.lineTo(X0,bt);x.closePath();x.fillStyle=MRO[i][0];x.fill();x.strokeStyle=MRO[i][1];x.lineWidth=3;line(-7,X0,X1);x.stroke();
+ x.lineCap="butt";x.lineWidth=6;for(let k=Math.floor((X0+ox)/200)-1;k*200-ox<X1;k++){line(35,k*200-ox,k*200-ox+120);x.stroke()}
+ if(j.loop){const X=MX+j.loop.D-j.dist,Y=gy(X)-LR;x.lineCap="butt";x.strokeStyle="#15171c";x.lineWidth=20;x.beginPath();x.arc(X,Y,LR+7,0,7);x.stroke();x.strokeStyle="#fff";x.lineWidth=14;x.stroke();x.strokeStyle="#e0262f";x.setLineDash([34,34]);x.stroke();x.setLineDash([]);
+  x.fillStyle="#15171c";x.beginPath();x.roundRect?x.roundRect(X-92,Y-LR-62,184,44,10):x.rect(X-92,Y-LR-62,184,44);x.fill();x.fillStyle="#ffd400";x.font='800 34px "Barlow Condensed",sans-serif';x.textAlign="center";x.fillText("LOOPING",X,Y-LR-28)}
+ x.restore();x.globalAlpha=1}
 /* ----- la moto et son pilote, vus de côté ----- */
-function mBike(x){const j=J2,f=CLUBS.find(c=>c[0]==FAV),sh=f&&/^#[0-9a-f]{6}$/i.test(f[2])?f[2]:"#ffd400",li=jLum(sh)>.6,ink=li?"#111":"#fff",sho=li?"#14234b":"#fff",sk=JSK[jMe.sk]||JSK[1],[hs,hc]=JHR[jMe.h]||JHR[0],OL="#15171c",mc=MCO[jMe.mo||0]||MCO[0];
+function mBike(x){const j=J2,lp=mIn()&&j.loop.p>0?j.loop.p:0,f=CLUBS.find(c=>c[0]==FAV),sh=f&&/^#[0-9a-f]{6}$/i.test(f[2])?f[2]:"#ffd400",li=jLum(sh)>.6,ink=li?"#111":"#fff",sho=li?"#14234b":"#fff",sk=JSK[jMe.sk]||JSK[1],[hs,hc]=JHR[jMe.h]||JHR[0],OL="#15171c",mc=MCO[jMe.mo||0]||MCO[0];
  const tk=j.trick,e=tk<.5?2*tk*tk:1-2*(1-tk)**2,flip=tk&&!j.trk&&!JCALM,free=tk&&j.trk?Math.min(1,Math.sin(tk*3.1416)*1.8):0,sad=j.crash||j.over;
- x.fillStyle="#0005";x.beginPath();x.ellipse(MX+58*Math.cos(j.a*.01745),MRD+3,flip?50:30+48*Math.cos(j.a*.01745),6,0,0,7);x.fill();
+ x.save();x.translate(MX,MRD);x.rotate(-j.sl*Math.PI/180);x.translate(-MX,-MRD);if(!lp){x.fillStyle="#0005";x.beginPath();x.ellipse(MX+58*Math.cos(j.a*.01745),MRD+3,flip?50:30+48*Math.cos(j.a*.01745),6,0,0,7);x.fill()}x.restore();
  x.save();x.lineCap=x.lineJoin="round";
  if(flip){x.translate(MX+55,MY-40-Math.sin(tk*3.1416)*105);x.rotate(-e*6.283);x.translate(-(MX+55),-(MY-40))}
- x.translate(MX,MY);x.rotate(-j.a*Math.PI/180);
+ if(lp){/* tour du looping : plus lent en haut, comme en vrai */const u=lp*6.2832,A=u+.35*Math.sin(u),ed=Math.min(1,A/.6,(6.2832-A)/.6),ro=A+.34*ed;x.translate(MX+LR*Math.sin(A),MRD-LR+LR*Math.cos(A));x.rotate(-A);x.translate(0,-MR);x.rotate(A-ro)}
+ else{x.translate(MX,MY);x.rotate(-(j.a+j.sl)*Math.PI/180)}
  const limb=(p,w,c)=>{x.beginPath();p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.strokeStyle=OL;x.lineWidth=w+3.5;x.stroke();x.strokeStyle=c;x.lineWidth=w;x.stroke()};
  const poly=(p,c)=>{x.beginPath();p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.closePath();x.fillStyle=c;x.fill();x.strokeStyle=OL;x.lineWidth=2;x.stroke()};
- const wheel=X=>{x.save();x.translate(X,0);x.rotate(j.dist/MR);x.strokeStyle=OL;x.lineWidth=11;x.beginPath();x.arc(0,0,MR-5.5,0,7);x.stroke();x.strokeStyle="#555b66";x.lineWidth=3;x.setLineDash([5,5]);x.beginPath();x.arc(0,0,MR-2,0,7);x.stroke();x.setLineDash([]);x.strokeStyle="#cfd4dc";x.lineWidth=3;x.beginPath();x.arc(0,0,MR-12,0,7);x.stroke();x.lineWidth=1.6;for(let k=0;k<6;k++){x.beginPath();x.moveTo(0,0);x.lineTo(Math.cos(k*1.047)*(MR-12),Math.sin(k*1.047)*(MR-12));x.stroke()}x.fillStyle="#8d95a3";x.beginPath();x.arc(0,0,6,0,7);x.fill();x.restore()};
+ const wheel=X=>{x.save();x.translate(X,0);x.rotate(j.wr);if(j.sp>600){x.fillStyle="#cfd4dc59";x.beginPath();x.arc(0,0,MR-12,0,7);x.fill()}x.strokeStyle=OL;x.lineWidth=11;x.beginPath();x.arc(0,0,MR-5.5,0,7);x.stroke();x.strokeStyle="#555b66";x.lineWidth=3;x.setLineDash([5,5]);x.beginPath();x.arc(0,0,MR-2,0,7);x.stroke();x.setLineDash([]);x.strokeStyle="#cfd4dc";x.lineWidth=3;x.beginPath();x.arc(0,0,MR-12,0,7);x.stroke();x.lineWidth=1.6;if(j.sp>600)x.globalAlpha=.5;for(let k=0;k<6;k++){x.beginPath();x.moveTo(0,0);x.lineTo(Math.cos(k*1.047)*(MR-12),Math.sin(k*1.047)*(MR-12));x.stroke()}x.globalAlpha=1;x.fillStyle="#8d95a3";x.beginPath();x.arc(0,0,6,0,7);x.fill();x.restore()};
  const bob=Math.sin(j.time*22)*.7;
  wheel(0);wheel(MW);
  limb([[0,0],[48,-10]],6,"#9aa2ae");limb([[MW,0],[97,-68]],6,"#c9ced6");
  x.save();x.translate(0,bob);
+ if(j.sp>700&&!JCALM&&!sad)[["#ff6a1a",30,8],["#ffd400",18,5]].forEach(([q,L,H])=>{const l=L*(.7+j.sp/3000+.35*Math.sin(j.time*50));x.fillStyle=q;x.beginPath();x.moveTo(4,-24-H);x.quadraticCurveTo(-l*.6,-24-H+6,-l,-10);x.quadraticCurveTo(-l*.4,-24+H+4,4,-24+H);x.fill()});
  limb([[66,-4],[38,-6],[4,-24]],6,"#b9bfc9");
  poly([[42,-6],[40,-34],[80,-38],[86,-14],[74,2],[50,2]],"#5b626e");x.strokeStyle="#aab1bd";x.lineWidth=2;for(let k=0;k<3;k++){x.beginPath();x.moveTo(50,-28+k*7);x.lineTo(76,-30+k*7);x.stroke()}
  poly([[-20,-58],[24,-56],[46,-40],[40,-30],[16,-42]],mc);poly([[8,-62],[58,-58],[56,-51],[10,-54]],"#23262d");
@@ -2419,7 +2463,7 @@ function mBike(x){const j=J2,f=CLUBS.find(c=>c[0]==FAV),sh=f&&/^#[0-9a-f]{6}$/i.
  poly([[22,-68],[38,-114],[52,-120],[66,-112],[60,-88],[48,-60]],sh);
  x.save();x.translate(43,-86);x.rotate(.35);x.fillStyle=ink;x.textAlign="center";x.font='800 25px "Barlow Condensed",sans-serif';x.fillText(String(jMe.n),0,9);x.restore();
  /* tête avec un casque ouvert : on reconnaît le joueur */
- x.save();x.translate(64,-140);x.rotate(j.a*Math.PI/180*.55-(sad?.15:0));
+ x.save();x.translate(64,-140);x.rotate((j.a+j.sl)*Math.PI/180*.55-(sad?.15:0));
  limb([[-6,22],[-5,12]],11,sk);x.strokeStyle=OL;x.lineWidth=2;x.fillStyle=hc;
  if(hs=="long"){x.beginPath();x.ellipse(-16-Math.sin(j.time*9)*1.5,14,12,22,.5,0,7);x.fill();x.stroke()}if(hs=="afro"){x.beginPath();x.arc(-12,6,20,0,7);x.fill();x.stroke()}if(hs=="court"){x.beginPath();x.ellipse(-15,8,9,11,0,0,7);x.fill();x.stroke()}
  if(hs=="crete"){x.beginPath();x.moveTo(-20,-14);[[-26,-30],[-14,-28],[-10,-42],[0,-30],[8,-40],[12,-20]].forEach(p=>x.lineTo(...p));x.closePath();x.fill();x.stroke()}
@@ -2431,33 +2475,37 @@ function mBike(x){const j=J2,f=CLUBS.find(c=>c[0]==FAV),sh=f&&/^#[0-9a-f]{6}$/i.
 function mDraw(){const cv=$("#mcv");if(!cv||!J2)return;const x=cv.getContext("2d"),j=J2,h=j.h,k=cv.width/JW;x.setTransform(k,0,0,k,0,0);
  const q=!JCALM&&j.shake?j.shake*14:0;x.save();if(q)x.translate(Math.sin(j.time*70)*q,Math.cos(j.time*55)*q*.6);
  mScene(x,j.st,1);if(j.bgk<1&&j.st)mScene(x,j.st-1,1-j.bgk);
- if(j.bump!=null){x.fillStyle="#ffb35c";x.strokeStyle="#15171c";x.lineWidth=2;x.beginPath();x.moveTo(j.bump-26,MRD+3);x.quadraticCurveTo(j.bump,MRD-24,j.bump+26,MRD+3);x.closePath();x.fill();x.stroke()}
- const b=j.ball,ub=Math.max(0,Math.min(1,(MRD-b[1])/330));x.fillStyle="#0004";x.beginPath();x.ellipse(b[0],MRD+4,16-ub*7,4.5-ub*2,0,0,7);x.fill();
- mBike(x);
- const live=!j.crash&&!j.over&&!h.off,e=Math.abs(j.a-h.q);
+ x.save();mCam(x);const gY=X=>MRD-mH(j.dist+X-MX)+mH(j.dist);
+ if(j.bump!=null){x.save();x.translate(0,gY(j.bump)-MRD);x.fillStyle="#ffb35c";x.strokeStyle="#15171c";x.lineWidth=2;x.beginPath();x.moveTo(j.bump-26,MRD+3);x.quadraticCurveTo(j.bump,MRD-24,j.bump+26,MRD+3);x.closePath();x.fill();x.stroke();x.restore()}
+ const b=j.ball,ub=Math.max(0,Math.min(1,(gY(b[0])-b[1])/330));x.fillStyle="#0004";x.beginPath();x.ellipse(b[0],gY(b[0])+4,16-ub*7,4.5-ub*2,0,0,7);x.fill();
+ const ball=()=>{const g=j.sq*.22;x.save();x.translate(b[0],b[1]);x.scale(1+g*.6,1-g);jBall(x,0,0,h.k=="plage"?20:15,j.rot,h.k);x.restore()};
+ if(h.lost)ball();mBike(x);
+ const live=!j.crash&&!j.over&&!h.free,e=Math.abs(j.a-h.q);
  if((j.combo>=3||h.k=="feu")&&!JCALM&&!j.crash)j.trail.forEach((p,i)=>{const a=i/j.trail.length;x.globalAlpha=a*.5;x.fillStyle=a>.6?"#ffd400":"#ff6a1a";x.beginPath();x.arc(p[0],p[1],16*a,0,7);x.fill()});x.globalAlpha=1;
  /* le cercle : là où la roue doit taper le ballon ; il se referme quand le ballon arrive */
- if(live&&!j.trick&&h.t<h.T+.05){const rem=Math.max(0,h.T-h.t),col=j.a>7&&e<=11?"#4dff88":j.a>7&&e<=mTol(h)?"#ffd400":["#fff","#ffa040","#ff4d5e"][h.lv];x.globalAlpha=Math.min(1,h.t/.18)*.95;x.setLineDash([5,5]);x.strokeStyle="#0008";x.lineWidth=5;x.beginPath();x.arc(h.b[0],h.b[1],20,0,7);x.stroke();x.strokeStyle=col;x.lineWidth=3;x.stroke();x.setLineDash([]);x.strokeStyle="#0007";x.lineWidth=7;x.beginPath();x.arc(h.b[0],h.b[1],20+Math.min(1.3,rem)*46,0,7);x.stroke();x.strokeStyle=col;x.lineWidth=4;x.stroke();x.globalAlpha=1}
- jBall(x,b[0],b[1],h.k=="plage"?20:15,j.rot,h.k);
- for(const f of j.fx){x.globalAlpha=1-f.a/f.l;x.fillStyle=f.c;x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}x.globalAlpha=1;
+ if(live&&!j.trick&&!mIn()&&h.t<h.T+.05){const rem=Math.max(0,h.T-h.t),col=j.a>7&&e<=11?"#4dff88":j.a>7&&e<=mTol(h)?"#ffd400":["#fff","#ffa040","#ff4d5e"][h.lv];x.globalAlpha=Math.min(1,h.t/.18)*.95;x.setLineDash([5,5]);x.strokeStyle="#0008";x.lineWidth=5;x.beginPath();x.arc(h.b[0],h.b[1],20,0,7);x.stroke();x.strokeStyle=col;x.lineWidth=3;x.stroke();x.setLineDash([]);x.strokeStyle="#0007";x.lineWidth=7;x.beginPath();x.arc(h.b[0],h.b[1],20+Math.min(1.3,rem)*46,0,7);x.stroke();x.strokeStyle=col;x.lineWidth=4;x.stroke();x.globalAlpha=1}
+ if(!h.lost)ball();x.restore();
+ x.save();mCam(x);
+ for(const f of j.fx){x.globalAlpha=1-f.a/f.l;x.fillStyle=f.c;x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}x.globalAlpha=1;x.restore();
  const tx=(t,X,Y,s,c,al="center")=>{x.font=`800 ${s}px "Barlow Condensed",sans-serif`;x.textAlign=al;x.lineJoin="round";let w=x.measureText(t).width;if(w>JW-16){s*=(JW-16)/w;x.font=`800 ${s}px "Barlow Condensed",sans-serif`;w=JW-16}if(al=="center")X=Math.max(w/2+8,Math.min(JW-w/2-8,X));x.strokeStyle="#0c1410";x.lineWidth=s/5.5;x.strokeText(t,X,Y);x.fillStyle=c;x.fillText(t,X,Y)};
- if(live&&j.on&&!j.trick){if(j.n<4&&j.a<4&&h.T-h.t<.5&&h.t<h.T+.1)tx("TAPE !",200,446,44,"#4dff88");else if(j.a>58&&j.w>0)tx("DOUCEMENT !",200,446,32,"#ff8a80")}
- if(h.k&&live)tx(JKB[h.k][0],200,112,24,JKB[h.k][1]);
+ if(j.bump!=null&&j.bump>JW-40)tx("⚠️ BOSSE",JW-14,374,24,"#ffb35c","right");
+ if(live&&j.on&&!j.trick&&!mIn()){if(j.n<4&&j.a<4&&h.T-h.t<.5&&h.t<h.T+.1)tx("TAPE !",200,446,44,"#4dff88");else if(j.a>58&&j.w>0)tx("DOUCEMENT !",200,446,32,"#ff8a80")}
+ if(h.k&&live)tx(JKB[h.k][0],200,128,24,JKB[h.k][1]);
  for(const p of j.pops){const s=p.a<.12?.4+p.a/.12*.75:p.a<.2?1.15-(p.a-.12)/.08*.15:1;x.globalAlpha=p.a>.7?(1-p.a)/.3:1;tx(p.t,p.x,p.y-p.a*22,p.sz*s,p.c)}x.globalAlpha=1;
  x.restore();if(j.flash&&!JCALM){x.fillStyle=`rgba(255,255,255,${j.flash*.55})`;x.fillRect(0,0,JW,JH)}
- if(!j.idle){tx(String(j.n),16,58,60,"#fff","left");tx("TOUCHE"+(j.n>1?"S":""),18,78,17,"#ffd400","left");tx("❤️".repeat(Math.max(0,j.lives))+"🖤".repeat(3-Math.max(0,j.lives)),JW-12,34,22,"#fff","right");tx("🏆 Record "+Math.max(mRec(),j.n),JW-14,58,20,"#fff","right");if(j.combo>1)tx(`🔥 × ${j.combo}`,JW-14,84,24,"#ffd400","right")}
+ if(!j.idle){tx(String(j.n),16,58,60,"#fff","left");tx("TOUCHE"+(j.n>1?"S":""),18,78,17,"#ffd400","left");tx(Math.round(j.sp/5)+" km/h",16,104,22,"#fff","left");tx("❤️".repeat(Math.max(0,j.lives))+"🖤".repeat(3-Math.max(0,j.lives)),JW-12,34,22,"#fff","right");tx("🏆 Record "+Math.max(mRec(),j.n),JW-14,58,20,"#fff","right");if(j.combo>1)tx(`🔥 × ${j.combo}`,JW-14,84,24,"#ffd400","right")}
  if(j.pause){x.fillStyle="#0009";x.fillRect(0,0,JW,JH);tx("PAUSE",200,220,56,"#fff");tx("Touche pour reprendre",200,256,26,"#ffd400")}}
 const mSeen=()=>!document.hidden&&!$("#v-jeux").hidden&&!$("#jmoto").hidden&&!!$("#mcv");
 function mLoop(ts){mRaf=0;if(!J2||!J2.on||J2.pause)return;if(!mSeen()){J2.pause=true;return}
  let dt=Math.min(.05,Math.max(0,(ts-mLast)/1000));mLast=ts;while(dt>0&&J2.on){const s=Math.min(dt,1/120);mStep(s);dt-=s}mDraw();if(J2.on&&!mRaf)mRaf=requestAnimationFrame(mLoop)}
 function mGo(){cancelAnimationFrame(mRaf);mLast=performance.now();mRaf=requestAnimationFrame(mLoop)}
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&J2&&J2.on){J2.pause=true;mDraw()}});
-function mIdle(){mNew();J2.on=false;J2.idle=true;J2.a=36;J2.h=mHop([250,200],36,1.4,84);J2.h.t=1;J2.ball=mPos(J2.h,1)}
+function mIdle(){mNew();J2.on=false;J2.idle=true;J2.a=36;J2.h=mHop([250,200],36,1.4);J2.h.t=1;J2.ball=mPos(J2.h,1)}
 function mOver(){const o=$("#mov");if(!o)return;const j=J2,r=mRec();o.hidden=!!(j&&j.on);o.className="jov";if(j&&j.on)return;
  const foot=`<div class="jgf"><button id="mgMe" type="button">🏍️ Mon pilote</button><button id="mgSn" type="button" aria-pressed="${jSon}">${jSon?"🔊 Sons":"🔇 Sons"}</button></div>`;
  if(j&&j.end){const nx=JPK.find(p=>p[0]>j.n);
   o.innerHTML=`<div class="jgc"><b class="jgtt">${j.rec?"🏆 Nouveau record !":j.n>=20?"👏 Bien joué !":"Fin de la balade !"}</b><div class="jgn">${j.n}<small>touche${j.n>1?"s":""}</small></div><p>${j.rec?"":`Ton record : <b>${r}</b>. `}Meilleure série parfaite : <b>${j.best}</b></p><p>${CG?(j.pc?`Tu gagnes <b>+${j.pc} 🪙</b>${j.pk?` et <b>+${j.pk} Pochette${j.pk>1?"s":""} classique${j.pk>1?"s":""}</b>`:""}.`:"Lève la roue juste avant que le ballon arrive."):"Commence Cartes Max pour gagner des pièces et des pochettes à moto."}${nx?`<br><small>${j.pk?"Encore une pochette":"Une pochette"} à ${nx[0]} touches !</small>`:""}</p><div class="cbtns"><button class="cta" id="mgGo" type="button">Rejouer</button>${CG&&j.pk?'<button class="ghost" id="mgPk" type="button">🎁 Pochettes</button>':""}</div>${foot}</div>`}
- else o.innerHTML=`<div class="jgc"><b class="jgtt">🏍️ Moto en roue arrière</b><p>Touche l'écran pour <b>lever la roue avant</b> et taper le ballon avec ! Vise le cercle : quand il devient vert, c'est parfait.</p><p>Si tu tapes trop, la moto bascule en arrière. 5 « parfaits » d'affilée = une figure !</p>${r?`<p>🏆 Ton record : <b>${r}</b></p>`:""}<div class="cbtns"><button class="cta" id="mgGo" type="button">Jouer</button></div>${foot}</div>`;
+ else o.innerHTML=`<div class="jgc"><b class="jgtt">🏍️ Moto en roue arrière</b><p>Touche l'écran pour <b>lever la roue avant</b> et taper le ballon avec ! Vise le cercle : quand il devient vert, c'est parfait.</p><p>Si tu tapes trop, la moto bascule en arrière. 5 « parfaits » d'affilée = une figure ! Et tiens-toi prêt pour les loopings.</p>${r?`<p>🏆 Ton record : <b>${r}</b></p>`:""}<div class="cbtns"><button class="cta" id="mgGo" type="button">Jouer</button></div>${foot}</div>`;
  $("#mgMe").onclick=()=>{mIdle();jEdit(o,mDraw,mOver,1)};$("#mgSn").onclick=()=>{jSon=!jSon;LS.set("fmjson",jSon?"1":"0");if(jSon){jAudio();jTune([659,880])}mOver();$("#mgSn").focus({preventScroll:true})};
  $("#mgGo").onclick=()=>{jAudio();mNew();mOver();const c=$("#mcv"),hd=$("header");scrollTo({top:c.getBoundingClientRect().top+scrollY-(hd?hd.offsetHeight:0)-8});c.focus({preventScroll:true});mGo()};
  const pk=$("#mgPk");if(pk)pk.onclick=()=>{jg="carte";cMode="pk";renderJeux()}}
@@ -2598,7 +2646,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 </script>
 <script>
 /* Mise à jour automatique (appli sur l'écran d'accueil) */
-var APPV="2026-12-27.7";
+var APPV="2026-12-27.8";
 /* les boutons ronds (thème, son) se poussent quand on fait défiler, puis reviennent */
 (()=>{let t=0,y=scrollY;addEventListener("scroll",()=>{if(Math.abs(scrollY-y)<8)return;y=scrollY;document.body.classList.add("fabh");clearTimeout(t);t=setTimeout(()=>document.body.classList.remove("fabh"),800)},{passive:true})})();
 (function(){let busy=false,last=0;async function chk(){const now=Date.now();if(busy||now-last<30000||!/^https?:/.test(location.protocol))return;busy=true;last=now;
