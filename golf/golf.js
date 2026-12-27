@@ -163,7 +163,7 @@ export function ouvrir(o={}){
   else if(J.e=="vise"||J.e=="charge"||J.e=="elan"){const pu=J.putt;avd(J.a,pu?-4.1:-5.7,pu?.25:.35,aC);aC.y=Math.max(M.haut(aC.x,aC.z)+(pu?1.5:1.9),b.y+(pu?1.75:2.25));avd(J.a,pu?3.2:15,0,aL);aL.y=b.y+(pu?-.55:.2)}
   else if(J.e=="vol"||J.e=="attend"){const v=Math.hypot(b.vx||0,b.vz||0);if(v>1.2){let d=Math.atan2(b.vx,-b.vz)-J.va;d=Math.atan2(Math.sin(d),Math.cos(d));J.va+=d*.035}const pu=J.ty=="putt",r=pu?3.6:6.8;aC.set(b.x-Math.sin(J.va)*r,0,b.z+Math.cos(J.va)*r);aC.y=Math.max(M.haut(aC.x,aC.z)+1.3,Math.max(b.y,0)*.75+(pu?1.7:2.4));aL.set(b.x+Math.sin(J.va)*2,Math.max(b.y,.1)+.1,b.z-Math.cos(J.va)*2);if(J.e=="vol"&&J.t<.45&&!pu){aC.copy(vC)}}
   else{const C=M.coupe,a=J.ja+J.t*.22;aC.set(C.x+Math.sin(a)*5.4,0,C.z+Math.cos(a)*5.4);aC.y=Math.max(M.haut(aC.x,aC.z),0)+2;aL.set(C.x,C.y+(J.e=="fin"?.1:.8),C.z)}
-  if(net){vC.copy(aC);vL.copy(aL)}else{vC.lerp(aC,k);vL.lerp(aL,Math.min(1,k*1.5))}vC.y=Math.max(vC.y,M.haut(vC.x,vC.z)+.6,.5);{const w=el.clientWidth,h=el.clientHeight,vz=J.e=="vise"||J.e=="charge"?(J.putt?.08:h<560?.14:.17):0;J.vz=net?vz:lerp(J.vz||0,vz,k);cam.setViewOffset(w,h,0,h*J.vz,w,h)}cam.position.copy(vC);cam.lookAt(vL);cam.updateMatrixWorld()}
+  if(net){vC.copy(aC);vL.copy(aL)}else{vC.lerp(aC,k);vL.lerp(aL,Math.min(1,k*1.5))}vC.y=Math.max(vC.y,M.haut(vC.x,vC.z)+.6,.5);{const w=el.clientWidth,h=el.clientHeight,vz=J.e=="vise"||J.e=="charge"?(J.putt?.08:h<560?.14:.21):0;J.vz=net?vz:lerp(J.vz||0,vz,k);cam.setViewOffset(w,h,0,h*J.vz,w,h)}cam.position.copy(vC);cam.lookAt(vL);cam.updateMatrixWorld()}
 
  function avance(dt){J.t+=dt;J.tv+=dt;vie(J.tv,dt);eclats(dt);if(J.apT!=null&&J.ap){J.apT-=dt;if(J.apT<=0){const f=J.ap;J.ap=null;f()}}
   const e=J.e;if(e!="menu")son.ambiance(dt,M.plan.mer);
