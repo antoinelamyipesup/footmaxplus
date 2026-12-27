@@ -428,6 +428,12 @@ details.trd p{margin:8px 0 2px;font-size:15px;background:var(--card);border-radi
 
 /* nouveautés 20/12 */
 .ptot{background:var(--pitch);color:#fff;border-radius:12px;padding:10px 14px;margin:0 0 12px;font-weight:700}.ptot b{font-size:22px;color:#ffd400}
+.clt{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px;margin:0 0 16px}.clt h4{margin:0 0 8px;font-size:19px}
+.clr{display:flex;align-items:center;gap:10px;padding:9px 8px;font-size:17px;min-height:44px}.clr+.clr{border-top:1px solid var(--line)}.clr.me{border-radius:12px;background:#ffd400;color:#0b3d26;border-color:transparent}
+.clr .rg{width:30px;text-align:center;font-weight:800;flex:none}.clr .nm{flex:1;min-width:0;font-weight:700;overflow-wrap:anywhere}.clr .pt{font-weight:800;white-space:nowrap}
+.clx{font:inherit;border:0;background:none;color:var(--soft);min-width:44px;min-height:44px;margin:-9px -8px -9px 0;cursor:pointer}
+.clb{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.clb button{font:inherit;font-size:16px;font-weight:800;min-height:46px;padding:10px 14px;border-radius:12px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);flex:1 1 auto}.clb button.go{background:var(--pitch);color:#fff;border-color:transparent}
+.cladd{display:flex;gap:8px;margin:12px 0 0}.cladd input{font:inherit;font-size:16px;flex:1;min-width:0;min-height:46px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.cladd button{font:inherit;font-weight:800;min-height:46px;padding:8px 14px;border:0;border-radius:12px;background:var(--pitch);color:#fff;cursor:pointer}
 .prow{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}.prow small{color:var(--soft);display:block;margin-bottom:6px}
 .pteams{display:grid;grid-template-columns:1fr auto auto 1fr;gap:6px;align-items:center;font-weight:700;font-size:15px}.pteams>span:last-child{text-align:right}.pteams svg{width:22px;height:22px;vertical-align:middle}
 .pst{display:flex;flex-direction:column;align-items:center;gap:2px}.pst b{font-family:"Barlow Condensed",sans-serif;font-size:26px;line-height:1}.pst button{min-height:34px;width:40px;padding:0;background:var(--pitch2);color:var(--ink);border:1px solid var(--line);font-size:20px;line-height:1}
@@ -996,6 +1002,8 @@ const SUBS={compet:[["Classements","classements"],["Coupe de France","cdf"],["Bu
  clubs:[["Clubs","equipes"],["Joueurs","joueurs"],["Équipe de France","club-FRA"],["Stades","equipes/stades"]],
  actu:[["Infos","resumes"],["Mercato","resumes/mercato"],["Résumés","resumes/resumes"],["Vidéos","resumes/videos"]]};
 function route(){
+ /* lien d'un copain : on l'ajoute au classement des pronos, puis on ouvre la page du jeu */
+ if(location.hash.startsWith("#ami/")){clMsg=clAdd(location.hash);history.replaceState(null,"",location.pathname+location.search+"#jeux/pro")}
  const full=location.hash.slice(1),[h0,sub=""]=full.split("/"),h=h0=="accueil"?"boutique":h0,
   v=["joueurs","panier","resumes","classements","equipes","premium","jeux","don","cdf","plus"].includes(h)?h:h.startsWith("club-")||h.startsWith("t-")?"club":"boutique";
  if(h=="resumes")loadX($("#vids"));if(h.startsWith("club-"))renderClub(h.slice(5));else if(h.startsWith("t-"))renderTeam(h.slice(2));
@@ -1922,13 +1930,53 @@ function proMatches(){return NEXT.map(x=>({h:x[0],a:x[1],lab:x[2],k:x[0]+"|"+x[1
 function proResult(h,a){const n=NEXT.find(x=>x[0]==h&&x[1]==a&&x[3]);if(n)return n[3];const s=SEA.l1.find(x=>x[2]==h&&x[3]==a&&x[4]);return s?s[4]:null}
 function proPts(g,r){if(!g||!r)return null;const[a,b]=r.split("-").map(Number);if(g[0]==a&&g[1]==b)return 3;return Math.sign(g[0]-g[1])==Math.sign(a-b)?1:0}
 function proTotal(){const P=LSJ("fmpro",{});let t=0;for(const k in P){const[h,a]=k.split("|"),p=proPts(P[k],proResult(h,a));if(p)t+=p}return t}
+/* Classement entre copains, sans serveur : le lien « #ami/… » contient le surnom, les points déjà gagnés et les
+   scores devinés des matchs à venir ; chaque téléphone recalcule donc les points tout seul après les matchs.
+   Les surnoms sont tirés au sort dans des listes (jamais de texte libre) : pas de vrai prénom ni de gros mot possible. */
+const CLA=["🦁","🐯","🦊","🐺","🦅","🐻","🐼","🐸","🦈","🐲"],CLN=["Lion","Tigre","Renard","Loup","Aigle","Ours","Panda","Crocodile","Requin","Dragon"],
+ CLJ=["rapide","malin","magique","de feu","en or","turbo","géant","masqué","volant","champion","rusé","fantastique"];
+let clAll=false,clMsg="",clDel="";
+const clRnd=n=>Math.floor(Math.random()*n);
+function clNew(id){return{id:id||Array.from({length:8},()=>"abcdefghijklmnopqrstuvwxyz0123456789"[clRnd(36)]).join(""),n:[clRnd(CLN.length),clRnd(CLJ.length),1+clRnd(99)]}}
+function clMe(){let m=LSJ("fmjoueur",null);if(!m||!m.id||!m.n){m=clNew();LSS("fmjoueur",m)}return m}
+const clName=n=>CLA[n[0]]+" "+CLN[n[0]]+" "+CLJ[n[1]]+" "+n[2];
+function clLink(){const P=LSJ("fmpro",{}),m=clMe(),wait=[];let base=0;
+ for(const k in P){const[h,a]=k.split("|"),r=proResult(h,a);if(r)base+=proPts(P[k],r);else wait.push(h+"-"+a+"-"+P[k][0]+P[k][1])}
+ return SHU+"#ami/"+[m.id,m.n.join("-"),base,wait.join(".")].join("/")}
+/* Lit un lien reçu. Tout est vérifié : rien d'autre que des nombres et des codes de clubs connus n'est gardé. */
+function clRead(t){const x=String(t).match(/#ami\/([a-z0-9]{8})\/(\d{1,2})-(\d{1,2})-(\d{1,2})\/(\d{1,4})\/([A-Z0-9.-]*)/);if(!x)return null;
+ const n=[+x[2],+x[3],+x[4]];if(!CLN[n[0]]||!CLJ[n[1]])return null;const p={};
+ x[6].split(".").slice(0,60).forEach(q=>{const y=q.match(/^([A-Z0-9]+)-([A-Z0-9]+)-(\d)(\d)$/);if(y&&SEA.l1.some(z=>z[2]==y[1]&&z[3]==y[2])||y&&NEXT.some(z=>z[0]==y[1]&&z[1]==y[2]))p[y[1]+"|"+y[2]]=[+y[3],+y[4]]});
+ return{id:x[1],n,b:+x[5],p}}
+function clAdd(t){const c=clRead(t);if(!c)return"❌ Ce n'est pas un lien de copain. Copie tout le lien qu'il t'a envoyé.";
+ if(c.id==clMe().id)return"😄 C'est ton propre lien ! Envoie-le à un copain.";
+ const L=LSJ("fmamis",[]),i=L.findIndex(x=>x.id==c.id);if(i<0&&L.length>=50)return"Tu as déjà 50 copains, retires-en un d'abord.";
+ if(i<0)L.push(c);else L[i]=c;LSS("fmamis",L);return i<0?`✅ ${clName(c.n)} est dans ton classement !`:`✅ ${clName(c.n)} est à jour !`}
+function clHTML(){const m=clMe(),pts=c=>{let t=c.b;for(const k in c.p){const[h,a]=k.split("|");t+=proPts(c.p[k],proResult(h,a))||0}return t};
+ const T=[{id:m.id,n:m.n,me:1,t:proTotal()},...LSJ("fmamis",[]).map(c=>({id:c.id,n:c.n,t:pts(c)}))].sort((a,b)=>b.t-a.t||(b.me||0)-(a.me||0));
+ T.forEach((x,i)=>x.r=i&&T[i-1].t==x.t?T[i-1].r:i+1);
+ const S=clAll?T:T.filter((x,i)=>i<5||x.me);
+ return `<div class="clt" id="clt"><h4>🏆 Classement des copains</h4>${S.map(x=>`<div class="clr${x.me?" me":""}"><span class="rg">${T.length>1&&x.t>0?["🥇","🥈","🥉"][x.r-1]||x.r:x.r}</span><span class="nm">${clName(x.n)}${x.me?" (toi)":""}</span><span class="pt">${x.t} pt${x.t>1?"s":""}</span>${x.me||!clAll?"":`<button class="clx" type="button" data-cl="del" data-id="${x.id}" aria-label="Retirer ${clName(x.n)}">${clDel==x.id?"Retirer ?":"✕"}</button>`}</div>`).join("")}
+ ${T.length>1?"":`<p class="note">Tu es tout seul pour l'instant. Envoie ton lien à tes copains, et demande-leur le leur !</p>`}
+ <div class="clb"><button class="go" type="button" data-cl="send">📤 Envoyer mes pronos</button><button type="button" data-cl="name">🎲 Changer de surnom</button>${T.length>1?`<button type="button" data-cl="all">${clAll?"Réduire":"Voir tout ("+T.length+")"}</button>`:""}</div>
+ <div class="cladd"><input id="clin" type="text" autocomplete="off" placeholder="Colle le lien d'un copain" aria-label="Lien d'un copain"><button type="button" data-cl="add">Ajouter</button></div>
+ <p class="note" role="status" id="clmsg">${clMsg||"Après avoir changé tes scores, renvoie ton lien. Les points se comptent tout seuls après les matchs."}</p></div>`}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-cl]");if(!b)return;const a=b.dataset.cl;clMsg="";if(a!="del")clDel="";
+ if(a=="all")clAll=!clAll;
+ if(a=="name")LSS("fmjoueur",clNew(clMe().id));
+ if(a=="add")clMsg=clAdd($("#clin").value);
+ if(a=="del"){if(clDel!=b.dataset.id)clDel=b.dataset.id;else{LSS("fmamis",LSJ("fmamis",[]).filter(x=>x.id!=clDel));clDel=""}}
+ if(a=="send"){const u=clLink();if(navigator.share){try{await navigator.share({title:"Foot Max +",text:"Voici mes pronos Foot Max + ! Ouvre le lien pour m'ajouter à ton classement.",url:u})}catch(err){}return}
+  try{await navigator.clipboard.writeText(u);clMsg="✅ Lien copié ! Colle-le dans un message à un copain."}catch(err){clMsg="Copie ce lien : "+u}}
+ renderPro()});
 function renderPro(){const el=$("#jpro"),P=LSJ("fmpro",{}),M=proMatches();
  el.innerHTML=`<div class="more" style="margin-top:0"><h3>🔮 Devine les scores</h3><p style="margin:0 0 10px">Choisis le score de chaque match de la prochaine journée de Ligue 1. Score exact = <b>3 points</b>, bon vainqueur ou nul = <b>1 point</b>. C'est juste pour jouer : pas d'argent, pas de pari.</p>
  <div class="ptot">Tes points : <b>${proTotal()}</b></div>
+ ${clHTML()}
  ${M.map(m=>{const g=P[m.k]||[0,0],r=proResult(m.h,m.a),p=proPts(P[m.k],r);return `<div class="prow"><small>${esc(m.lab)}${r?` · score final ${r} · ${p==3?"🎯 +3":p==1?"👍 +1":"0 point"}`:""}</small><div class="pteams"><span>${crest(NC(m.h))} ${esc(NC(m.h))}</span>
  <span class="pst">${r?`<b>${g[0]}</b>`:`<button data-pk="${m.k}" data-i="0" data-d="-1" aria-label="Un but de moins">−</button><b>${g[0]}</b><button data-pk="${m.k}" data-i="0" data-d="1" aria-label="Un but de plus">+</button>`}</span>
  <span class="pst">${r?`<b>${g[1]}</b>`:`<button data-pk="${m.k}" data-i="1" data-d="-1" aria-label="Un but de moins">−</button><b>${g[1]}</b><button data-pk="${m.k}" data-i="1" data-d="1" aria-label="Un but de plus">+</button>`}</span><span>${esc(NC(m.a))} ${crest(NC(m.a))}</span></div></div>`}).join("")}
- <p class="note">Tes scores sont enregistrés sur ton téléphone. Les points arrivent quand le vrai score est ajouté dans l'appli, après le match.</p></div>`}
+ <p class="note">Tes scores sont enregistrés sur ton téléphone, et partagés seulement si tu envoies ton lien. Les points arrivent quand le vrai score est ajouté dans l'appli, après le match.</p></div>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pk]");if(!b)return;const P=LSJ("fmpro",{}),g=P[b.dataset.pk]||[0,0];g[+b.dataset.i]=Math.max(0,Math.min(9,g[+b.dataset.i]+ +b.dataset.d));P[b.dataset.pk]=g;LSS("fmpro",P);renderPro();badgeCheck()});
 
 /* ---------- 🕵️ Joueur mystère ---------- */
@@ -2427,7 +2475,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 </script>
 <script>
 /* Mise à jour automatique (appli sur l'écran d'accueil) */
-var APPV="2026-12-27.5";
+var APPV="2026-12-27.6";
 /* les boutons ronds (thème, son) se poussent quand on fait défiler, puis reviennent */
 (()=>{let t=0,y=scrollY;addEventListener("scroll",()=>{if(Math.abs(scrollY-y)<8)return;y=scrollY;document.body.classList.add("fabh");clearTimeout(t);t=setTimeout(()=>document.body.classList.remove("fabh"),800)},{passive:true})})();
 (function(){let busy=false,last=0;async function chk(){const now=Date.now();if(busy||now-last<30000||!/^https?:/.test(location.protocol))return;busy=true;last=now;
