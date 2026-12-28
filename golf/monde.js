@@ -267,4 +267,4 @@ export function construire(ren,trou,th,opt={}){
  M.jeter=()=>{sc.traverse(o=>{if(o.geometry)o.geometry.dispose();const m=o.material;if(m){for(const k in m)if(m[k]&&m[k].isTexture)m[k].dispose();if(m.uniforms)for(const k in m.uniforms){const u=m.uniforms[k].value;if(u&&u.isTexture)u.dispose()}m.dispose()}if(o.isInstancedMesh)o.dispose();if(o.shadow&&o.shadow.map)o.shadow.map.dispose()});texZ.dispose();if(M.eau)M.eau.rt.dispose()};
  return M}
 /* aussi utilisés par le jeu de karts (dossier kart/) */
-export{ciel,monts,espece,plante,imgFeuilles,imgSapin,tex,toile,geo};
+export{ciel,monts,espece,plante,brins,imgFeuilles,imgSapin,tex,toile,geo};
