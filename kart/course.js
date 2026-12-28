@@ -1,5 +1,5 @@
 /* Foot Kart : les règles de la course (conduite, adversaires, bonus). Aucun dessin ici : on peut donc la tester sans écran. */
-import{piste,MARGE}from"./piste.js?v=5";
+import{piste,MARGE,ELAN}from"./piste.js?v=6";
 const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,TAU=Math.PI*2,ang=a=>Math.atan2(Math.sin(a),Math.cos(a));
 /* ---- réglages ---- */
 export const VMAX=40,PES=30,TOURS=3,NB=8;
@@ -21,7 +21,7 @@ export function course(C,{niveau=1,joueur=0,rnd=Math.random,tours=TOURS}={}){
  const P=piste(C),L=P.L,hw=C.larg,bord=hw+MARGE,N=NIVEAUX[niveau],R={P,C,t:-3.6,tours,ev:[],karts:[],balles:[],cadeaux:[],pieces:[],mobiles:[],ordre:[],fini:0,niveau},ev=(...a)=>R.ev.push(a),o={};
  for(const f of C.cadeaux)for(const d of[-.7,-.24,.24,.7])R.cadeaux.push({s:f*L,d:P.frac(f*L,d),t:0});
  for(const[f,d,n]of C.pieces)for(let i=0;i<n;i++)R.pieces.push({s:f*L+i*4,d:P.frac(f*L+i*4,d),t:0});
- for(const q of[...R.cadeaux,...R.pieces])P.pos(q.s,q.d,q);
+ for(const q of[...R.cadeaux,...R.pieces])P.pos(q.s,q.d,q);for(const q of R.pieces){const v=P.trou(q.s);if(v){q.y=P.vol(v,q.s)-.5;q.vol=1}}
  R.turbos=C.turbos.map(([f,d])=>({s:f*L+3,d:P.frac(f*L+3,P.fourche(f*L)?d*.78:d*.65)}));
  R.mobiles=C.mobiles.map(([f,v],i)=>({s:f*L,v,ph:i*1.7,d:0,vd:0}));
  /* la grille de départ : le joueur part au milieu du peloton */
@@ -94,11 +94,15 @@ export function course(C,{niveau=1,joueur=0,rnd=Math.random,tours=TOURS}={}){
    const dd=ad<lin,cd=k.d<0?-1:1,sg=dd?-cd:Math.sign(o.d),i=o.i,de=o.d-(dd?cd*lin:sg*lim);k.x+=P.tz[i]*de;k.z-=P.tx[i]*de;const t=P.cap(i,k.d),e=ang(k.ma-t),dehors=-e*sg;if(dehors>0&&Math.abs(e)<1.9){if(k.mur<=0){ev("mur",k,Math.sin(Math.min(1.57,dehors))*k.v);k.v*=1-.45*Math.sin(Math.min(1.57,dehors))}k.mur=.35;k.ma=t+e*.15;k.a+=ang(t-k.a)*Math.min(1,dt*9+.12)}P.lieu(k.x,k.z,i,o)}
   const s0=k.s;k.idx=o.i;k.s=o.s;k.d=o.d;k.prog+=P.ecart(o.s,s0);
   /* hauteur : on suit la route, ou on s'envole */
-  const h=P.sol(k.s,k.d);if(k.air){k.vy-=PES*dt;k.y+=k.vy*dt;k.air+=dt;if(k.y<=h){if(k.air>.25)ev("pose",k,k.air);k.y=h;k.vy=0;if(k.fig&&k.air>.3){k.boost=Math.max(k.boost,.9);ev("turbo",k,1)}k.air=0;k.fig=0}}
-  else{const vy=(h-k.y)/dt;if(vy<k.vy-PES*dt-.5&&k.vy>3){k.air=dt;k.vy=Math.min(k.vy,12.5);k.y+=k.vy*dt;ev("saut",k)}else{k.vy=Math.abs(h-k.y)>.45?0:clamp(vy,-14,14);k.y=h}}
+  /* au-dessus d'un ravin : le kart suit la grande courbe du saut, il arrive toujours de l'autre côté */
+  const rv=k.vol||P.trou(k.s);if(rv){if(!k.vol){k.vol=rv;k.air=k.air||dt;ev("envol",k,rv)}const u=P.ecart(k.s,rv.s0)/rv.port;
+   if(u>=1||u<-.03){k.vol=null;k.y=P.sol(k.s,k.d);k.vy=0;ev("pose",k,k.air);if(k.fig){k.boost=Math.max(k.boost,1.2);ev("turbo",k,1)}k.air=0;k.fig=0}
+   else{const y=P.vol(rv,k.s);k.vy=(y-k.y)/dt;k.y=y;k.air+=dt;k.v=Math.max(k.v,ELAN.v)}}
+  else{const h=P.sol(k.s,k.d);if(k.air){k.vy-=PES*dt;k.y+=k.vy*dt;k.air+=dt;if(k.y<=h){if(k.air>.25)ev("pose",k,k.air);k.y=h;k.vy=0;if(k.fig&&k.air>.3){k.boost=Math.max(k.boost,.9);ev("turbo",k,1)}k.air=0;k.fig=0}}
+  else{const vy=(h-k.y)/dt;if(vy<k.vy-PES*dt-.5&&k.vy>3){k.air=dt;k.vy=Math.min(k.vy,12.5);k.y+=k.vy*dt;ev("saut",k)}else{k.vy=Math.abs(h-k.y)>.45?0:clamp(vy,-14,14);k.y=h}}}
   /* pièces, pochettes, turbos au sol, obstacles */
-  const bas=k.y-P.haut(k.s,k.d)<1.9;if(bas&&!k.fin){for(const q of R.pieces)if(q.t<=0&&Math.abs(q.d-k.d)<1.35&&Math.abs(P.ecart(q.s,k.s))<1.3){q.t=7;k.pieces++;k.total=(k.total||0)+1;ev("piece",k,q)}
-   for(const q of R.cadeaux)if(q.t<=0&&Math.abs(q.d-k.d)<1.5&&Math.abs(P.ecart(q.s,k.s))<1.4){q.t=3.5;ev("cadeau",k,q);if(!k.objet&&k.tirage<=0)k.tirage=k.humain?1.1:.8}}
+  const bas=k.y-P.haut(k.s,k.d)<1.9;if(!k.fin){for(const q of R.pieces)if(q.t<=0&&(q.vol?!!k.vol:bas)&&Math.abs(q.d-k.d)<1.35&&Math.abs(P.ecart(q.s,k.s))<1.3){q.t=7;k.pieces++;k.total=(k.total||0)+1;ev("piece",k,q)}
+   if(bas)for(const q of R.cadeaux)if(q.t<=0&&Math.abs(q.d-k.d)<1.5&&Math.abs(P.ecart(q.s,k.s))<1.4){q.t=3.5;ev("cadeau",k,q);if(!k.objet&&k.tirage<=0)k.tirage=k.humain?1.1:.8}}
   if(!k.air){for(const q of R.turbos)if(Math.abs(q.d-k.d)<2.5&&Math.abs(P.ecart(q.s,k.s))<3.2){if(k.boost<.5)ev("turbo",k,0);k.boost=Math.max(k.boost,DUREE.sol)}}
   if(k.y-P.haut(k.s,k.d)<2.2)for(const m of R.mobiles)if(Math.abs(m.d-k.d)<2.1&&Math.abs(P.ecart(m.s,k.s))<2)toucher(k,null,"mobile");
   /* les tours */
