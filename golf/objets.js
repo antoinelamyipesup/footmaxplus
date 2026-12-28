@@ -1,0 +1,52 @@
+/* Foot golf : le trou, le drapeau et les petits objets du parcours (boules de départ, panneau, banc, râteaux, piquets de distance).
+   Ils sont posés hors du passage du ballon et ne changent rien à la physique. */
+import * as T from "./three.min.js";
+const TAU=Math.PI*2;
+
+/* o : outils de monde.js {fuse, mat, tex, toile, TEMPS} ; rend le drapeau, que le jeu agrandit de loin */
+export function objets(M,trou,sc,sol,num,o){
+ const{fuse,mat,tex,toile,TEMPS}=o,[gx,gd]=trou.green,P=M.plan,V=(x,y,z)=>new T.Vector3(x,y,z),mCoul=new T.MeshStandardMaterial({vertexColors:true,roughness:.7}),ajoute=(m,x,z,a=0,dy=0)=>{m.position.set(x,M.haut(x,z)+dy,z);m.rotation.y=a;m.castShadow=m.receiveShadow=true;sc.add(m);return m};
+ const bois=tex(toile(256,64,x=>{x.fillStyle="#d8d0c4";x.fillRect(0,0,256,64);for(let i=0;i<70;i++){const y=Math.random()*64,v=Math.random();x.strokeStyle=v<.6?`rgba(70,45,25,${.12+v*.3})`:"rgba(255,245,225,.25)";x.lineWidth=.6+Math.random()*1.6;x.beginPath();x.moveTo(0,y);x.bezierCurveTo(80,y+Math.random()*7-3.5,170,y+Math.random()*7-3.5,256,y);x.stroke()}}),1),mBois=new T.MeshStandardMaterial({vertexColors:true,map:bois,roughness:.78});
+
+ /* le trou : on voit vraiment dedans (gobelet blanc, terre, fond), calculé par le dessin sans creuser le terrain */
+ const cu=new T.Group(),R=M.rayon;cu.position.copy(M.coupe);{const p=M.pente(gx,-gd,{});cu.quaternion.setFromUnitVectors(V(0,1,0),V(-p.x,1,-p.z).normalize())}
+ const mt=new T.ShaderMaterial({uniforms:{so:{value:sol.clone().applyQuaternion(cu.quaternion.clone().invert())},R:{value:R}},vertexShader:"varying vec3 p,v;void main(){p=position;v=position-(inverse(modelMatrix)*vec4(cameraPosition,1.)).xyz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+  fragmentShader:`varying vec3 p,v;uniform vec3 so;uniform float R;
+  float h(vec2 q){return fract(sin(dot(floor(q),vec2(12.99,78.23)))*43758.5);}
+  void main(){vec3 d=normalize(v);float r=length(p.xz);if(r>R)discard;float a=dot(d.xz,d.xz)+1e-6,b=dot(p.xz,d.xz),t=(-b+sqrt(max(0.,b*b-a*(r*r-R*R))))/a,D=.44,tf=D/max(-d.y,1e-4);vec3 q=p+d*min(t,tf);vec3 c;float y=-q.y,an=atan(q.z,q.x);
+   vec2 n=-normalize(q.xz+1e-6);
+   /* là où le soleil entre dans le trou */
+   float bs=dot(q.xz,so.xz),as=dot(so.xz,so.xz)+1e-6,ts=(-bs+sqrt(max(0.,bs*bs-as*(dot(q.xz,q.xz)-R*R*.998))))/as,ombre=smoothstep(-.012,.012,ts*so.y-y);
+   if(t<tf){float gr=h(vec2(an*60.,y*260.));if(y<.055)c=mix(vec3(.23,.29,.09),vec3(.20,.12,.06),smoothstep(.008,.022,y+gr*.01))*(.7+.5*gr);else{c=vec3(.86,.87,.85)*(1.-.18*smoothstep(.0,.006,.006-abs(y-.062)));c*=.92+.08*step(.5,fract(y*18.));}c*=.20+.42*exp(-y*4.2)+1.25*ombre*max(0.,dot(n,so.xz));}
+   else{float f=length(q.xz)/R;c=vec3(.62,.63,.60)*(.16+.10*(1.-f*f)+.7*ombre*so.y);for(int i=0;i<5;i++){float w=float(i)*1.2566;c*=mix(.25,1.,smoothstep(.028,.034,length(q.xz-.6*R*vec2(cos(w),sin(w)))));}}
+   /* la hampe continue jusqu'au fond */
+   float ap=dot(d.xz,d.xz)+1e-6,bp=dot(p.xz,d.xz),di=bp*bp-ap*(r*r-.000484);if(di>0.){float tp=(-bp-sqrt(di))/ap;if(tp>0.&&tp<min(t,tf)){vec3 k=p+d*tp;c=vec3(.88)*(.22+.5*exp(k.y*4.2)+.4*max(0.,dot(normalize(k.xz),so.xz))*step(-k.y,.1));}}
+   gl_FragColor=vec4(c,1.);
+   #include <tonemapping_fragment>
+   #include <colorspace_fragment>
+  }`});
+ const fo=new T.Mesh(new T.CircleGeometry(R,56).rotateX(-Math.PI/2),mt);fo.position.y=.012;fo.renderOrder=1;
+ /* lèvre du gazon coupé, puis le liseré peint en blanc à l'intérieur */
+ const li=new T.Mesh(new T.RingGeometry(R-.004,R+.012,64).rotateX(-Math.PI/2),new T.MeshLambertMaterial({color:"#f4f5ef"}));li.position.y=.014;const le=new T.Mesh(new T.RingGeometry(R+.010,R+.05,64,1).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:"#2f4a17",transparent:true,opacity:.34,depthWrite:false}));le.position.y=.013;cu.add(fo,le,li);sc.add(cu);
+
+ /* drapeau : tissu cousu qui ondule, éclairé pli par pli */
+ const dr=new T.Group();dr.position.copy(M.coupe);const ha=new T.Mesh(fuse([[new T.CylinderGeometry(.017,.021,2.5,16),"#f3f4f2",mat(0,1.25,0)],...[.62,1.25,1.88].map(y=>[new T.CylinderGeometry(.0205,.0215,.26,16),"#d3242d",mat(0,y,0)]),[new T.CylinderGeometry(.026,.026,.03,16),"#c9ccd0",mat(0,2.47,0)],[new T.SphereGeometry(.034,18,14),"#ffd400",mat(0,2.52,0)],...[1.92,2.44].map(y=>[new T.TorusGeometry(.024,.005,8,18),"#d9dde0",mat(0,y,0,1,1,1,Math.PI/2)])]),new T.MeshStandardMaterial({vertexColors:true,roughness:.35}));ha.castShadow=true;
+ const gD=new T.PlaneGeometry(.95,.6,30,10);gD.translate(.495,2.18,0);const mD=new T.MeshLambertMaterial({side:T.DoubleSide,map:tex(toile(512,320,x=>{x.fillStyle="#0b6b3f";x.fillRect(0,0,512,320);x.globalAlpha=.10;for(let i=0;i<512;i+=3){x.fillStyle=i%2?"#fff":"#000";x.fillRect(i,0,1,320)}for(let i=0;i<320;i+=3){x.fillStyle=i%2?"#fff":"#000";x.fillRect(0,i,512,1)}x.globalAlpha=1;x.fillStyle="#ffd400";x.fillRect(0,266,512,54);x.fillStyle="#f2f3ee";x.fillRect(0,0,22,320);x.strokeStyle="#ffffff88";x.lineWidth=2;x.setLineDash([8,6]);x.strokeRect(30,9,472,302);x.font="900 190px 'Barlow Condensed','Arial Narrow',Arial,sans-serif";x.textAlign="center";x.fillStyle="#fff";x.fillText(String(num||1),262,214)}))});
+ mD.onBeforeCompile=s=>{s.uniforms.uT=TEMPS;s.vertexShader="uniform float uT;\n"+s.vertexShader.replace("#include <beginnormal_vertex>","float fx=position.x,p1=fx*7.5-uT*5.2+position.y*1.6,p2=fx*15.-uT*8.3-position.y*3.;vec3 objectNormal=normalize(vec3(-(.075*sin(p1)+.56*fx*cos(p1)+.018*sin(p2)+.27*fx*cos(p2)),-(.12*fx*cos(p1)-.054*fx*cos(p2)),1.));").replace("#include <begin_vertex>","vec3 transformed=position;transformed.z+=.075*fx*sin(p1)+.018*fx*sin(p2);transformed.y+=sin(fx*4.-uT*4.)*.03*fx-.06*fx*fx;")};
+ const fl=new T.Mesh(gD,mD);fl.castShadow=true;dr.add(ha,fl);sc.add(dr);
+
+ /* départ : deux boules vernies sur leur piquet, et le panneau en bois avec le plan du trou */
+ const bo=fuse([[new T.SphereGeometry(.105,26,20),"#ffce0a",mat(0,.135,0)],[new T.CylinderGeometry(.018,.012,.1,10),"#7a5a38",mat(0,.02,0)],[new T.TorusGeometry(.1055,.006,8,36),"#0b6b3f",mat(0,.135,0,1,1,1,Math.PI/2)]]),mBo=new T.MeshStandardMaterial({vertexColors:true,roughness:.22});for(const s of[-1,1])ajoute(new T.Mesh(bo,mBo),s*1.9,-.5);
+ {const px=-3.7,pz=-1.9,g=new T.Group(),an=.62;ajoute(g,px,pz,an);const pi=new T.Mesh(fuse([[new T.BoxGeometry(.09,1.35,.09),"#8a6238",mat(-.42,.62,0)],[new T.BoxGeometry(.09,1.35,.09),"#8a6238",mat(.42,.62,0)],[new T.BoxGeometry(1.06,.76,.045),"#9c7142",mat(0,1.02,.05)],[new T.BoxGeometry(1.2,.06,.2),"#6f4d2b",mat(0,1.44,.05,1,1,1,.25)]]),mBois);pi.castShadow=pi.receiveShadow=true;
+  const im=tex(toile(512,360,x=>{x.fillStyle="#0b4a2e";x.fillRect(0,0,512,360);x.strokeStyle="#ffd400";x.lineWidth=5;x.strokeRect(10,10,492,340);x.fillStyle="#fff";x.font="800 58px 'Barlow Condensed','Arial Narrow',Arial,sans-serif";x.fillText("Trou "+(num||1),32,78);x.font="800 40px 'Barlow Condensed','Arial Narrow',Arial,sans-serif";x.fillStyle="#ffd400";x.fillText("Par "+trou.par,32,132);x.fillText(Math.round(Math.hypot(gx,gd))+" m",32,180);
+   let a=1e9,b=-1e9,c=0;for(const[u,d]of trou.ch.concat([[gx,gd]])){a=Math.min(a,u);b=Math.max(b,u);c=Math.max(c,d)}const k=Math.min(180/(b-a+30),290/(c+22)),X=u=>350+(u-(a+b)/2)*k,Y=d=>330-(d+6)*k;x.save();x.beginPath();x.rect(212,18,282,324);x.clip();x.fillStyle="#1d6b3c";x.fillRect(212,18,282,324);x.fillStyle="#4f9cc4";for(const[u,d,r]of trou.eau.concat(trou.mer||[])){x.beginPath();x.arc(X(u),Y(d),r*k,0,TAU);x.fill()}x.strokeStyle="#79b84a";x.lineWidth=trou.w*2*k;x.lineCap=x.lineJoin="round";x.beginPath();trou.ch.forEach(([u,d],i)=>i?x.lineTo(X(u),Y(d)):x.moveTo(X(u),Y(d)));x.stroke();x.fillStyle="#b6e27a";x.beginPath();x.ellipse(X(gx),Y(gd),trou.green[2]*k,trou.green[3]*k,0,0,TAU);x.fill();x.fillStyle="#eddcae";for(const[u,d,r,q,n]of trou.bk){x.beginPath();x.ellipse(X(u),Y(d),r*k,q*k,-n,0,TAU);x.fill()}x.strokeStyle="#fff";x.lineWidth=3;x.beginPath();x.moveTo(X(gx),Y(gd));x.lineTo(X(gx),Y(gd)-24);x.stroke();x.fillStyle="#e0262f";x.beginPath();x.moveTo(X(gx),Y(gd)-26);x.lineTo(X(gx)+17,Y(gd)-19);x.lineTo(X(gx),Y(gd)-12);x.fill();x.restore()}));
+  const f=new T.Mesh(new T.PlaneGeometry(.96,.675),new T.MeshStandardMaterial({map:im,roughness:.5}));f.position.set(0,1.02,.075);f.receiveShadow=true;g.add(pi,f)}
+ /* un banc, tourné vers le départ */
+ {const L=[];for(const z of[-.13,0,.13])L.push([new T.BoxGeometry(1.5,.035,.11),"#a87845",mat(0,.45,z)]);for(const y of[.62,.77,.92])L.push([new T.BoxGeometry(1.5,.11,.032),"#a87845",mat(0,y,-.22-(y-.62)*.22,1,1,1,-.2)]);const fe="#2b3330";for(const x of[-.6,.6])L.push([new T.BoxGeometry(.05,.45,.05),fe,mat(x,.22,.14)],[new T.BoxGeometry(.05,.98,.05),fe,mat(x,.47,-.235,1,1,1,-.16)],[new T.BoxGeometry(.05,.04,.4),fe,mat(x,.415,-.04)],[new T.BoxGeometry(.06,.03,.38),fe,mat(x,.66,-.03)],[new T.BoxGeometry(.04,.24,.04),fe,mat(x,.54,.13)]);if(M.haut(4.9,-1.6)>.4)ajoute(new T.Mesh(fuse(L),mBois),4.9,-1.6,-1.15)}
+ /* un râteau couché au bord de chaque bunker, du côté opposé au green */
+ const ra=fuse([[new T.CylinderGeometry(.014,.016,1.7,8),"#c79a5c",mat(0,.05,0,1,1,1,Math.PI/2)],[new T.BoxGeometry(.56,.035,.045),"#33403a",mat(0,.055,.86)],...Array.from({length:11},(_,i)=>[new T.CylinderGeometry(.006,.003,.075,5),"#33403a",mat(-.25+i*.05,.012,.875)])]);
+ for(const[bx,bd,rx,rd]of trou.bk){let a=Math.atan2(bx-gx,bd-gd);for(let l=Math.min(rx,rd);l<Math.max(rx,rd)*1.7;l+=.12){const x=bx+Math.sin(a)*l,d=bd+Math.cos(a)*l;if(P.sB(x,d)>.45){if(M.haut(x,-d)>.3&&P.sG(x,d)>1.5){const m=ajoute(new T.Mesh(ra,mCoul),x,-d,a+1.2),p=M.pente(x,-d,{});m.position.y+=.03;m.rotation.order="YXZ";m.rotation.x=Math.atan(-(p.x*Math.sin(a+1.2)+p.z*Math.cos(a+1.2)))}break}}}
+ /* piquets de distance le long du fairway : 25 m bleu, 50 m blanc, 75 m jaune */
+ const L=[0];for(let i=1;i<trou.ch.length;i++)L.push(L[i-1]+Math.hypot(trou.ch[i][0]-trou.ch[i-1][0],trou.ch[i][1]-trou.ch[i-1][1]));
+ for(const[m,c]of[[25,"#2a6fd6"],[50,"#f4f4f0"],[75,"#ffd400"]]){const s=L[L.length-1]-m;if(s<12)continue;let i=1;while(i<L.length-1&&L[i]<s)i++;const[ax,ad]=trou.ch[i-1],[bx,bd]=trou.ch[i],q=(s-L[i-1])/(L[i]-L[i-1]),n=Math.hypot(bx-ax,bd-ad),ux=(bx-ax)/n,ud=(bd-ad)/n;for(const k of[-1,1]){const w=trou.w+2.3,x=ax+(bx-ax)*q+ud*w*k,d=ad+(bd-ad)*q-ux*w*k;if(M.haut(x,-d)<.45||P.sB(x,d)<.6)continue;ajoute(new T.Mesh(fuse([[new T.CylinderGeometry(.04,.045,.72,14),"#f4f4f0",mat(0,.33,0)],[new T.CylinderGeometry(.0415,.0425,.2,14),c,mat(0,.52,0)],[new T.SphereGeometry(.04,14,8,0,TAU,0,Math.PI/2),c,mat(0,.69,0)]]),mCoul),x,-d)}}
+ return dr}
