@@ -2540,11 +2540,11 @@ function renderMoto(){const el=$("#jmoto");if(!$("#mcv")){el.innerHTML=`<div cla
  mDraw();mOver()}
 
 /* ---------- ⛳ Foot golf ---------- */
-/* Le jeu en 3D est rangé dans le dossier golf/ (trous.js = parcours, monde.js = décor, betes.js = animaux et joueur, golf.js = jeu). Il n'est chargé que quand on appuie sur Jouer.
+/* Le jeu en 3D est rangé dans le dossier golf/ (trous.js = parcours, monde.js = décor, objets.js = trou, drapeau et objets, betes.js = animaux et ballon, joueur.js = joueur, golf.js = jeu). Il n'est chargé que quand on appuie sur Jouer.
    Sauvegarde fmgolf : r = record par parcours (score par rapport au par), n = parcours finis, bi = trous sous le par, t1 = trous en un, vu = parties lancées, v2 = parties depuis le tir au doigt, mu = musique, lent = 2 si décor allégé. */
 let gJeu=null,gLoad=false;const gSv=()=>LSJ("fmgolf",{}),gPar=n=>n==0?"Par":n>0?"+"+n:"−"+-n,GNM=[["lac","🦆","Le Lac des Canards"],["foret","🍁","La Forêt d'Automne"],["cote","🌅","La Côte au Soleil couchant"]];
 async function gGo(){if(gLoad||gJeu)return;gLoad=true;const b=$("#ggGo");if(b){b.disabled=true;b.textContent="Chargement…"}
- try{const m=await import("./golf/golf.js?v=2");if(jg!="golf"||$("#v-jeux").hidden)return;const v=gSv(),f=CLUBS.find(c=>c[0]==FAV),sh=f&&/^#[0-9a-f]{6}$/i.test(f[2])?f[2]:"#ffd400",li=jLum(sh)>.6,[co,ch]=JHR[jMe.h]||JHR[0];
+ try{const m=await import("./golf/golf.js?v=3");if(jg!="golf"||$("#v-jeux").hidden)return;const v=gSv(),f=CLUBS.find(c=>c[0]==FAV),sh=f&&/^#[0-9a-f]{6}$/i.test(f[2])?f[2]:"#ffd400",li=jLum(sh)>.6,[co,ch]=JHR[jMe.h]||JHR[0];
   gJeu=m.ouvrir({son:jSon,surSon:x=>{jSon=x;LS.set("fmjson",x?"1":"0")},vu:v.v2||0,musique:v.mu!==0,surMusique(x){const q=gSv();q.mu=x?1:0;LSS("fmgolf",q)},leger:v.lent==2,lent(){const q=gSv();q.lent=2;LSS("fmgolf",q)},records:v.r||{},joueur:{peau:JSK[jMe.sk]||JSK[1],coupe:co,cheveux:ch,num:jMe.n,maillot:sh,encre:li?"#111":"#fff",short:li?"#14234b":"#ffffff"},
    trou({coups,par,ab}){const q=gSv();if(!ab&&coups<par)q.bi=(q.bi||0)+1;if(!ab&&coups==1)q.t1=(q.t1||0)+1;LSS("fmgolf",q);badgeCheck()},
    fin({id,score,liste,pars}){const q=gSv();q.r=q.r||{};const old=q.r[id],record=old==null||score<old;if(record)q.r[id]=score;q.n=(q.n||0)+1;LSS("fmgolf",q);v.r=Object.assign(v.r||{},q.r);
