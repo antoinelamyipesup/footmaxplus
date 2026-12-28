@@ -2,11 +2,11 @@
    circuits.js = tracés, piste.js = géométrie, course.js = règles, decor.js = décor, karts.js = karts et pilotes. */
 import * as T from "../golf/three.min.js";
 import{ballon}from"../golf/betes.js";
-import{CIRCUITS,COUPES}from"./circuits.js?v=4";
-import{course,OBJETS,NIVEAUX,NB,VMAX,NITRO}from"./course.js?v=4";
-import{orchestre,TEMPO}from"./musique.js?v=4";
-import{construireCircuit,pingouin,crabe,rond}from"./decor.js?v=4";
-import{kart,PILOTES,pochette,piece,carton,reflets}from"./karts.js?v=4";
+import{CIRCUITS,COUPES}from"./circuits.js?v=5";
+import{course,OBJETS,NIVEAUX,NB,VMAX,NITRO}from"./course.js?v=5";
+import{orchestre,TEMPO}from"./musique.js?v=5";
+import{construireCircuit,pingouin,crabe,rond}from"./decor.js?v=5";
+import{kart,PILOTES,pochette,piece,carton,reflets}from"./karts.js?v=5";
 const TAU=Math.PI*2,clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,lerp=(a,b,t)=>a+(b-a)*t,ang=a=>Math.atan2(Math.sin(a),Math.cos(a)),DT=1/60;
 export const POINTS=[10,8,6,5,4,3,2,1];
 export const eme=n=>n==1?"1er":n+"e";
@@ -28,7 +28,7 @@ const CSS=`.fk{position:fixed;inset:0;z-index:50;background:#0d2c52;color:#fff;f
 .fk .dir{flex:none;width:112px;height:112px;border-radius:30px;background:#071c3a99!important;border:3px solid #ffffff73!important;font-size:52px!important;font-weight:700!important;line-height:1!important}.fk .dir.pr{background:#ffffffe6!important;color:#0d2340!important;transform:scale(.96)}
 .fk .nit{position:relative;overflow:hidden;width:112px;height:86px;border-radius:26px;background:#071c3acc!important;border:4px solid #5a7390!important;font:800 27px/1 ${BC}!important;color:#a9bdd3!important;transition:transform .12s}.fk .nit i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#5fe0ff,#1467ff)}.fk .nit span,.fk .nit small{position:relative;display:block;text-shadow:0 2px 3px #0009}.fk .nit small{font:700 17px/1 Arial,sans-serif;margin-top:5px;min-height:17px}.fk .nit.ok{border-color:#5fe0ff!important;color:#fff!important;box-shadow:0 0 18px #2fc4ff}.fk .nit.feu{transform:scale(.94);border-color:#fff!important}
 .fk .cote{display:flex;flex-direction:column;align-items:center;gap:12px}
-.fk .obj{width:86px;height:86px;border-radius:26px;background:#071c3a99!important;border:4px solid #ffd400!important;font-size:50px!important;line-height:1!important;transition:transform .12s}.fk .obj.vide{opacity:.5;border-color:#ffffff80!important}.fk .obj.pret{animation:fkp .7s infinite alternate}@keyframes fkp{to{transform:scale(1.09)}}
+.fk .obj{width:112px;height:86px;border-radius:26px;background:#071c3a99!important;border:4px solid #ffd400!important;font-size:40px!important;line-height:1!important;transition:transform .12s}.fk .obj small{display:block;font:800 16px/1 ${BC};letter-spacing:.2px;margin-top:4px;color:#fff;text-shadow:0 2px 3px #000}.fk .eff{position:absolute;right:calc(12px + env(safe-area-inset-right,0px));top:calc(140px + env(safe-area-inset-top,0px));min-width:118px;display:flex;flex-direction:column;gap:6px;pointer-events:none}.fk .eff div{position:relative;overflow:hidden;border-radius:12px;background:#071c3acc;padding:7px 8px 11px;font:800 17px/1 ${BC};white-space:nowrap}.fk .eff i{position:absolute;left:0;bottom:0;height:6px;background:#ffd400}.fk .obj.vide{opacity:.5;border-color:#ffffff80!important}.fk .obj.pret{animation:fkp .7s infinite alternate}@keyframes fkp{to{transform:scale(1.09)}}
 .fk .drift{flex:0 1 128px;min-width:0;height:112px;border-radius:30px;background:#ff8a1e!important;color:#fff!important;font:800 26px/1 ${BC}!important;box-shadow:0 6px 0 #b85a08;text-shadow:0 2px 0 #0004}.fk .drift.pr{transform:translateY(4px);box-shadow:0 2px 0 #b85a08}.fk .drift.p1{background:#2a9dff!important;box-shadow:0 6px 0 #1467b0}.fk .drift.p2{background:#ff3d2e!important;box-shadow:0 6px 0 #a11d12}
 .fk .aide{position:absolute;z-index:3;left:50%;top:calc(200px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:#fff;color:#0d2340;border-radius:14px;padding:11px 16px;font-weight:700;font-size:17px;line-height:1.3;width:max-content;max-width:min(400px,92%);text-align:center;pointer-events:none}
 .fk .ecr{position:absolute;z-index:3;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:calc(68px + env(safe-area-inset-top,0px)) 14px calc(16px + env(safe-area-inset-bottom,0px));background:linear-gradient(#0000 14%,#051633d9 72%);overflow:auto;touch-action:pan-y}.fk .pan{width:100%;max-width:450px;margin:auto 0 0}.fk .pan p{margin:8px 0 12px;line-height:1.4;font-size:17px;text-shadow:0 1px 8px #000c}
@@ -37,7 +37,7 @@ const CSS=`.fk{position:fixed;inset:0;z-index:50;background:#0d2c52;color:#fff;f
 .fk .cta2{width:100%;min-height:60px;border-radius:18px;background:#ffd400!important;color:#0d2340!important;font:800 26px/1 ${BC}!important;margin-top:10px}.fk .sec2{width:100%;min-height:50px;border-radius:16px;background:#071c3acc!important;font-weight:700!important;margin-top:9px}
 .fk table{width:100%;border-collapse:collapse;background:#fffffff2;color:#0d2340;border-radius:16px;overflow:hidden;font-size:17px;margin-top:10px}.fk td{padding:7px 8px;border-bottom:1px solid #0d234018}.fk td:first-child{font:800 21px/1 ${BC};padding-left:14px;width:52px}.fk td:last-child{text-align:right;padding-right:14px;font-weight:700}.fk tr.moi td{background:#ffd400}.fk tr:last-child td{border:0}
 .fk .voile{position:absolute;z-index:5;inset:0;background:#0d2c52;display:flex;align-items:center;justify-content:center;text-align:center;font:800 28px ${BC};transition:opacity .35s;pointer-events:none;opacity:0}.fk .voile.on{opacity:1}
-@media (max-height:560px){.fk .rang{font-size:64px;top:calc(104px + env(safe-area-inset-top,0px))}.fk .bas{height:200px}.fk .cote{flex-direction:row;align-items:flex-end}.fk .aide{top:14px}.fk .ecr{padding-top:14px}.fk .msg{top:36%;font-size:56px}.fk .msg.gros{font-size:130px}.fk .plan{width:104px;height:104px}.fk .dir{height:100px}.fk .nit{width:96px;height:80px}.fk .drift{flex:1;height:72px;margin:0 14px;opacity:.85}}`;
+@media (max-height:560px){.fk .rang{font-size:64px;top:calc(104px + env(safe-area-inset-top,0px))}.fk .bas{height:200px}.fk .cote{flex-direction:row;align-items:flex-end}.fk .aide{top:14px}.fk .ecr{padding-top:14px}.fk .msg{top:36%;font-size:56px}.fk .msg.gros{font-size:130px}.fk .plan{width:104px;height:104px}.fk .dir{height:100px}.fk .nit,.fk .obj{width:100px;height:80px}.fk .eff{top:126px}.fk .drift{flex:1;height:72px;margin:0 14px;opacity:.85}}`;
 
 /* ---------- sons et musique, tous fabriqués ici ---------- */
 function audio(on,mus){let c=null,m=null,buf=null,mo=null,pas=0,tn=0,or=null;const A={on,mus,vite:1,ton:0,
@@ -58,10 +58,10 @@ function audio(on,mus){let c=null,m=null,buf=null,mo=null,pas=0,tn=0,or=null;con
 /* ---------- le jeu ---------- */
 export function ouvrir(o={}){
  const st=document.createElement("style");st.textContent=CSS;document.head.append(st);const el=document.createElement("div");el.className="fk";el.setAttribute("role","dialog");el.setAttribute("aria-label","Foot Kart");
- el.innerHTML=`<canvas class="vue"></canvas><div class="haut"><button class="rd" data-a="pause" type="button" aria-label="Menu">✕</button><div class="inf" hidden><span class="tr"></span><span class="pc"></span></div><canvas class="plan" width="236" height="236" hidden></canvas></div><div class="vig"></div><div class="rang" hidden></div><div class="msg" aria-live="polite"></div><div class="aide" hidden></div>
+ el.innerHTML=`<canvas class="vue"></canvas><div class="haut"><button class="rd" data-a="pause" type="button" aria-label="Menu">✕</button><div class="inf" hidden><span class="tr"></span><span class="pc"></span></div><canvas class="plan" width="236" height="236" hidden></canvas></div><div class="vig"></div><div class="rang" hidden></div><div class="eff" hidden></div><div class="msg" aria-live="polite"></div><div class="aide" hidden></div>
  <div class="bas" hidden><div class="cote"><button class="nit" type="button" aria-label="Nitro"><i></i><span>NITRO</span><small></small></button><button class="dir g" type="button" aria-label="Tourner à gauche">◀</button></div><button class="drift" type="button">DÉRAPE</button><div class="cote"><button class="obj vide" type="button" aria-label="Utiliser le bonus"></button><button class="dir d" type="button" aria-label="Tourner à droite">▶</button></div></div>
  <div class="ecr" hidden></div><div class="voile on">🏎️ Les karts arrivent…</div>`;document.body.append(el);
- const $=s=>el.querySelector(s),vue=$(".vue"),bas=$(".bas"),ecr=$(".ecr"),inf=$(".inf"),plan=$(".plan"),rang=$(".rang"),msg=$(".msg"),aide=$(".aide"),voile=$(".voile"),bO=$(".obj"),bD=$(".drift"),bN=$(".nit"),nJ=$(".nit i"),nS=$(".nit small"),bG=$(".dir.g"),bR=$(".dir.d"),ov=document.documentElement.style.overflow;document.documentElement.style.overflow="hidden";
+ const $=s=>el.querySelector(s),vue=$(".vue"),bas=$(".bas"),ecr=$(".ecr"),inf=$(".inf"),plan=$(".plan"),rang=$(".rang"),msg=$(".msg"),aide=$(".aide"),eff=$(".eff"),voile=$(".voile"),bO=$(".obj"),bD=$(".drift"),bN=$(".nit"),nJ=$(".nit i"),nS=$(".nit small"),bG=$(".dir.g"),bR=$(".dir.d"),ov=document.documentElement.style.overflow;document.documentElement.style.overflow="hidden";
  const son=audio(o.son!==false,o.musique!==false),calme=matchMedia("(prefers-reduced-motion:reduce)").matches;
  const J={e:"menu",ci:0,niv:o.niveau??0,coupe:null,t:0,ac:0,q:[3,2.4,1.9,1.5],qi:Math.min(1,o.qualite||0),leger:!!o.leger,st:0,cl:{},fn:0,fs:0,ca:0,fov:0,sec:0};let ren,M=null,R=null,K=[],V=null;
  const finir=()=>{if(J.mort)return;J.mort=true;cancelAnimationFrame(J.raf);removeEventListener("resize",taille);removeEventListener("keydown",touche);removeEventListener("keyup",lache);document.removeEventListener("visibilitychange",vis);clearTimeout(J.tm);if(M)M.jeter();if(ren){ren.dispose();ren.forceContextLoss()}son.fin();el.remove();st.remove();document.documentElement.style.overflow=ov;o.ferme&&o.ferme()};
@@ -70,7 +70,7 @@ export function ouvrir(o={}){
  const cam=new T.PerspectiveCamera(70,1,.1,1500),v3=new T.Vector3(),vL=new T.Vector3(),q3={},O=new T.Object3D(),cc=new T.Color();
  function taille(){const w=el.clientWidth,h=el.clientHeight;ren.setPixelRatio(Math.min(devicePixelRatio||1,J.q[J.qi]));ren.setSize(w,h,false);cam.aspect=w/h;J.port=w<h;cam.updateProjectionMatrix()}
  addEventListener("resize",taille);taille();
- const dire=(t,d=1200,gros)=>{msg.textContent=t;msg.className="msg on"+(gros?" gros":"");clearTimeout(J.tm);J.tm=setTimeout(()=>msg.classList.remove("on"),d)},aider=(t,d)=>{aide.hidden=!t;aide.textContent=t||"";clearTimeout(J.ta);if(d)J.ta=setTimeout(()=>aide.hidden=true,d)};
+ const dire=(t,d=1200,gros)=>{/* jamais deux textes l'un sur l'autre */if(!gros&&!aide.hidden){if(t=="Aspiration !")return;aide.hidden=true}msg.textContent=t;msg.className="msg on"+(gros?" gros":"");clearTimeout(J.tm);J.tm=setTimeout(()=>msg.classList.remove("on"),d)},aider=(t,d)=>{if(t&&!msg.classList.contains("gros"))msg.classList.remove("on");aide.hidden=!t;aide.textContent=t||"";clearTimeout(J.ta);if(d)J.ta=setTimeout(()=>aide.hidden=true,d)};
 
  /* ---- prépare un circuit et une course ---- */
  function charger(ci){if(M&&J.mci==ci)return;if(M)M.jeter();const C=CIRCUITS[ci];M=construireCircuit(ren,C,{leger:J.leger,ballon});J.mci=ci;ren.toneMappingExposure=C.theme.expo;reflets(C.theme);
@@ -102,7 +102,7 @@ export function ouvrir(o={}){
  function planDes(){const x=plan.getContext("2d");x.clearRect(0,0,236,236);x.drawImage(pf,0,0);for(let i=NB-1;i>=0;i--){const k=R.karts[i],[a,b]=planPos(k.x,k.z);x.beginPath();x.arc(a,b,k.humain?13:8,0,TAU);x.fillStyle=k.humain?"#ffd400":k.c;x.fill();x.lineWidth=3;x.strokeStyle="#071c3a";x.stroke()}}
 
  /* ---- écrans ---- */
- const hud=v=>{inf.hidden=plan.hidden=rang.hidden=bas.hidden=!v};
+ const hud=v=>{inf.hidden=plan.hidden=rang.hidden=eff.hidden=bas.hidden=!v};
  function fondu(f,t=""){voile.textContent=t;voile.classList.add("on");J.gele=true;son.muet();setTimeout(()=>{if(J.mort)return;f();image(0);J.gele=false;J.der=0;requestAnimationFrame(()=>voile.classList.remove("on"))},380)}
  function ecranMenu(){const S=o.records||{};ecr.hidden=false;hud(false);aider("");msg.classList.remove("on");
   ecr.innerHTML=`<div class="pan"><h2>🏎️ Foot Kart</h2><div class="niv" role="group" aria-label="Niveau">${NIVEAUX.map((n,i)=>`<button type="button" data-n="${i}" aria-pressed="${i==J.niv}">${n.nom}</button>`).join("")}</div>${CIRCUITS.map((c,i)=>{const r=S[c.id];return`<button class="cir" type="button" data-c="${i}"><span>${c.ico}</span><span><b>${c.nom}</b><small>${r?`Record ${chrono(r.t)} · Meilleure place : ${eme(r.p)}`:c.mot}</small></span></button>`}).join("")}${COUPES.map((c,i)=>`<button class="cir coupe" type="button" data-c="coupe${i}"><span>${c.ico}</span><span><b>${c.nom}</b><small>${c.l.map(n=>CIRCUITS[n].ico).join(" ")} 3 circuits à la suite. Marque le plus de points !</small></span></button>`).join("")}</div>`;ecr.scrollTop=0}
@@ -123,7 +123,7 @@ export function ouvrir(o={}){
  function evenements(){const m=R.moi;for(const[n,k,a,b]of R.ev){const c=k&&k==m,pres=k&&m&&Math.hypot(k.x-m.x,k.z-m.z)<26;
    if(n=="compte"){dire(String(k),800,1);son.bip(0)}else if(n=="go"){if(m){dire("PARTEZ !",900);son.bip(1);aider("");if((o.vu||0)<=2)J.lec=1}}else if(n=="canon"){dire("Départ canon !",1100);son.turbo(2)}
    else if(n=="touche"){eclat(k.x,k.y+1,k.z,26,FEU,6,.7);if(c){son.touche();J.sec=.5;dire(b=="ballon"?"Touché !":b=="mobile"?"Boum !":"Bousculé !",1000)}else if(pres)son.choc(.3);if(a==m&&!c&&m){dire(b=="ballon"?`But sur ${k.nom} !`:`${k.nom} est touché !`,1100);son.recu()}}
-   else if(n=="pare"){eclat(k.x,k.y+1,k.z,20,["#6fe3ff","#fff"],6,.6);if(c){son.pare();dire("Arrêt du gardien !",1000)}}
+   else if(n=="pare"){eclat(k.x,k.y+1,k.z,20,["#6fe3ff","#fff"],6,.6);if(c){son.pare();dire("🛡️ Protégé !",1000)}}
    else if(n=="turbo"){if(c){son.turbo(a);J.zoom=1}if(pres)eclat(k.x,k.y+.5,k.z,10,FEU,4,.4)}
    else if(n=="nitro"){if(c){son.turbo(3);son.souffle(500,1.5,.3,"bandpass",.7);J.zoom=1;J.sec=Math.max(J.sec,.18);dire("NITRO !",700);try{navigator.vibrate&&navigator.vibrate(30)}catch(_){}}if(pres)eclat(k.x,k.y+.5,k.z,18,["#5fe0ff","#2a7dff","#ffffff"],5,.5)}
    else if(n=="plein"&&c)son.note(700,1050,.12,.08,"triangle");
@@ -133,9 +133,9 @@ export function ouvrir(o={}){
    else if(n=="mur"&&pres){eclat(k.x,k.y+.7,k.z,8,["#fff","#ffd400"],4,.4);if(c&&a>5){son.choc(.35);J.sec=.25}}else if(n=="choc"&&pres)son.choc(.25)
    else if(n=="saut"&&c)son.saut();else if(n=="figure"&&c){dire("Figure !",700);son.note(500,1200,.3,.14,"triangle")}
    else if(n=="piece"&&c){son.piece();eclat(a.x,k.y+1,a.z,6,["#ffd400","#fff3a0"],3,.4)}else if(n=="cadeau"){if(pres)eclat(a.x,k.y+1.2,a.z,16,["#17c97b","#ffd400","#ffffff"],5,.6);if(c)son.cadeau()}
-   else if(n=="recu"&&c){son.recu();const[e,t]=OBJETS[a];if((o.vu||0)<=6)aider({ballon:"⚽ Tire le ballon sur le kart devant toi !",fusee:"🚀 Super turbo : fonce, ça dure longtemps !",boisson:"🥤 Bois un coup : turbo !",gants:"🧤 Les gants te protègent !",jaune:"🟨 Carton jaune : celui de devant ralentit !",rouge:"🟥 Carton rouge : tous ceux de devant ralentissent !",or:"🌟 Ballon d'or : tu files et personne ne peut te toucher !"}[a],3200)}
-   else if(n=="objet"){if(a=="ballon"&&(c||pres))son.tir();if(a=="boisson"&&c)son.turbo(2);if(a=="or"&&c)son.joie(5);if(a=="gants"&&c)son.pare();if(a=="fusee"&&c){son.turbo(2);son.turbo(3);dire("Super turbo !",900)}}
-   else if(n=="carton"){if(c){son.sifflet();dire(b=="jaune"?"Carton jaune !":"Carton rouge !",1300)}else if(a==m&&m){son.sifflet();if(b=="jaune")dire(`Carton jaune pour ${k.nom} !`,1200);else dire("Carton rouge pour tous !",1200)}}
+   else if(n=="recu"&&c){son.recu();const[e,t,,x]=OBJETS[a];aider(`${e} ${t} : ${x}`,2600)}
+   else if(n=="objet"){if(a=="ballon"&&(c||pres))son.tir();if(a=="boisson"&&c)son.turbo(2);if(a=="or"&&c)son.joie(5);if(a=="gants"&&c){son.pare();dire("Bouclier !",800)}if(a=="fusee"&&c){son.turbo(2);son.turbo(3);dire("Super turbo !",900)}}
+   else if(n=="carton"){if(c){son.sifflet();dire(b=="jaune"?"Carton jaune !":"Carton rouge !",1300)}else if(a==m&&m){son.sifflet();if(b=="jaune")dire(`${k.nom} ralentit !`,1200);else dire("Tous ralentis !",1200)}}
    else if(n=="pouf")eclat(a.x||0,a.y+.6,a.z||0,8,["#ffffff","#d8d8d8"],4,.5);else if(n=="aspire"&&c){dire("Aspiration !",700);son.souffle(1100,.6,.2)}
    else if(n=="demitour"&&c)dire("Demi-tour !",1000);
    else if(n=="tour"&&c&&a>0){if(a==R.tours-1){dire("Dernier tour !",1500);son.joie(3);son.vite=1.1}else dire("Tour "+(a+1),1100);son.recu()}
@@ -145,7 +145,7 @@ export function ouvrir(o={}){
  /* les boutons et les touches donnent les ordres ; le volant se tourne en douceur : un petit appui tourne un peu, un long appui tourne à fond */
  function ordres(dt){const m=R.moi;if(!m)return;const g=J.cl.g||J.bg?1:0,d=J.cl.d||J.bd?1:0,c=d-g,p=dt*(c&&c*J.st>=0?7:14);J.st+=clamp(c-J.st,-p,p);m.cmd.st=J.st;m.cmd.dr=!!(J.cl.dr||J.dr);if(J.ni&&m.niA)J.ni=0;m.cmd.ni=!!J.ni}
  const nitro=()=>{if(R&&R.moi&&J.e=="course"&&!J.pau&&R.t>0){son.pret();if(R.moi.nit>=1&&R.moi.nitro<=0)J.ni=1;else if(R.moi.nitro<=0)son.note(200,150,.09,.08,"triangle")}};
- const bonus=()=>{if(R&&R.moi&&J.e=="course"&&!J.pau&&R.t>0)R.utiliser(R.moi)};
+ const bonus=()=>{if(R&&R.moi&&J.e=="course"&&!J.pau&&R.t>0){if(R.moi.objet&&R.moi.tirage<=0)aide.hidden=true;R.utiliser(R.moi)}};
  function relache(){doigts.clear();J.st=J.ni=0;J.dr=J.bg=J.bd=false;J.cl={};for(const b of[bG,bR,bD])b.classList.remove("pr")}
 
  function avance(dt){J.t+=dt;ordres(dt);J.ac=Math.min(.1,J.ac+dt);while(J.ac>=DT){J.ac-=DT;R.pas(DT)}evenements();if(J.finT&&J.e=="course"){J.finT+=dt;if(J.finT>3.4)resultat()}
@@ -182,7 +182,10 @@ export function ouvrir(o={}){
  function image(dt){camera(dt);placer(dt);eclats(dt);fumees(dt);flocons(dt);M.avant(J.t,cam);ren.render(M.scene,cam);J.nf=(J.nf||0)+1;if(J.e=="course"&&R.moi)tableau()}
  function tableau(){const m=R.moi,to=clamp(m.tour+1,1,R.tours),h=J.maj||(J.maj={});const mis=(n,v,f)=>{if(h[n]!==v){h[n]=v;f(v)}};mis("to",to,v=>$(".tr").textContent=`Tour ${v}/${R.tours}`);mis("pc",m.pieces,v=>$(".pc").textContent=`🪙 ${v}`);
   mis("rg",m.rang,v=>{rang.innerHTML=v==1?"1<small>er</small>":v+"<small>e</small>";rang.classList.add("bouge");setTimeout(()=>rang.classList.remove("bouge"),160)});
-  if(m.tirage>0){const L=Object.values(OBJETS);h.ob=null;bO.textContent=L[Math.floor(J.t*14)%L.length][0];bO.className="obj"}else mis("ob",m.objet||"",v=>{bO.textContent=v?OBJETS[v][0]:"";bO.className="obj "+(v?"pret":"vide");bO.setAttribute("aria-label",v?"Utiliser : "+OBJETS[v][1]:"Pas de bonus")});
+  if(m.tirage>0){const L=Object.values(OBJETS);h.ob=null;bO.textContent=L[Math.floor(J.t*14)%L.length][0];bO.className="obj"}else mis("ob",m.objet||"",v=>{bO.innerHTML=v?`${OBJETS[v][0]}<small>${OBJETS[v][2]}</small>`:"";bO.className="obj "+(v?"pret":"vide");bO.setAttribute("aria-label",v?"Utiliser : "+OBJETS[v][1]:"Pas de bonus")});
+  /* effets en cours, avec le temps qui reste */
+  {const E=[["or","🌟 INVINCIBLE",m.or],["gants","🛡️ BOUCLIER",m.bouclier],["boost",m.nitro>0?"⚡ NITRO":"🚀 TURBO",m.boost],["lent","🐌 RALENTI",m.lent]].filter(e=>e[2]>0&&!m.fin),X=J.ef||(J.ef={});for(const n in X)if(!E.some(e=>e[0]==n))delete X[n];for(const[n,,v]of E)X[n]=Math.max(X[n]||0,v);
+   mis("ef",E.map(e=>e[1]).join(),()=>eff.innerHTML=E.map(e=>`<div>${e[1]}<i></i></div>`).join(""));E.forEach((e,i)=>eff.children[i].lastChild.style.width=e[2]/X[e[0]]*100+"%")}
   mis("ni",Math.round((m.nitro>0?m.nitro/NITRO.duree:m.nit>=NITRO.max?1:m.nit%1)*25),v=>nJ.style.height=v*4+"%");mis("nn",Math.floor(m.nit)+(m.nitro>0?.5:0),v=>{const n=Math.floor(v);bN.classList.toggle("ok",n>0);bN.classList.toggle("feu",v%1>0);nS.textContent=n?"⚡".repeat(n):""});
   mis("pa",m.palier,v=>{bD.classList.toggle("p1",v==1);bD.classList.toggle("p2",v==2)});if(J.nf%3==0)planDes()}
  function boucle(ts){if(J.mort)return;J.raf=requestAnimationFrame(boucle);if(J.gele||!M||document.hidden||o.arret)return;const br=(ts-(J.der||ts-16))/1000;J.der=ts;if(J.pau)return;const dt=clamp(br,.001,.06);avance(dt);if(J.gele||J.mort)return;image(dt);
