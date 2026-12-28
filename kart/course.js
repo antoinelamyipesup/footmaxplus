@@ -1,25 +1,29 @@
 /* Foot Kart : les règles de la course (conduite, adversaires, bonus). Aucun dessin ici : on peut donc la tester sans écran. */
-import{piste,MARGE}from"./piste.js?v=3";
+import{piste,MARGE}from"./piste.js?v=4";
 const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,TAU=Math.PI*2,ang=a=>Math.atan2(Math.sin(a),Math.cos(a));
 /* ---- réglages ---- */
-export const VMAX=34.5,PES=30,TOURS=3,NB=8;
-const VIRAGE=1.5,GLISSE=[1.12,.78],/* virage normal ; en dérapage : base et effet du volant */PALIERS=[.75,1.7],TURBO=[.8,1.6];
+export const VMAX=40,PES=30,TOURS=3,NB=8;
+const VIRAGE=1.68,GLISSE=[1.25,.85],/* virage normal ; en dérapage : base et effet du volant */PALIERS=[.75,1.7],TURBO=[.8,1.6];
+/* nitro : recharge = secondes pour une réserve, max = réserves gardées, duree = secondes de feu, force = vitesse */
+export const NITRO={recharge:5,max:2,duree:1.7,force:1.42};
+/* place visée par chaque adversaire autour du joueur, en mètres : ça les éparpille sur la piste */
+const PLACE=[0,95,-70,58,-30,130,24,-115];
 /* v = vitesse des adversaires, el = élastique (ils attendent / rattrapent), aide = aide au volant, mech = envie de viser le joueur */
-export const NIVEAUX=[{nom:"Facile",v:.79,el:[.26,0],aide:2.1,mech:.25},{nom:"Normal",v:.865,el:[.13,.04],aide:1.1,mech:.7},{nom:"Champion",v:.95,el:[.06,.06],aide:.25,mech:1}];
+export const NIVEAUX=[{nom:"Facile",v:.77,el:[.26,0],aide:2.6,mech:.25},{nom:"Normal",v:.82,el:[.13,.04],aide:1.7,mech:.7},{nom:"Champion",v:.885,el:[.06,.06],aide:.7,mech:1}];
 export const OBJETS={ballon:["⚽","Ballon"],boisson:["🥤","Turbo"],fusee:["🚀","Super turbo"],gants:["🧤","Gants"],jaune:["🟨","Carton jaune"],rouge:["🟥","Carton rouge"],or:["🌟","Ballon d'or"]};
 /* chances d'avoir chaque bonus selon la place */
 const TIRAGE=[{boisson:55,gants:45},{ballon:29,boisson:33,fusee:16,gants:12,jaune:10},{ballon:22,boisson:28,fusee:22,jaune:15,gants:3,or:10},{boisson:22,fusee:30,or:24,rouge:10,ballon:14}];
 
 export function course(C,{niveau=1,joueur=0,rnd=Math.random,tours=TOURS}={}){
  const P=piste(C),L=P.L,hw=C.larg,bord=hw+MARGE,N=NIVEAUX[niveau],R={P,C,t:-3.6,tours,ev:[],karts:[],balles:[],cadeaux:[],pieces:[],mobiles:[],ordre:[],fini:0,niveau},ev=(...a)=>R.ev.push(a),o={};
- for(const f of C.cadeaux)for(const d of[-.7,-.24,.24,.7])R.cadeaux.push({s:f*L,d:d*hw,t:0});
- for(const[f,d,n]of C.pieces)for(let i=0;i<n;i++)R.pieces.push({s:f*L+i*4,d:d*hw,t:0});
+ for(const f of C.cadeaux)for(const d of[-.7,-.24,.24,.7])R.cadeaux.push({s:f*L,d:P.frac(f*L,d),t:0});
+ for(const[f,d,n]of C.pieces)for(let i=0;i<n;i++)R.pieces.push({s:f*L+i*4,d:P.frac(f*L+i*4,d),t:0});
  for(const q of[...R.cadeaux,...R.pieces])P.pos(q.s,q.d,q);
- R.turbos=C.turbos.map(([f,d])=>({s:f*L+3,d:d*hw*.65}));
+ R.turbos=C.turbos.map(([f,d])=>({s:f*L+3,d:P.frac(f*L+3,P.fourche(f*L)?d*.78:d*.65)}));
  R.mobiles=C.mobiles.map(([f,v],i)=>({s:f*L,v,ph:i*1.7,d:0,vd:0}));
  /* la grille de départ : le joueur part au milieu du peloton */
  const place=[5,0,1,2,3,4,6,7];
- for(let i=0;i<NB;i++){const g=place[i],s=-5-g*4.6,k={i,humain:i==joueur,s,d:(g%2?-1:1)*hw*.42,v:0,vy:0,sti:0,air:0,prog:s,boost:0,tete:0,inv:0,lent:0,or:0,bouclier:0,objet:null,tirage:0,pieces:0,derive:0,charge:0,palier:0,asp:0,mur:0,sens:0,cmd:{st:0,dr:false},fac:i==joueur?1:.975+.007*((i*5)%8),ligne:((i*3)%7/6-.5)*hw*.7,at:0,fig:0,tour:0,temps:0};P.pos(s,k.d,k);k.ma=k.a;P.lieu(k.x,k.z,null,o);k.idx=o.i;k.s=o.s;R.karts.push(k)}
+ for(let i=0;i<NB;i++){const g=place[i],s=-5-g*7.5,k={i,humain:i==joueur,s,d:(g%2?-1:1)*hw*.42,v:0,vy:0,sti:0,air:0,prog:s,boost:0,tete:0,inv:0,lent:0,or:0,bouclier:0,objet:null,tirage:0,pieces:0,derive:0,charge:0,palier:0,asp:0,mur:0,sens:0,nit:1,nitro:0,cmd:{st:0,dr:false,ni:false},fac:i==joueur?1:.965+.01*((i*5)%8),ligne:((i*3)%7/6-.5)*hw*.7,at:0,fig:0,tour:0,temps:0};P.pos(s,k.d,k);k.ma=k.a;P.lieu(k.x,k.z,null,o);k.idx=o.i;k.s=o.s;R.karts.push(k)}
  R.moi=joueur>=0?R.karts[joueur]:null;
 
  /* ---- bonus ---- */
@@ -34,27 +38,35 @@ export function course(C,{niveau=1,joueur=0,rnd=Math.random,tours=TOURS}={}){
  R.utiliser=utiliser;
 
  /* ---- le pilote automatique ---- */
- function pilote(k,dt){const c=k.cmd,v=k.v,la=7+v*.4;let kk=0;for(let q=6;q<=30;q+=6)kk+=P.k[P.m(k.idx+q)]/5;
+ function pilote(k,dt){const c=k.cmd,v=k.v,la=7+v*.4,V=P.bords(k.s+la);let kk=0;for(let q=6;q<=30;q+=6)kk+=P.k[P.m(k.idx+q)]/5;
   let td=clamp(kk*105,-.6*hw,.6*hw)+k.ligne*(1-Math.min(1,Math.abs(kk)*22));
   if(!k.objet&&k.tirage<=0){let b=null,bd=30;for(const q of R.cadeaux){const e=P.ecart(q.s,k.s);if(q.t<=0&&e>4&&e<bd+3&&Math.abs(q.d-td)<hw*.8){const w=e+Math.abs(q.d-k.d)*2;if(w<bd+6){bd=w-6;b=q}}}if(b)td=b.d}
   /* on se décale pour doubler au lieu de pousser */
   for(const a of R.karts){if(a==k)continue;const e=P.ecart(a.s,k.s);if(e>1&&e<9&&a.v<v+1&&Math.abs(a.d-k.d)<2.3){td=a.d+(a.d>td?-2.9:2.9);break}}
   for(const m of R.mobiles){const e=P.ecart(m.s,k.s);if(e>1&&e<26){const D=m.d+m.vd*e/Math.max(8,v);if(Math.abs(D-td)<3)td=D+(D>0?-4:4)}}
-  td=clamp(td,-hw*.86,hw*.86);P.pos(k.s+la,td,o);const w=-ang(Math.atan2(o.x-k.x,o.z-k.z)-k.a)*3.1;
+  /* fourche en vue : chacun choisit son chemin au hasard, puis roule au milieu de sa voie */
+  const f=P.fourche(k.s+45);if(f!=k.fo){k.fo=f;k.voie=rnd()<.5?-1:1}
+  if(f){const cv=V.i>1?(k.fx=Math.abs(k.d)>1?Math.sign(k.d):k.voie):k.voie,m=(V.i+V.e)/2,w=(V.e-V.i)/2-1.1;td=cv*m+clamp(V.i>1&&Math.abs(td)>V.i?td-cv*m:k.ligne*.5,-w,w)}
+  else td=clamp(td,-hw*.86,hw*.86);P.pos(k.s+la,td,o);const w=-ang(Math.atan2(o.x-k.x,o.z-k.z)-k.a)*3.1;
   if(!k.derive)c.dr=Math.abs(kk)>.026&&v>20&&w*kk>0&&Math.abs(w)>.55&&k.t2<=0;else if(w*k.derive<.25||k.palier>=2){c.dr=false;k.t2=.7}k.t2=Math.max(0,(k.t2||0)-dt);
+  /* les adversaires ont aussi la nitro : ils la gardent pour les lignes droites */
+  c.ni=false;if(k.nit>=1&&Math.abs(kk)<.012&&!k.boost&&!k.fin){k.tn=(k.tn??1+rnd()*5)-dt;if(k.tn<=0){c.ni=true;k.tn=null}}
   c.st=clamp(k.derive?(w*k.derive-GLISSE[0])/GLISSE[1]*k.derive:w/VIRAGE,-1,1);
   if(k.objet&&k.tirage<=0&&!k.fin){k.at-=dt;if(k.at<=0){const m=R.moi,q=k.objet,a=devant(k),vise=(q=="ballon"||q=="jaune")&&a&&a==m;if(q=="ballon"&&(!a||P.ecart(a.s,k.s)>45)&&k.at>-6)return;if(vise&&rnd()>N.mech){k.at=2+rnd()*3;return}if((q=="boisson"||q=="or"||q=="fusee")&&Math.abs(kk)>.02&&k.at>-3)return;utiliser(k)}}}
 
  /* ---- la conduite ---- */
  function avance(k,dt){const c=k.cmd,gl=P.glace(k.s);if(!k.humain||k.fin)pilote(k,dt);
-  for(const n of["boost","inv","lent","or","bouclier","mur"])k[n]=Math.max(0,k[n]-dt);k.fusee=Math.max(0,(k.fusee||0)-dt);
+  for(const n of["nitro","boost","inv","lent","or","bouclier","mur"])k[n]=Math.max(0,k[n]-dt);k.fusee=Math.max(0,(k.fusee||0)-dt);
+  /* la nitro se recharge toute seule, deux fois plus vite en dérapant */
+  if(k.nitro<=0&&!k.fin){const n0=Math.floor(k.nit);k.nit=Math.min(NITRO.max,k.nit+dt/NITRO.recharge*(k.derive?2:1));if(Math.floor(k.nit)>n0)ev("plein",k)}
+  if(c.ni&&!k.niA&&k.nit>=1&&k.nitro<=0&&k.tete<=0&&!k.fin){k.nit--;k.nitro=NITRO.duree;k.boost=Math.max(k.boost,NITRO.duree);ev("nitro",k)}k.niA=c.ni;
   if(k.tirage>0){k.tirage-=dt;if(k.tirage<=0){k.objet=tirer(k);k.at=1.2+rnd()*4.5;ev("recu",k,k.objet)}}
   let vm=VMAX*k.fac*(1+.005*Math.min(10,k.pieces));
   /* chacun a ses moments de forme : ça fait des dépassements */
-  if(!k.humain){const m=R.moi;vm*=N.v*(C.ia||1)*(1+.05*Math.sin(R.t*(.3+k.i*.021)+k.i*2.4)+.03*Math.sin(R.t*.83+k.i*1.3));if(m&&!m.fin&&!k.fin){const e=clamp((m.prog-k.prog)/90,-1,1);vm*=1+(e<0?e*N.el[0]:e*N.el[1])}if(!m)vm*=1.05}
+  if(!k.humain){const m=R.moi;vm*=N.v*(C.ia||1)*(1+.05*Math.sin(R.t*(.3+k.i*.021)+k.i*2.4)+.03*Math.sin(R.t*.83+k.i*1.3));if(m&&!m.fin&&!k.fin){const e=clamp((m.prog+PLACE[k.i]-[45,22,0][niveau]+34*Math.sin(R.t*.11+k.i*2.4)-k.prog)/80,-1,1);vm*=1+(e<0?e*N.el[0]:e*N.el[1])}if(!m)vm*=1.05}
   /* aspiration : juste derrière un kart, on va plus vite */
   {let a=false;if(!k.fin&&!k.air&&k.tete<=0)for(const q of R.karts)if(q!=k&&Math.abs(q.d-k.d)<1.7){const e=P.ecart(q.s,k.s);if(e>2.5&&e<17){a=true;break}}const av=k.asp;k.asp=clamp(k.asp+(a?dt*.9:-dt*1.6),0,1.6);if(av<.8&&k.asp>=.8)ev("aspire",k);vm*=1+.13*clamp((k.asp-.4)/.6)}
-  if(k.fin)vm*=.8;const hors=Math.abs(k.d)>hw+.7&&!k.air;k.hors=hors;if(hors&&k.boost<=0&&k.or<=0)vm*=.62;if(k.or>0)vm*=1.24;if(k.boost>0)vm=Math.max(vm,VMAX*(k.fusee>0?1.48:1.34));if(k.lent>0)vm*=.5;
+  if(k.fin)vm*=.8;const Bo=P.bords(k.s),hors=(Math.abs(k.d)>Bo.e+.7||Math.abs(k.d)<Bo.i-.7)&&!k.air;k.hors=hors;if(hors&&k.boost<=0&&k.or<=0)vm*=.62;if(k.or>0)vm*=1.24;if(k.boost>0)vm=Math.max(vm,VMAX*(k.fusee>0?1.5:k.nitro>0?NITRO.force:1.34)*(k.humain||!R.moi?1:.9+.1*N.v));if(k.lent>0)vm*=.5;
   vm*=1-.07*Math.abs(k.sti)*(k.derive?.6:1);let st=clamp(c.st,-1,1);
   if(k.tete>0){k.tete-=dt;vm=4;st=0;k.derive=0}
   const dv=vm-k.v;k.v+=clamp(dv*(dv>0?1.25:k.tete>0?4:k.lent>0?2.6:1.5),-60,k.boost>0?62:k.v<17?21:16)*dt;
@@ -68,23 +80,24 @@ export function course(C,{niveau=1,joueur=0,rnd=Math.random,tours=TOURS}={}){
   if(k.derive&&!k.air){k.charge+=dt*(1+.35*st*k.derive);const p=k.charge>PALIERS[1]?2:k.charge>PALIERS[0]?1:0;if(p>k.palier){k.palier=p;ev("palier",k,p)}}
   k.drA=c.dr;
   const w=(k.derive?k.derive*(GLISSE[0]+GLISSE[1]*k.sti*k.derive):k.sti*VIRAGE)*Math.min(1,k.v/11)*(k.air?.35:1);k.a-=w*dt;
-  P.lieu(k.x,k.z,k.idx,o);const ta=Math.atan2(P.tx[o.i],P.tz[o.i]);
+  P.lieu(k.x,k.z,k.idx,o);const ta=P.cap(o.i,o.d),vo=P.voie(o.s,o.d),dv_=o.d-vo.c;
   /* aide au volant : la voiture se remet doucement dans le sens de la route */
   if(k.humain&&!k.fin&&Math.abs(st)<.12&&!k.derive&&k.tete<=0){const e=ang(ta-k.a);if(Math.abs(e)<1.2)k.a+=e*Math.min(1,dt*N.aide)}
   /* et elle évite les panneaux : plus on est au bord en allant dehors, plus elle redresse */
-  if(k.humain&&!k.fin&&k.tete<=0){const e=ang(ta-k.a),q=clamp((Math.abs(o.d)-hw*.55)/(hw*.6));if(e*o.d>0&&Math.abs(e)<1.3)k.a+=e*Math.min(1,dt*N.aide*2.4*q)}
+  if(k.humain&&!k.fin&&k.tete<=0){const e=ang(ta-k.a),q=clamp((Math.abs(dv_)-vo.w*.55)/(vo.w*.6));if(e*dv_>0&&Math.abs(e)<1.3)k.a+=e*Math.min(1,dt*N.aide*2.4*q)}
   {const e=ang(ta-k.a);if(Math.abs(e)>1.9){k.sens+=dt;if(k.sens>.6){k.a+=Math.sign(e)*2.6*dt;k.ma=k.a;if(k.humain&&!k.dt){k.dt=1;ev("demitour",k)}}}else{k.sens=0;k.dt=0}}
   k.ma+=ang(k.a-k.ma)*Math.min(1,dt*(gl?2.6:k.derive?5.5:12));k.x+=Math.sin(k.ma)*k.v*dt;k.z+=Math.cos(k.ma)*k.v*dt;
-  P.lieu(k.x,k.z,k.idx,o);const lim=bord-1.75;if(Math.abs(o.d)>lim){const sg=Math.sign(o.d),i=o.i,de=o.d-sg*lim;k.x+=P.tz[i]*de;k.z-=P.tx[i]*de;const t=Math.atan2(P.tx[i],P.tz[i]),e=ang(k.ma-t),dehors=-e*sg;if(dehors>0&&Math.abs(e)<1.9){if(k.mur<=0){ev("mur",k,Math.sin(Math.min(1.57,dehors))*k.v);k.v*=1-.45*Math.sin(Math.min(1.57,dehors))}k.mur=.35;k.ma=t+e*.15;k.a+=ang(t-k.a)*Math.min(1,dt*9+.12)}P.lieu(k.x,k.z,i,o)}
+  P.lieu(k.x,k.z,k.idx,o);const b2=P.bords(o.s),ad=Math.abs(o.d),lim=b2.e+MARGE-1.75,lin=b2.i-1.9;if(ad>lim||ad<lin){/* panneau du bord, ou panneau au milieu d'une fourche */
+   const dd=ad<lin,cd=k.d<0?-1:1,sg=dd?-cd:Math.sign(o.d),i=o.i,de=o.d-(dd?cd*lin:sg*lim);k.x+=P.tz[i]*de;k.z-=P.tx[i]*de;const t=P.cap(i,k.d),e=ang(k.ma-t),dehors=-e*sg;if(dehors>0&&Math.abs(e)<1.9){if(k.mur<=0){ev("mur",k,Math.sin(Math.min(1.57,dehors))*k.v);k.v*=1-.45*Math.sin(Math.min(1.57,dehors))}k.mur=.35;k.ma=t+e*.15;k.a+=ang(t-k.a)*Math.min(1,dt*9+.12)}P.lieu(k.x,k.z,i,o)}
   const s0=k.s;k.idx=o.i;k.s=o.s;k.d=o.d;k.prog+=P.ecart(o.s,s0);
   /* hauteur : on suit la route, ou on s'envole */
   const h=P.sol(k.s,k.d);if(k.air){k.vy-=PES*dt;k.y+=k.vy*dt;k.air+=dt;if(k.y<=h){if(k.air>.25)ev("pose",k,k.air);k.y=h;k.vy=0;if(k.fig&&k.air>.3){k.boost=Math.max(k.boost,.9);ev("turbo",k,1)}k.air=0;k.fig=0}}
   else{const vy=(h-k.y)/dt;if(vy<k.vy-PES*dt-.5&&k.vy>3){k.air=dt;k.vy=Math.min(k.vy,9.4);k.y+=k.vy*dt;ev("saut",k)}else{k.vy=Math.abs(h-k.y)>.45?0:clamp(vy,-11,11);k.y=h}}
   /* pièces, pochettes, turbos au sol, obstacles */
-  const bas=k.y-P.haut(k.s)<1.9;if(bas&&!k.fin){for(const q of R.pieces)if(q.t<=0&&Math.abs(q.d-k.d)<1.35&&Math.abs(P.ecart(q.s,k.s))<1.3){q.t=7;k.pieces++;k.total=(k.total||0)+1;ev("piece",k,q)}
+  const bas=k.y-P.haut(k.s,k.d)<1.9;if(bas&&!k.fin){for(const q of R.pieces)if(q.t<=0&&Math.abs(q.d-k.d)<1.35&&Math.abs(P.ecart(q.s,k.s))<1.3){q.t=7;k.pieces++;k.total=(k.total||0)+1;ev("piece",k,q)}
    for(const q of R.cadeaux)if(q.t<=0&&Math.abs(q.d-k.d)<1.5&&Math.abs(P.ecart(q.s,k.s))<1.4){q.t=3.5;ev("cadeau",k,q);if(!k.objet&&k.tirage<=0)k.tirage=k.humain?1.1:.8}}
   if(!k.air){for(const q of R.turbos)if(Math.abs(q.d-k.d)<2.5&&Math.abs(P.ecart(q.s,k.s))<3.2){if(k.boost<.5)ev("turbo",k,0);k.boost=Math.max(k.boost,.95)}}
-  if(k.y-P.haut(k.s)<2.2)for(const m of R.mobiles)if(Math.abs(m.d-k.d)<2.1&&Math.abs(P.ecart(m.s,k.s))<2)toucher(k,null,"mobile");
+  if(k.y-P.haut(k.s,k.d)<2.2)for(const m of R.mobiles)if(Math.abs(m.d-k.d)<2.1&&Math.abs(P.ecart(m.s,k.s))<2)toucher(k,null,"mobile");
   /* les tours */
   const to=Math.floor(k.prog/L);if(to>k.tour&&!k.fin){k.tour=to;k.tT=k.tT||[];k.tT.push(R.t);if(to>=tours){k.fin=++R.fini;k.temps=R.t;k.objet=null;ev("fin",k)}else ev("tour",k,to)}}
 
@@ -95,7 +108,7 @@ export function course(C,{niveau=1,joueur=0,rnd=Math.random,tours=TOURS}={}){
   R.classer();if(R.t<0)return;
   for(const k of R.karts)avance(k,dt);
   for(const q of R.cadeaux)q.t-=dt;for(const q of R.pieces)q.t-=dt;
-  for(let i=R.balles.length-1;i>=0;i--){const b=R.balles[i];b.t+=dt;b.s+=64*dt;let c=null,cd=42;for(const k of R.karts){const e=P.ecart(k.s,b.s);if((k!=b.de||b.t>1.5)&&e>-1.5&&e<cd&&!k.fin){cd=e;c=k}}if(c)b.d+=clamp(c.d-b.d,-10*dt,10*dt);b.y=P.haut(b.s);let f=b.t>4.5;if(c&&cd<1.7&&Math.abs(c.d-b.d)<1.5&&c.y-b.y<2){toucher(c,b.de,"ballon");f=true}
+  for(let i=R.balles.length-1;i>=0;i--){const b=R.balles[i];b.t+=dt;b.s+=64*dt;let c=null,cd=42;for(const k of R.karts){const e=P.ecart(k.s,b.s);if((k!=b.de||b.t>1.5)&&e>-1.5&&e<cd&&!k.fin){cd=e;c=k}}if(c)b.d+=clamp(c.d-b.d,-10*dt,10*dt);{const q=P.bords(b.s);if(q.i>.5)b.d=Math.sign(b.d||1)*clamp(Math.abs(b.d),q.i+.8,q.e-.8)}b.y=P.haut(b.s,b.d);let f=b.t>4.5;if(c&&cd<1.7&&Math.abs(c.d-b.d)<1.5&&c.y-b.y<2){toucher(c,b.de,"ballon");f=true}
    if(f){ev("pouf",null,b);R.balles.splice(i,1)}}
   /* les karts se poussent */
   for(let i=0;i<NB;i++)for(let j=i+1;j<NB;j++){const a=R.karts[i],b=R.karts[j],dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz)||.01;if(d<1.75&&Math.abs(a.y-b.y)<1.3){const p=(1.75-d)/2,u=dx/d,v=dz/d;a.x-=u*p;a.z-=v*p;b.x+=u*p;b.z+=v*p;if(a.or>0&&b.or<=0)toucher(b,a,"or");else if(b.or>0&&a.or<=0)toucher(a,b,"or");const q=(b.v-a.v)*.12;a.v+=q;b.v-=q;if((a.humain||b.humain)&&!(R.choc>R.t)){R.choc=R.t+.4;ev("choc",a,b)}}}};
