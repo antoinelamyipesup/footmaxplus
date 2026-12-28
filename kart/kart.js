@@ -1,7 +1,7 @@
 /* Foot Kart : le jeu (images, caméra, boutons, sons, écrans). S'ouvre en plein écran par-dessus l'appli avec ouvrir({…}).
    circuits.js = tracés, piste.js = géométrie, course.js = règles, decor.js = décor, karts.js = karts et pilotes. */
 import * as T from "../golf/three.min.js";
-import{ballon}from"../golf/betes.js";
+import{ballon}from"../golf/betes.js?v=3";
 import{CIRCUITS,COUPES}from"./circuits.js?v=5";
 import{course,OBJETS,NIVEAUX,NB,VMAX,NITRO}from"./course.js?v=5";
 import{orchestre,TEMPO}from"./musique.js?v=5";

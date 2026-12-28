@@ -1,7 +1,7 @@
 /* Foot Kart : les décors réalistes des grands circuits (montagne, ville, grand circuit, canyon).
    decor.js construit la route et le terrain, puis appelle decorer(C, X) ; X contient les outils de decor.js. */
 import * as T from "../golf/three.min.js";
-import{fuse,mat,hasard,bruit,doux,TEMPS,tex,toile,geo,imgFeuilles,imgSapin}from"../golf/monde.js?v=4";
+import{fuse,mat,hasard,bruit,doux,TEMPS,tex,toile,geo,imgFeuilles,imgSapin}from"../golf/monde.js?v=5";
 const TAU=Math.PI*2,clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,lerp=(a,b,t)=>a+(b-a)*t,double=T.DoubleSide;
 const Lam=o=>new T.MeshLambertMaterial(o),VC=o=>Lam({vertexColors:true,...o}),Bas=o=>new T.MeshBasicMaterial({toneMapped:false,...o});
 const B=(x,y,z,a,b,c,col,rx=0,ry=0,rz=0)=>[new T.BoxGeometry(1,1,1),col,mat(x,y,z,a,b,c,rx,ry,rz)];

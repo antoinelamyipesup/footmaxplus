@@ -1,6 +1,6 @@
-/* Foot golf : les animaux et le joueur, fabriqués avec des formes simples. Tous regardent vers +z. */
+/* Foot golf : les animaux et le ballon, fabriqués avec des formes simples. Tous regardent vers +z. */
 import * as T from "./three.min.js";
-import{fuse,mat,hasard,TEMPS}from"./monde.js?v=4";
+import{fuse,mat,hasard,bruit,TEMPS}from"./monde.js?v=5";
 const TAU=Math.PI*2,V=(x,y,z)=>new T.Vector3(x,y,z);
 const S=(x,y,z,a,b,c,col,rx=0,ry=0,rz=0)=>[new T.SphereGeometry(1,20,14),col,mat(x,y,z,a,b,c,rx,ry,rz)];
 const Tu=(pts,r,col,n=20)=>[new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>V(...p))),n,r,9),col];
@@ -72,42 +72,9 @@ export function peupler(M,trou,sons){
   L.push(t=>{let a=ph+t*w,rr=R;if(!mou){const rg=Math.ceil(k/2),co=k%2?1:-1;a-=rg*.035;rr+=co*rg*2.2}o.position.set(c[0]+Math.cos(a)*rr,h+Math.sin(t*.5+k)*(mou?1.5:.5),c[1]+Math.sin(a)*rr);o.rotation.set(0,-a+(w>0?0:Math.PI),mou?(w>0?-.3:.3):-.08);const pl=mou?Math.max(0,Math.sin(t*.4+k*2)):1,f=Math.sin(t*(mou?7:6)+k*.7)*(.12+.5*pl);o.userData.ailes[0].rotation.z=-f-.08;o.userData.ailes[1].rotation.z=f+.08})}
  return(t,dt)=>{for(const f of L)f(t,dt)}}
 
-/* ---------- le ballon ---------- */
-export function ballon(){const c=document.createElement("canvas");c.width=512;c.height=256;const x=c.getContext("2d"),I=x.createImageData(512,256),q=(1+Math.sqrt(5))/2,D=[];for(const a of[-1,1])for(const b of[-q,q])D.push(V(0,a,b),V(a,b,0),V(b,0,a));D.forEach(d=>d.normalize());const p=V();
- for(let j=0;j<256;j++)for(let i=0;i<512;i++){const u=i/512*TAU,v=j/256*Math.PI;p.set(-Math.cos(u)*Math.sin(v),Math.cos(v),Math.sin(u)*Math.sin(v));let m1=-1,m2=-1,n=0;D.forEach((d,k)=>{const e=p.dot(d);if(e>m1){m2=m1;m1=e;n=k}else if(e>m2)m2=e});const o=(j*512+i)*4,noir=m1>.935,j1=Math.abs(m1-.935)<.012||(m1-m2<.018&&!noir);const col=noir?(n%3==0?[255,204,0]:[18,96,60]):j1?[178,182,180]:[250,250,247];I.data.set([...col,255],o)}
- x.putImageData(I,0,0);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;const o=new T.Mesh(new T.SphereGeometry(1,32,22),new T.MeshStandardMaterial({map:t,roughness:.42}));o.castShadow=true;return o}
-
-/* ---------- le joueur : casquette, polo au numéro, chaussettes à losanges comme les vrais joueurs de foot golf ---------- */
-export function joueur(me_){
- const sk=me_.peau||"#e8b98f",ma=me_.maillot||"#ffd400",sh=me_.short||"#14234b",hc=me_.cheveux||"#3a2415",co=me_.coupe||"court",ink=me_.encre||"#111",L=c=>new T.MeshLambertMaterial(typeof c=="string"?{color:c}:c),g=new T.Group();
- const mk=(geo,m,x=0,y=0,z=0)=>{const o=new T.Mesh(geo,typeof m=="string"||!m.isMaterial?L(m):m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;return o},cap=(r,l)=>new T.CapsuleGeometry(r,l,6,14);
- const can=(w,h,f)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"));const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t};
- const los=can(128,128,x=>{x.fillStyle="#ffffff";x.fillRect(0,0,128,128);for(const[a,b,c]of[[32,64,ma],[96,64,"#0b6b3f"],[64,0,"#0b6b3f"],[0,0,ma],[128,0,ma],[64,128,"#0b6b3f"],[0,128,ma],[128,128,ma]]){x.fillStyle=c;x.beginPath();x.moveTo(a,b-60);x.lineTo(a+30,b);x.lineTo(a,b+60);x.lineTo(a-30,b);x.fill()}x.strokeStyle="#222";x.lineWidth=2;x.setLineDash([6,5]);for(const a of[-64,0,64,128])for(const s of[1,-1]){x.beginPath();x.moveTo(a,s>0?0:128);x.lineTo(a+64,s>0?128:0);x.stroke()}});
- const hip=new T.Group();hip.position.y=.92;g.add(hip);
- const bas=mk(cap(.145,.1),sh,0,0,0);bas.scale.set(1.12,1,.85);hip.add(bas);
- const tor=new T.Group();hip.add(tor);tor.position.y=.08;
- const pts=[[.0,.0],[.158,.0],[.165,.1],[.18,.25],[.2,.37],[.185,.45],[.11,.51],[.06,.535],[0,.54]].map(p=>new T.Vector2(...p));
- /* polo : corps rond avec le numéro peint dans le dos */
- const lat=[];{const n=30,P=[],U=[],I=[];pts.forEach(([_])=>0);const q=pts.map(p=>[p.x,p.y]);for(let j=0;j<q.length;j++)for(let i=0;i<=n;i++){const a=i/n*TAU;P.push(Math.sin(a)*q[j][0]*1.08,q[j][1],Math.cos(a)*q[j][0]*.72);U.push(i/n,q[j][1]/.54)}for(let j=0;j<q.length-1;j++)for(let i=0;i<n;i++){const a=j*(n+1)+i;I.push(a,a+1,a+n+1,a+1,a+n+2,a+n+1)}const b=new T.BufferGeometry();b.setAttribute("position",new T.Float32BufferAttribute(P,3));b.setAttribute("uv",new T.Float32BufferAttribute(U,2));b.setIndex(I);b.computeVertexNormals();lat.push(b)}
- tor.add(mk(lat[0],{map:can(512,256,x=>{x.fillStyle=ma;x.fillRect(0,0,512,256);x.fillStyle=sh;x.fillRect(0,246,512,10);x.fillStyle=ink;x.textAlign="center";x.font="800 128px 'Barlow Condensed',Arial Narrow,Arial,sans-serif";x.save();x.translate(256,186);x.scale(.95,1);x.fillText(String(me_.num||10),0,0);x.restore();x.font="800 26px Arial,sans-serif";x.fillText("MAX",256,66)})}));
- const col=mk(new T.TorusGeometry(.07,.022,8,20),"#ffffff",0,.525,0);col.rotation.x=Math.PI/2;tor.add(col,mk(new T.CylinderGeometry(.052,.058,.12,12),sk,0,.56,0));
- const tete=new T.Group();tete.position.y=.72;tor.add(tete);const cr=mk(new T.SphereGeometry(.122,24,18),sk);cr.scale.set(.93,1.1,1);tete.add(cr,mk(new T.SphereGeometry(.03,10,8),sk,.115,-.01,0),mk(new T.SphereGeometry(.03,10,8),sk,-.115,-.01,0),mk(new T.SphereGeometry(.02,10,8),sk,0,-.01,.12));for(const s of[-1,1]){tete.add(mk(new T.SphereGeometry(.016,10,8),"#171310",s*.042,.022,.108));const so=mk(new T.BoxGeometry(.045,.009,.01),hc,s*.044,.056,.112);tete.add(so)}
- const bo=mk(new T.TorusGeometry(.032,.006,6,12,Math.PI),"#8c3b32",0,-.04,.108);bo.rotation.z=Math.PI;tete.add(bo);
- const ch=mk(new T.SphereGeometry(.13,22,16,0,TAU,0,1.75),hc,0,.018,-.014);ch.scale.set(.98,1.06,1.02);ch.rotation.x=-.5;tete.add(ch);
- if(co=="afro")for(let i=0;i<16;i++){const a=i*2.4,y=.02+(i%5)*.03;tete.add(mk(new T.SphereGeometry(.062,10,8),hc,Math.cos(a)*.125,y,Math.sin(a)*.1-.05))}
- if(co=="long")for(let i=0;i<5;i++)tete.add(mk(cap(.035,.17),hc,(i-2)*.045,-.1,-.105+Math.abs(i-2)*.012));
- if(co=="crete")for(let i=0;i<5;i++)tete.add(mk(new T.ConeGeometry(.03,.12,8),hc,0,.17-Math.abs(i-1.5)*.012,.07-i*.045));
- /* casquette de golfeur */
- if(co!="crete"){const c=mk(new T.SphereGeometry(.138,22,12,0,TAU,0,1.45),"#ffffff",0,.045,-.004);c.scale.set(.98,.88,1.03);const v=mk(new T.CylinderGeometry(.115,.115,.012,22,1,false,-1.35,2.7),"#0b6b3f",0,.058,.075);v.scale.z=1.15;v.rotation.x=.12;tete.add(c,v,mk(new T.SphereGeometry(.016,8,8),"#0b6b3f",0,.168,-.004))}
- const membre=(x,y,r1,l1,c1,r2,l2,c2)=>{const a=new T.Group();a.position.set(x,y,0);const u=mk(cap(r1,l1),c1,0,-l1/2-.02,0),b=new T.Group();b.position.y=-l1-.05;const d=mk(cap(r2,l2),c2,0,-l2/2-.01,0);b.add(d);a.add(u,b);return[a,b]};
- const bras=[-1,1].map(s=>{const[a,b]=membre(s*.225,.43,.048,.2,sk,.038,.2,sk);const m=mk(new T.CylinderGeometry(.062,.075,.17,14),ma,0,-.055,0);a.add(m,mk(new T.SphereGeometry(.066,14,10),ma,0,.02,0));b.add(mk(new T.SphereGeometry(.045,12,10),sk,0,-.25,0));tor.add(a);return[a,b,s]});
- const jam=[-1,1].map(s=>{const[a,b]=membre(s*.09,-.03,.068,.3,sk,.052,.3,sk);const sh1=mk(new T.CylinderGeometry(.088,.105,.27,16),sh,0,-.12,0);a.add(sh1);const ch=mk(new T.CylinderGeometry(.062,.05,.32,16,1,true),{map:los},0,-.19,0);b.add(ch,mk(new T.TorusGeometry(.06,.011,8,18).rotateX(Math.PI/2),"#ffffff",0,-.035,0));const p=mk(cap(.045,.13),"#ffffff",0,-.385,.055);p.rotation.x=Math.PI/2;p.scale.set(1,1,.85);const se=mk(new T.BoxGeometry(.085,.022,.23),"#e0262f",0,-.425,.055);b.add(p,se);hip.add(a);return[a,b,s]});
- /* pose(k, t, joie) : k < 0 attend, 0 → 1 = course puis frappe, > 1 = regarde le ballon partir */
- g.userData.pose=(k,t,joie=0)=>{const[bg,bd]=bras,[jg,jd]=jam;hip.rotation.set(0,0,0);hip.position.y=.92;tor.rotation.set(0,0,0);tete.rotation.set(0,0,0);for(const[a,b]of[...bras,...jam]){a.rotation.set(0,0,0);b.rotation.set(0,0,0)}
-  if(joie){const s=Math.abs(Math.sin(t*6));hip.position.y=.92+s*.28*joie;bg[0].rotation.set(0,0,-2.6-.2*Math.sin(t*12));bd[0].rotation.set(0,0,2.6+.2*Math.sin(t*12));jg[1].rotation.x=jd[1].rotation.x=.8*s;jg[0].rotation.x=jd[0].rotation.x=-.4*s;return}
-  if(k<0){const s=Math.sin(t*1.8);tor.scale.y=1+.008*s;tor.rotation.x=.05;tete.rotation.x=.12;bg[0].rotation.set(.12,0,-.5);bd[0].rotation.set(.12,0,.5);bg[1].rotation.set(-1.3,0,.95);bd[1].rotation.set(-1.3,0,-.95);jd[0].rotation.set(-.05,0,.06);jg[0].rotation.set(.05,0,-.06);return}
-  if(k<.62){const p=k/.62*TAU*1.25,s=Math.sin(p);tor.rotation.x=.24;hip.position.y=.9+Math.abs(Math.cos(p))*.045;jd[0].rotation.x=-s*.95;jg[0].rotation.x=s*.95;jd[1].rotation.x=Math.max(0,Math.cos(p))*1.3;jg[1].rotation.x=Math.max(0,-Math.cos(p))*1.3;bd[0].rotation.set(s*.9,0,.15);bg[0].rotation.set(-s*.9,0,-.15);bd[1].rotation.x=bg[1].rotation.x=-1.2;return}
-  /* la frappe du pied droit */
-  const q=Math.min(1,(k-.62)/.38),arm=Math.min(1,q/.45),fr=q<.45?0:Math.min(1,(q-.45)/.55),e=fr*fr*(3-2*fr),fin=k>1?Math.min(1,(k-1)/.9):0,f=1-fin;
-  tor.rotation.set((.2-e*.12)*f,(.35*arm-.75*e)*f,-.1*f);hip.rotation.y=(.25*arm-.5*e)*f;hip.position.y=.9+.02*fin;jd[0].rotation.set((.95*arm-2.15*e)*f,0,.12*f);jd[1].rotation.x=(1.35*arm*(1-e)+.08)*f;jg[0].rotation.x=(-.25+.3*e)*f;jg[1].rotation.x=.28*f;bg[0].rotation.set((-.5-.4*e)*f,0,(-1.15)*f-.12);bd[0].rotation.set((.5-.2*e)*f,0,.8*f+.12);bg[1].rotation.x=bd[1].rotation.x=-.45*f-.1;tete.rotation.x=(.35-.3*e)*f-.08*fin};
- g.userData.pose(-1,0);return g}
+/* ---------- le ballon : panneaux de cuir, coutures en creux, grain et petites traces d'herbe ---------- */
+export function ballon(){const W=1024,H=512,cv=()=>{const c=document.createElement("canvas");c.width=W;c.height=H;return c},c=cv(),b=cv(),x=c.getContext("2d"),y=b.getContext("2d"),I=x.createImageData(W,H),B=y.createImageData(W,H),q=(1+Math.sqrt(5))/2,D=[];for(const a of[-1,1])for(const b of[-q,q])D.push([0,a,b],[a,b,0],[b,0,a]);const l=Math.hypot(1,q);for(const d of D)for(let k=0;k<3;k++)d[k]/=l;
+ for(let j=0;j<H;j++){const v=(j+.5)/H*Math.PI,sv=Math.sin(v),py=Math.cos(v);for(let i=0;i<W;i++){const u=i/W*TAU,px=-Math.cos(u)*sv,pz=Math.sin(u)*sv;let m1=-1,m2=-1,n=0;for(let k=0;k<12;k++){const d=D[k],e=px*d[0]+py*d[1]+pz*d[2];if(e>m1){m2=m1;m1=e;n=k}else if(e>m2)m2=e}
+   const o=(j*W+i)*4,noir=m1>.935,cs=Math.min(Math.abs(m1-.935)*1.5,noir?1:m1-m2),jt=Math.max(0,1-cs/.017),bo=Math.min(1,cs/.07),gr=bruit(px*38+50,py*38+pz*31+50),sa=Math.max(0,bruit(px*3+9,py*3+pz*2.3+9)-.62)*1.1,li=(.93+.07*bo)*(1-.42*jt*jt)*(.985+.03*gr),col=noir?(n%3==0?[255,200,0]:[16,92,56]):[250,250,247];
+   I.data[o]=col[0]*li*(1-sa*.30);I.data[o+1]=col[1]*li*(1-sa*.20);I.data[o+2]=col[2]*li*(1-sa*.52);I.data[o+3]=255;const h=70+110*Math.sqrt(bo)-70*jt+26*gr;B.data[o]=B.data[o+1]=B.data[o+2]=h;B.data[o+3]=255}}
+ x.putImageData(I,0,0);y.putImageData(B,0,0);const t=new T.CanvasTexture(c),t2=new T.CanvasTexture(b);t.colorSpace=T.SRGBColorSpace;t.anisotropy=t2.anisotropy=8;const o=new T.Mesh(new T.SphereGeometry(1,48,32),new T.MeshStandardMaterial({map:t,bumpMap:t2,bumpScale:2.2,roughness:.38}));o.castShadow=true;o.receiveShadow=true;return o}
