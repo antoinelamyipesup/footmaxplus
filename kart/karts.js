@@ -1,6 +1,6 @@
 /* Foot Kart : les karts et les pilotes, fabriqués avec des formes simples. Ils regardent vers +z (leur droite est donc vers −x). */
 import * as T from "../golf/three.min.js";
-import{fuse,mat,tex,toile}from"../golf/monde.js?v=3";
+import{fuse,mat,tex,toile}from"../golf/monde.js?v=4";
 /* finesse des formes : 1 pour les adversaires, 1.7 pour ton kart */
 let Q=1;const q_=n=>Math.round(n*Q);
 /* peinture brillante : le ciel se reflète sur les parties colorées, les pneus restent mats */

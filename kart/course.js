@@ -95,7 +95,7 @@ export function course(C,{niveau=1,joueur=0,rnd=Math.random,tours=TOURS}={}){
   const s0=k.s;k.idx=o.i;k.s=o.s;k.d=o.d;k.prog+=P.ecart(o.s,s0);
   /* hauteur : on suit la route, ou on s'envole */
   const h=P.sol(k.s,k.d);if(k.air){k.vy-=PES*dt;k.y+=k.vy*dt;k.air+=dt;if(k.y<=h){if(k.air>.25)ev("pose",k,k.air);k.y=h;k.vy=0;if(k.fig&&k.air>.3){k.boost=Math.max(k.boost,.9);ev("turbo",k,1)}k.air=0;k.fig=0}}
-  else{const vy=(h-k.y)/dt;if(vy<k.vy-PES*dt-.5&&k.vy>3){k.air=dt;k.vy=Math.min(k.vy,9.4);k.y+=k.vy*dt;ev("saut",k)}else{k.vy=Math.abs(h-k.y)>.45?0:clamp(vy,-11,11);k.y=h}}
+  else{const vy=(h-k.y)/dt;if(vy<k.vy-PES*dt-.5&&k.vy>3){k.air=dt;k.vy=Math.min(k.vy,12.5);k.y+=k.vy*dt;ev("saut",k)}else{k.vy=Math.abs(h-k.y)>.45?0:clamp(vy,-14,14);k.y=h}}
   /* pièces, pochettes, turbos au sol, obstacles */
   const bas=k.y-P.haut(k.s,k.d)<1.9;if(bas&&!k.fin){for(const q of R.pieces)if(q.t<=0&&Math.abs(q.d-k.d)<1.35&&Math.abs(P.ecart(q.s,k.s))<1.3){q.t=7;k.pieces++;k.total=(k.total||0)+1;ev("piece",k,q)}
    for(const q of R.cadeaux)if(q.t<=0&&Math.abs(q.d-k.d)<1.5&&Math.abs(P.ecart(q.s,k.s))<1.4){q.t=3.5;ev("cadeau",k,q);if(!k.objet&&k.tirage<=0)k.tirage=k.humain?1.1:.8}}
