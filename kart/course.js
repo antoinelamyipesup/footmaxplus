@@ -1,5 +1,5 @@
 /* Foot Kart : les règles de la course (conduite, adversaires, bonus). Aucun dessin ici : on peut donc la tester sans écran. */
-import{piste,MARGE,ELAN}from"./piste.js?v=6";
+import{piste,MARGE,ELAN}from"./piste.js?v=7";
 const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,TAU=Math.PI*2,ang=a=>Math.atan2(Math.sin(a),Math.cos(a));
 /* ---- réglages ---- */
 export const VMAX=40,PES=30,TOURS=3,NB=8;

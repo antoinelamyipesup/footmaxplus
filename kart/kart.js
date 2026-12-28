@@ -2,11 +2,11 @@
    circuits.js = tracés, piste.js = géométrie, course.js = règles, decor.js = décor, karts.js = karts et pilotes. */
 import * as T from "../golf/three.min.js";
 import{ballon}from"../golf/betes.js?v=3";
-import{CIRCUITS,COUPES}from"./circuits.js?v=6";
-import{course,OBJETS,NIVEAUX,NB,VMAX,NITRO}from"./course.js?v=6";
-import{orchestre,TEMPO}from"./musique.js?v=6";
-import{construireCircuit,pingouin,crabe,rond}from"./decor.js?v=6";
-import{kart,PILOTES,pochette,piece,carton,reflets}from"./karts.js?v=6";
+import{CIRCUITS,COUPES}from"./circuits.js?v=7";
+import{course,OBJETS,NIVEAUX,NB,VMAX,NITRO}from"./course.js?v=7";
+import{orchestre,TEMPO}from"./musique.js?v=7";
+import{construireCircuit,pingouin,crabe,rond}from"./decor.js?v=7";
+import{kart,PILOTES,pochette,piece,carton,reflets}from"./karts.js?v=7";
 const TAU=Math.PI*2,clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,lerp=(a,b,t)=>a+(b-a)*t,ang=a=>Math.atan2(Math.sin(a),Math.cos(a)),DT=1/60;
 export const POINTS=[10,8,6,5,4,3,2,1];
 export const eme=n=>n==1?"1er":n+"e";
@@ -103,7 +103,7 @@ export function ouvrir(o={}){
  function fumees(dt){const F=M.fu,A=F.g.attributes;F.m.uniforms.h.value=ren.domElement.height;F.v.forEach((v,i)=>{if(v.t>0){v.t-=dt;v.x+=v.vx*dt;v.y+=v.vy*dt;v.z+=v.vz*dt;const q=1-Math.max(0,v.t)/v.d;A.position.setXYZ(i,v.x,v.y,v.z);A.aC.setXYZW(i,v.r,v.g,v.b,v.t>0?v.al*(1-q)*Math.min(1,q*8+.2):0);A.aS.setX(i,v.ta*(.5+q*1.7))}});for(const k in A)A[k].needsUpdate=true}
  /* un morceau de trace va exactement du point précédent au point actuel */
  function trace(a,b){const R_=M.tr,x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],l=Math.hypot(x,z);if(l>4||l<.05)return;O.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);O.rotation.set(-Math.atan2(y,l),Math.atan2(x,z),0,"YXZ");O.scale.set(1,1,Math.hypot(l,y));O.updateMatrix();O.rotation.order="XYZ";O.scale.setScalar(1);R_.I.setMatrixAt(R_.i,O.matrix);R_.i=(R_.i+1)%R_.n;R_.I.count=Math.min(R_.n,R_.I.count+1);R_.I.instanceMatrix.needsUpdate=true}
- function courir(ci,attr){charger(ci);const C=CIRCUITS[ci];if(V){M.scene.remove(V);V.traverse(q=>{if(q.geometry&&q.isInstancedMesh)q.dispose()})}V=new T.Group();M.scene.add(V);
+ function courir(ci,attr){charger(ci);const C=CIRCUITS[ci];M.feux&&M.feux(-1);M.ecran&&M.ecran("FOOT KART",C.nom.toUpperCase());if(V){M.scene.remove(V);V.traverse(q=>{if(q.geometry&&q.isInstancedMesh)q.dispose()})}V=new T.Group();M.scene.add(V);
   R=course(C,{niveau:attr?1:J.niv,joueur:attr?-1:0,rnd:o.rnd||Math.random});if(attr){R.t=-.02}
   const j=o.joueur||{};K=R.karts.map((k,i)=>{const d=k.humain?{tete:"humain",look:{peau:j.peau,coupe:j.coupe,cheveux:j.cheveux},c:j.couleur||"#ffd400",m:j.maillot||"#ffffff",court:j.short,n:j.num||10,nom:"Toi"}:{...PILOTES[(i+PILOTES.length-1)%PILOTES.length]};if(!k.humain){d.tete=d.id}d.leger=J.leger;d.fin=J.leger?1:k.humain?1.8:1.1;const g=kart(d);g.userData.d=d;g.userData.jaune=carton("#ffd400");g.userData.rouge=carton("#e01f2d");for(const q of[g.userData.jaune,g.userData.rouge]){q.position.y=2.9;g.add(q)}k.nom=d.nom;k.c=d.c;V.add(g);return g});
   const inst=([g,m],n)=>{const I=new T.InstancedMesh(g,m,n);I.frustumCulled=false;I.castShadow=true;V.add(I);return I};V.cad=inst(pochette(),R.cadeaux.length);V.pie=inst(piece(),R.pieces.length);V.balles=[];
@@ -143,7 +143,7 @@ export function ouvrir(o={}){
  /* ---- ce qui se passe pendant la course ---- */
  const FEU=["#ffd400","#ff8a1e","#ffffff"],CONF=["#ffd400","#e23b32","#ffffff","#2a9dff","#43c463","#ff6bd0"];
  function evenements(){const m=R.moi;for(const[n,k,a,b]of R.ev){const c=k&&k==m,pres=k&&m&&Math.hypot(k.x-m.x,k.z-m.z)<26;
-   if(n=="compte"){dire(String(k),800,1);son.bip(0)}else if(n=="go"){if(m){dire("PARTEZ !",900);son.bip(1);aider("");if((o.vu||0)<=2)J.lec=1}}else if(n=="canon"){dire("Départ canon !",1100);son.turbo(2)}
+   if(n=="compte"){dire(String(k),800,1);son.bip(0);M.feux&&M.feux(k)}else if(n=="go"){M.feux&&M.feux(0);if(m){dire("PARTEZ !",900);son.bip(1);aider("");if((o.vu||0)<=2)J.lec=1}}else if(n=="canon"){dire("Départ canon !",1100);son.turbo(2)}
    else if(n=="touche"){eclat(k.x,k.y+1,k.z,26,FEU,6,.7);if(c){son.touche();J.sec=.5;dire(b=="ballon"?"Touché !":b=="mobile"?"Boum !":"Bousculé !",1000)}else if(pres)son.choc(.3);if(a==m&&!c&&m){dire(b=="ballon"?`But sur ${k.nom} !`:`${k.nom} est touché !`,1100);son.recu()}}
    else if(n=="pare"){eclat(k.x,k.y+1,k.z,20,["#6fe3ff","#fff"],6,.6);if(c){son.pare();dire("🛡️ Protégé !",1000)}}
    else if(n=="turbo"){if(c){son.turbo(a);J.zoom=1}if(pres)eclat(k.x,k.y+.5,k.z,10,FEU,4,.4)}
@@ -201,10 +201,10 @@ export function ouvrir(o={}){
    else{J.cf=0;const di=k.derive*(-.13);J.ca+=ang(k.a+di-J.ca)*(dt?1-Math.exp(-dt*(k.tete>0?1:6.5)):1);dist=J.port?7.5:6.8;ht=J.port?3.5:2.85;/* grand saut : la caméra recule et monte pour voir le vide */J.vl=lerp(J.vl||0,k.vol?1:0,Math.min(1,dt*(k.vol?3.2:2.4)));dist+=J.vl*(calme?2:4.2);ht+=J.vl*(calme?1.5:4.4);if(R.t<-.4&&!calme){const e=clamp((R.t+3.6)/2.7),f=e*e*(3-2*e);dist+=(1-f)*7;ht+=(1-f)*4;J.ca=k.a+(1-f)*1.5}
     J.zoom=Math.max(0,(J.zoom||0)-dt*1.2);const bo=k.boost>0||k.or>0;J.bo=lerp(J.bo||0,k.nitro>0?1.45:bo?1:0,Math.min(1,dt*4));J.cy=J.cy==null||!dt?k.y:lerp(J.cy,k.y,1-Math.exp(-dt*(k.air?5:14)));const x=k.x-Math.sin(J.ca)*dist,z=k.z-Math.cos(J.ca)*dist;let y=Math.max(J.cy+ht,M.haut(x,z)+1);cam.position.set(x,y,z);
     J.sec=Math.max(0,J.sec-dt);if(J.sec&&!calme){cam.position.x+=(Math.random()-.5)*J.sec*.5;cam.position.y+=(Math.random()-.5)*J.sec*.5}vL.set(k.x+Math.sin(J.ca)*av,J.cy+(J.port?.35:.95)-J.vl*3.2,k.z+Math.cos(J.ca)*av);cam.fov=(J.port?73:57)+J.bo*(calme?3:13)+J.vl*(calme?2:8)}}
-  cam.lookAt(vL);cam.updateProjectionMatrix();cam.updateMatrixWorld();const c=J.e=="menu"?k:m;if(J.intro>0&&M.RV&&M.RV[0])M.ombres(M.RV[0].o.x,M.RV[0].yr,M.RV[0].o.z);else M.ombres(c.x+Math.sin(J.ca)*(J.e=="course"&&!J.finT?20:0),c.y,c.z+Math.cos(J.ca)*(J.e=="course"&&!J.finT?20:0))}
+  cam.lookAt(vL);cam.updateProjectionMatrix();cam.updateMatrixWorld();/* le public et l'hélicoptère suivent ce kart */M.cible=k;M.regard&&M.regard.set(k.x,k.z);const c=J.e=="menu"?k:m;if(J.intro>0&&M.RV&&M.RV[0])M.ombres(M.RV[0].o.x,M.RV[0].yr,M.RV[0].o.z);else M.ombres(c.x+Math.sin(J.ca)*(J.e=="course"&&!J.finT?20:0),c.y,c.z+Math.cos(J.ca)*(J.e=="course"&&!J.finT?20:0))}
  function flocons(dt){const N=M.neige;if(!N)return;const A=N.geometry.attributes.position,c=cam.position;for(let i=0;i<A.count;i++){let x=A.getX(i)+Math.sin(J.t+i)*dt*.8,y=A.getY(i)-dt*(2+i%5*.4),z=A.getZ(i);x=c.x-20+(((x-c.x+20)%40)+40)%40;y=c.y-14+(((y-c.y+14)%40)+40)%40;z=c.z-20+(((z-c.z+20)%40)+40)%40;A.setXYZ(i,x,y,z)}A.needsUpdate=true}
  function image(dt){camera(dt);placer(dt);eclats(dt);fumees(dt);flocons(dt);M.avant(J.t,cam);ren.render(M.scene,cam);J.nf=(J.nf||0)+1;if(J.e=="course"&&R.moi)tableau()}
- function tableau(){const m=R.moi,to=clamp(m.tour+1,1,R.tours),h=J.maj||(J.maj={});const mis=(n,v,f)=>{if(h[n]!==v){h[n]=v;f(v)}};mis("to",to,v=>$(".tr").textContent=`Tour ${v}/${R.tours}`);mis("pc",m.pieces,v=>$(".pc").textContent=`🪙 ${v}`);
+ function tableau(){const m=R.moi,to=clamp(m.tour+1,1,R.tours),h=J.maj||(J.maj={});const mis=(n,v,f)=>{if(h[n]!==v){h[n]=v;f(v)}};mis("to",to,v=>$(".tr").textContent=`Tour ${v}/${R.tours}`);if(M.ecran&&R.t>0){const p3=R.ordre.slice(0,3);mis("ec",(m.fin?"f":to)+p3.map(k=>k.i).join(),()=>M.ecran(m.fin?"ARRIVÉE !":`TOUR ${to}/${R.tours}`,p3.map((k,i)=>`${i+1}. ${k.nom}`).join("   ")))}mis("pc",m.pieces,v=>$(".pc").textContent=`🪙 ${v}`);
   mis("rg",m.rang,v=>{rang.innerHTML=v==1?"1<small>er</small>":v+"<small>e</small>";rang.classList.add("bouge");setTimeout(()=>rang.classList.remove("bouge"),160)});
   if(m.tirage>0){const L=Object.values(OBJETS);h.ob=null;bO.textContent=L[Math.floor(J.t*14)%L.length][0];bO.className="obj"}else mis("ob",m.objet||"",v=>{bO.innerHTML=v?`${OBJETS[v][0]}<small>${OBJETS[v][2]}</small>`:"";bO.className="obj "+(v?"pret":"vide");bO.setAttribute("aria-label",v?"Utiliser : "+OBJETS[v][1]:"Pas de bonus")});
   /* effets en cours, avec le temps qui reste */

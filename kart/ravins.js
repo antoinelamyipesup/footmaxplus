@@ -2,8 +2,8 @@
    cadres(P, C) calcule la forme de chaque ravin ; batir(X) fabrique ce qu'on voit (X = les outils de decor.js). */
 import * as T from "../golf/three.min.js";
 import{fuse,mat,bruit,doux,tex,toile}from"../golf/monde.js?v=5";
-import{roche,rocher}from"./mondes.js?v=6";
-import{MARGE,ELAN}from"./piste.js?v=6";
+import{roche,rocher}from"./mondes.js?v=7";
+import{MARGE,ELAN}from"./piste.js?v=7";
 const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,lerp=(a,b,t)=>a+(b-a)*t,double=T.DoubleSide;
 const Lam=o=>new T.MeshLambertMaterial(o),Bas=o=>new T.MeshBasicMaterial({toneMapped:false,...o}),VC=o=>Lam({vertexColors:true,...o});
 const B=(x,y,z,a,b,c,col,rx=0,ry=0,rz=0)=>[new T.BoxGeometry(1,1,1),col,mat(x,y,z,a,b,c,rx,ry,rz)];
