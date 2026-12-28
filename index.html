@@ -2314,6 +2314,12 @@ const MX=138,MY=360,MW=120,MR=32,MRD=MY+MR,MFALL=76;
 const MST=["","🌇 Coucher de soleil !","🌃 La ville la nuit !","🌙 Tu roules sur la Lune !","🌈 Bienvenue sur la planète Max !"];
 const MCO=["#e0262f","#1f6fe0","#17a35b","#ff8a1f","#8a35d6","#1c1f26"],MTR=["SALTO !","SANS LES MAINS !"];
 let J2=null,mRaf=0,mLast=0;const MBG={};
+/* sons de la moto : doux, sans grave ni bourdonnement. mBell = petite note de marimba, mAir = souffle léger quand la roue se lève */
+let mBus=null,mNoi=null;
+function mOut(){if(!jSon||!jAC)return null;if(!mBus||mBus.context!=jAC){const f=jAC.createBiquadFilter(),h=jAC.createBiquadFilter();f.type="lowpass";f.frequency.value=2600;h.type="highpass";h.frequency.value=240;h.connect(f);f.connect(jAC.destination);mBus=h;mNoi=jAC.createBuffer(1,jAC.sampleRate*.3|0,jAC.sampleRate);const b=mNoi.getChannelData(0);for(let i=0;i<b.length;i++)b[i]=Math.random()*2-1}return mBus}
+function mBell(f,v=.1,w=0,d=.38){try{const o=mOut();if(!o)return;const t=jAC.currentTime+w;[[1,v,d],[3.9,v*.14,.07]].forEach(([k,a,l])=>{const n=jAC.createOscillator(),g=jAC.createGain();n.frequency.value=f*k;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(a,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+l);n.connect(g);g.connect(o);n.start(t);n.stop(t+l+.02)})}catch(e){}}
+function mAir(){try{const o=mOut();if(!o)return;const t=jAC.currentTime,n=jAC.createBufferSource(),f=jAC.createBiquadFilter(),g=jAC.createGain();n.buffer=mNoi;f.type="bandpass";f.Q.value=.9;f.frequency.setValueAtTime(700,t);f.frequency.exponentialRampToValueAtTime(1700,t+.2);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.05,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+.24);n.connect(f);f.connect(g);g.connect(o);n.start(t);n.stop(t+.26)}catch(e){}}
+const MGA=[392,440,494,587,659,784,880,988],mTune=(a,g=.09)=>a.forEach((f,i)=>mBell(f,.085,i*g,.45));
 const mRec=()=>+(LS.get("fmmoto")||0);
 const mWh=a=>{const r=a*Math.PI/180;return[MX+MW*Math.cos(r),MY-MW*Math.sin(r)]};
 /* où est la moto : F = {sl: pente en degrés, L: avancement dans le looping (0 à 1) ou rien} */
@@ -2359,7 +2365,7 @@ function mNext(from,T){const j=J2,n=j.n,x=mX(),R=(a,b)=>a+Math.random()*(b-a),m=
  /* très rarement, une chandelle : le ballon part super haut */
  if(!T&&!k&&!lp&&n>=6&&Math.random()<.035){k="haut";t=1.9}
  if(!T&&!lp&&k!="haut")t*=1-.13*x;
- t=T||t;const F=mFut(t);if(!F.L)q=Math.min(q,64-F.sl);j.h=mHop(from,q,t,k=="plage"?380:MG,F);j.h.lv=lv;j.h.k=k;j.h.w=k=="tour"?pick([-1,1])*42:0;if(k)jNote(k=="feu"?300:700,k=="feu"?900:1200,.18,.07);
+ t=T||t;const F=mFut(t);if(!F.L)q=Math.min(q,64-F.sl);j.h=mHop(from,q,t,k=="plage"?380:MG,F);j.h.lv=lv;j.h.k=k;j.h.w=k=="tour"?pick([-1,1])*42:0;if(k)mTune(k=="feu"?[587,784]:[784,988],.07);
  /* de temps en temps une bosse sur la route, visible à l'avance */
  if(!T&&n>=8&&!j.flat&&j.bump==null&&Math.random()<.08+.18*x)j.bump=MX+j.sp*1.4}
 function mNew(){J2={on:true,n:0,lives:3,combo:0,best:0,tr:0,a:0,w:0,h:null,rot:0,fx:[],pops:[],shake:0,st:0,bgk:1,flash:0,trail:[],time:0,dist:0,over:0,pause:false,trick:0,trk:0,crash:0,bonus:0,up:0,bump:null,sp:0,wr:0,rs:-5,sq:0,sl:0,z:1,seg:[[-3000,4200,0,0]],flat:false,loop:null,nl:5,r0:mRec()};
@@ -2368,21 +2374,21 @@ const mPop=(t,x,y,c,sz=34)=>{if(J2.pops.length>3)J2.pops.shift();J2.pops.push({t
 function mBurst(x,y,n,cols){if(JCALM)return;for(let i=0;i<n;i++){const a=Math.random()*6.28,v=60+Math.random()*190;J2.fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,c:cols[i%cols.length],a:0,l:.45+Math.random()*.35,r:2+Math.random()*3})}}
 function mTap(){const j=J2;if(!j||!j.on)return;if(j.pause){j.pause=false;mGo();return}if(j.trick||j.crash||j.over)return;
  /* plus la roue est déjà haute, moins le coup de gaz lève la moto ; taper sans arrêt fait quand même basculer */
- j.w=Math.max(j.w*.4,0)+165*(1-j.a/125);j.a=Math.max(j.a,.5);jNote(85,210,.26,.16,"sawtooth");
+ j.w=Math.max(j.w*.4,0)+165*(1-j.a/125);j.a=Math.max(j.a,.5);mAir();
  if(!JCALM)for(let i=0;i<5;i++)j.fx.push({x:MX-22,y:MRD-4,vx:-60-Math.random()*110,vy:-20-Math.random()*60,c:"#d9d4c8",a:0,l:.4,r:3+Math.random()*3})}
-function mHit(pos,perf){const j=J2,h=j.h,kb=JKB[h.k],lp=mIn()&&j.loop.p>0;j.n++;let T=0;if(kb&&kb[2]){j.bonus+=kb[2];mBurst(pos[0],pos[1],16,[kb[1],"#fff"])}j.sq=1;j.rs=-7-Math.random()*5;jNote(190,70,.12,.5);
- if(perf){j.combo++;const f=JGA[(j.combo-1)%10];jNote(f,f,.22,.12,"triangle");j.best=Math.max(j.best,j.combo);mBurst(pos[0],pos[1],14,["#ffd400","#fff","#ff9f1a"]);
-  if(j.combo%5==0&&!lp){j.trk=j.tr%2;j.tr++;j.trick=.001;T=1.45;j.bump=null;j.pops=[];mPop(MTR[j.trk]+" +5 🪙",200,150,"#ffd400",38);jTune([784,988,1175]);if(j.combo%10==0&&j.lives<3&&j.up<2){j.up++;j.lives++;mPop("+1 ❤️",200,196,"#fff",30)}}else mPop("PARFAIT !",pos[0],pos[1]-44,"#ffd400",30)}
+function mHit(pos,perf){const j=J2,h=j.h,kb=JKB[h.k],lp=mIn()&&j.loop.p>0;j.n++;let T=0;if(kb&&kb[2]){j.bonus+=kb[2];mBurst(pos[0],pos[1],16,[kb[1],"#fff"])}j.sq=1;j.rs=-7-Math.random()*5;if(!perf)mBell(440,.1,0,.2);
+ if(perf){j.combo++;mBell(MGA[Math.min(7,j.combo-1)],.13);j.best=Math.max(j.best,j.combo);mBurst(pos[0],pos[1],14,["#ffd400","#fff","#ff9f1a"]);
+  if(j.combo%5==0&&!lp){j.trk=j.tr%2;j.tr++;j.trick=.001;T=1.45;j.bump=null;j.pops=[];mPop(MTR[j.trk]+" +5 🪙",200,150,"#ffd400",38);mTune([587,784,988]);if(j.combo%10==0&&j.lives<3&&j.up<2){j.up++;j.lives++;mPop("+1 ❤️",200,196,"#fff",30)}}else mPop("PARFAIT !",pos[0],pos[1]-44,"#ffd400",30)}
  else{j.combo=0;mBurst(pos[0],pos[1],5,["#fff"]);mPop("BIEN !",pos[0],pos[1]-44,"#fff",26)}
- if(lp){j.bonus+=5;j.pops=[];mPop((perf?"PARFAIT":"BIEN")+" ! +5 🪙",285,250,"#ffd400",34);jTune([659,880,1175],.06)}
+ if(lp){j.bonus+=5;j.pops=[];mPop((perf?"PARFAIT":"BIEN")+" ! +5 🪙",285,250,"#ffd400",34);mTune([587,784],.07)}
  try{if(navigator.vibrate)navigator.vibrate(perf?18:9)}catch(e){}
- if(j.r0>=5&&j.n==j.r0+1){j.pops=j.pops.slice(-1);mPop("🏆 RECORD BATTU !",200,235,"#4dff88",32);jTune([659,784,1047,1319]);for(let i=0;i<4;i++)mBurst(60+i*93,120,12,["#ffd400","#ff3d2e","#4aa3ff","#4dff88"])}
+ if(j.r0>=5&&j.n==j.r0+1){j.pops=j.pops.slice(-1);mPop("🏆 RECORD BATTU !",200,235,"#4dff88",32);mTune([587,659,784,988]);for(let i=0;i<4;i++)mBurst(60+i*93,120,12,["#ffd400","#ff3d2e","#4aa3ff","#4dff88"])}
  const s=jStage(j.n);if(s!=j.st){j.st=s;j.bgk=0;j.flash=1;mPop(MST[s],200,110,"#fff",30)}
  /* un looping toutes les 12 touches environ : la route devient plate juste avant */
  if(j.n>=j.nl-2&&!j.flat){j.flat=true;const S=j.seg;while(S.length>1&&S[S.length-1][0]>j.dist+700)S.pop()}
- if(j.n>=j.nl&&!T&&!j.loop){mRoad(j.dist+5200);const D=j.dist+j.sp*.45;if(j.seg.every(z=>z[0]+z[1]<j.dist-150||z[0]>D+3600||!z[3])){j.loop={D,p:0};j.bump=null;j.bonus+=10;mNext(pos);j.pops=[];mPop("LOOPING ! +10 🪙",200,265,"#ffd400",40);jTune([523,659,784,1047,1319]);return}}
+ if(j.n>=j.nl&&!T&&!j.loop){mRoad(j.dist+5200);const D=j.dist+j.sp*.45;if(j.seg.every(z=>z[0]+z[1]<j.dist-150||z[0]>D+3600||!z[3])){j.loop={D,p:0};j.bump=null;j.bonus+=10;mNext(pos);j.pops=[];mPop("LOOPING ! +10 🪙",200,265,"#ffd400",40);mTune([392,494,587,784]);return}}
  mNext(pos,T)}
-function mLose(msg){const j=J2;j.lives--;j.combo=0;j.shake=.35;j.bump=null;jNote(240,60,.4,.3,"sawtooth");if(j.pops.length>1)j.pops=[];mPop(msg,200,175,"#ff8a80",38);if(j.lives<=0)j.over=.001}
+function mLose(msg){const j=J2;j.lives--;j.combo=0;j.shake=.35;j.bump=null;mBell(440,.1,0,.3);mBell(330,.1,.14,.45);if(j.pops.length>1)j.pops=[];mPop(msg,200,175,"#ff8a80",38);if(j.lives<=0)j.over=.001}
 function mEnd(){const j=J2;j.on=false;j.end=true;const old=mRec();j.rec=j.n>old;if(j.rec)LS.set("fmmoto",j.n);
  j.pc=j.n+j.tr*5+j.bonus;j.pk=jPacks(j.n);if(CG){cFix();CG.pc+=j.pc;for(let i=0;i<j.pk;i++)CG.pk.push("cla");cSave()}
  mOver();badgeCheck()}
@@ -2397,15 +2403,15 @@ function mStep(dt){const j=J2,h=j.h;j.time+=dt;
  /* la moto */
  if(j.crash){j.crash+=dt;j.a=Math.min(98,j.a+90*dt);if(j.crash>1.15&&!j.over){j.crash=0;j.a=j.w=0;j.h=mThrow()}}
  else if(j.trick){j.trick+=dt/.85;j.a+=((j.trk?48:0)-j.a)*Math.min(1,dt*9);if(j.trick>=1){j.trick=0;j.w=0}}
- else if(j.a>0||j.w>0){j.w-=300*dt;j.a+=j.w*dt;if(j.a<=0){j.a=0;j.w=0;if(!j.over)jNote(120,60,.08,.12)}
+ else if(j.a>0||j.w>0){j.w-=300*dt;j.a+=j.w*dt;if(j.a<=0){j.a=0;j.w=0;}
   if(lp&&j.a>60){j.a=60;j.w=Math.min(j.w,0)}/* dans le looping on ne peut pas basculer */
-  if(j.a>=MFALL&&!j.over){j.crash=.001;jTune([500,380,260],.12);mLose("TROP HAUT !")}}
- if(j.bump!=null){const b=j.bump;j.bump-=j.sp*dt;if(b>MX&&j.bump<=MX&&!j.crash&&!j.trick){j.w=Math.max(j.w,0)+60;j.a=Math.max(j.a,.5);j.shake=.12;jNote(150,80,.1,.25);mPop("BOSSE !",MX,250,"#ffb35c",28)}if(j.bump<-60)j.bump=null}
+  if(j.a>=MFALL&&!j.over){j.crash=.001;mLose("TROP HAUT !")}}
+ if(j.bump!=null){const b=j.bump;j.bump-=j.sp*dt;if(b>MX&&j.bump<=MX&&!j.crash&&!j.trick){j.w=Math.max(j.w,0)+60;j.a=Math.max(j.a,.5);j.shake=.12;mPop("BOSSE !",MX,250,"#ffb35c",28)}if(j.bump<-60)j.bump=null}
  /* le ballon */
  const lq=mIn()&&j.loop.p>0,w=mWP(j.a,{sl:j.sl,L:lq?j.loop.p:0}),gy=MRD-15-mH(j.dist+j.ball[0]-MX)+mH(j.dist);let d;if(j.crash&&!h.free){mFree(h);h.lost=true}
  if(h.free){h.free+=dt;h.vy+=h.g*dt;j.ball[0]+=h.vx*dt;j.ball[1]+=h.vy*dt;
   /* vg = vitesse de la route sous le ballon (elle monte ou descend selon la pente) */const vg=h.gy==null?0:Math.max(-400,Math.min(400,(gy-h.gy)/dt)),rv=h.vy-vg;h.gy=gy;
-  if(j.ball[1]>=gy){j.ball[1]=gy;if(rv>0)h.vy=vg-.62*rv;if(rv>65){h.vx=h.vx*.5-j.sp*.2;j.rs=9;j.sq=.8;jNote(150,60,.09,.25)}
+  if(j.ball[1]>=gy){j.ball[1]=gy;if(rv>0)h.vy=vg-.62*rv;if(rv>65){h.vx=h.vx*.5-j.sp*.2;j.rs=9;j.sq=.8;mBell(330,.05,0,.12)}
    if(!h.lost){h.lost=true;h.free=.001;mBurst(j.ball[0],MRD-6,8,["#fff","#c9ccd6"]);if(!j.over)mLose(h.msg||(j.a>h.q?"ROUE TROP HAUTE !":"LÈVE LA ROUE !"))}}
   if(h.lost&&h.free>.85&&!j.crash&&!j.over)j.h=mThrow()}
  else{h.t+=dt;j.ball=mPos(h,h.t);d=Math.hypot(j.ball[0]-w[0],j.ball[1]-w[1]);
@@ -2529,7 +2535,7 @@ function mOver(){const o=$("#mov");if(!o)return;const j=J2,r=mRec();o.hidden=!!(
  if(j&&j.end){const nx=JPK.find(p=>p[0]>j.n);
   o.innerHTML=`<div class="jgc"><b class="jgtt">${j.rec?"🏆 Nouveau record !":j.n>=20?"👏 Bien joué !":"Fin de la balade !"}</b><div class="jgn">${j.n}<small>touche${j.n>1?"s":""}</small></div><p>${j.rec?"":`Ton record : <b>${r}</b>. `}Meilleure série parfaite : <b>${j.best}</b></p><p>${CG?(j.pc?`Tu gagnes <b>+${j.pc} 🪙</b>${j.pk?` et <b>+${j.pk} Pochette${j.pk>1?"s":""} classique${j.pk>1?"s":""}</b>`:""}.`:"Lève la roue juste avant que le ballon arrive."):"Commence Cartes Max pour gagner des pièces et des pochettes à moto."}${nx?`<br><small>${j.pk?"Encore une pochette":"Une pochette"} à ${nx[0]} touches !</small>`:""}</p><div class="cbtns"><button class="cta" id="mgGo" type="button">Rejouer</button>${CG&&j.pk?'<button class="ghost" id="mgPk" type="button">🎁 Pochettes</button>':""}</div>${foot}</div>`}
  else o.innerHTML=`<div class="jgc"><b class="jgtt">🏍️ Moto en roue arrière</b><p>Touche l'écran pour <b>lever la roue avant</b> et taper le ballon avec ! Vise le cercle : quand il devient vert, c'est parfait.</p><p>Si tu tapes trop, la moto bascule en arrière. 5 « parfaits » d'affilée = une figure ! Dans les loopings aussi, tu peux taper le ballon.</p>${r?`<p>🏆 Ton record : <b>${r}</b></p>`:""}<div class="cbtns"><button class="cta" id="mgGo" type="button">Jouer</button></div>${foot}</div>`;
- $("#mgMe").onclick=()=>{mIdle();jEdit(o,mDraw,mOver,1)};$("#mgSn").onclick=()=>{jSon=!jSon;LS.set("fmjson",jSon?"1":"0");if(jSon){jAudio();jTune([659,880])}mOver();$("#mgSn").focus({preventScroll:true})};
+ $("#mgMe").onclick=()=>{mIdle();jEdit(o,mDraw,mOver,1)};$("#mgSn").onclick=()=>{jSon=!jSon;LS.set("fmjson",jSon?"1":"0");if(jSon){jAudio();mTune([587,784])}mOver();$("#mgSn").focus({preventScroll:true})};
  $("#mgGo").onclick=()=>{jAudio();mNew();mOver();const c=$("#mcv"),hd=$("header");scrollTo({top:c.getBoundingClientRect().top+scrollY-(hd?hd.offsetHeight:0)-8});c.focus({preventScroll:true});mGo()};
  const pk=$("#mgPk");if(pk)pk.onclick=()=>{jg="carte";cMode="pk";renderJeux()}}
 function renderMoto(){const el=$("#jmoto");if(!$("#mcv")){el.innerHTML=`<div class="jgb"><canvas id="mcv" class="jcv" tabindex="0" role="button" aria-label="Lever la roue avant de la moto"></canvas><div id="mov" class="jov"></div></div>`;
@@ -2708,7 +2714,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 </script>
 <script>
 /* Mise à jour automatique (appli sur l'écran d'accueil) */
-var APPV="2026-12-28.4";
+var APPV="2026-12-28.5";
 /* les boutons ronds (thème, son) se poussent quand on fait défiler, puis reviennent */
 (()=>{let t=0,y=scrollY;addEventListener("scroll",()=>{if(Math.abs(scrollY-y)<8)return;y=scrollY;document.body.classList.add("fabh");clearTimeout(t);t=setTimeout(()=>document.body.classList.remove("fabh"),800)},{passive:true})})();
 (function(){let busy=false,last=0;async function chk(){const now=Date.now();if(busy||now-last<30000||!/^https?:/.test(location.protocol))return;busy=true;last=now;
