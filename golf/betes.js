@@ -1,6 +1,6 @@
 /* Foot golf : les animaux et le joueur, fabriqués avec des formes simples. Tous regardent vers +z. */
 import * as T from "./three.min.js";
-import{fuse,mat,hasard,TEMPS}from"./monde.js";
+import{fuse,mat,hasard,TEMPS}from"./monde.js?v=4";
 const TAU=Math.PI*2,V=(x,y,z)=>new T.Vector3(x,y,z);
 const S=(x,y,z,a,b,c,col,rx=0,ry=0,rz=0)=>[new T.SphereGeometry(1,20,14),col,mat(x,y,z,a,b,c,rx,ry,rz)];
 const Tu=(pts,r,col,n=20)=>[new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>V(...p))),n,r,9),col];
