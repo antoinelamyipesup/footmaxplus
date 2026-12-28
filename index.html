@@ -2561,8 +2561,8 @@ function renderGolf(){const r=gSv().r||{},L=GNM.filter(g=>r[g[0]]!=null);$("#jgo
 let kJeu=null,kLoad=false;const kSv=()=>LSJ("fmkart",{}),kMaj=f=>{const q=kSv();f(q);LSS("fmkart",q);return q},KNM=[["stade","🏟️","Le Grand Stade"],["plage","🌴","La Plage des Tropiques"],["neige","❄️","La Nuit Polaire"],["montagne","🏔️","Le Col Enneigé"],["ville","🌆","La Grande Ville"],["gp","🏁","Le Grand Prix"],["canyon","🏜️","Le Canyon Rouge"]];
 const kGain=(pc,pk)=>{if(!CG)return"Commence Cartes Max pour gagner des pièces et des pochettes aux courses.";cFix();CG.pc+=pc;for(let i=0;i<pk;i++)CG.pk.push("cla");cSave();return`Tu gagnes <b>+${pc} 🪙</b>${pk?` et <b>+${pk} Pochette${pk>1?"s":""} classique${pk>1?"s":""}</b>`:""} pour Cartes Max.`};
 async function kGo(){if(kLoad||kJeu)return;kLoad=true;const b=$("#kkGo");if(b){b.disabled=true;b.textContent="Chargement…"}
- try{const m=await import("./kart/kart.js?v=5");if(jg!="kart"||$("#v-jeux").hidden)return;const v=kSv(),f=CLUBS.find(c=>c[0]==FAV),sh=f&&/^#[0-9a-f]{6}$/i.test(f[2])?f[2]:"#ffd400",[co,ch]=JHR[jMe.h]||JHR[0],rec=v.r||{};
-  kJeu=m.ouvrir({son:jSon,surSon:x=>{jSon=x;LS.set("fmjson",x?"1":"0")},musique:v.mu!==0,surMusique:x=>kMaj(q=>q.mu=x?1:0),niveau:v.niv||0,surNiveau:n=>kMaj(q=>q.niv=n),vu:v.vu||0,parti:()=>kMaj(q=>q.vu=(q.vu||0)+1),records:rec,joueur:{peau:JSK[jMe.sk]||JSK[1],coupe:co,cheveux:ch,num:jMe.n,maillot:sh,couleur:sh,short:jLum(sh)>.6?"#14234b":"#ffffff"},
+ try{const m=await import("./kart/kart.js?v=6");if(jg!="kart"||$("#v-jeux").hidden)return;const v=kSv(),f=CLUBS.find(c=>c[0]==FAV),sh=f&&/^#[0-9a-f]{6}$/i.test(f[2])?f[2]:"#ffd400",[co,ch]=JHR[jMe.h]||JHR[0],rec=v.r||{};
+  kJeu=m.ouvrir({son:jSon,surSon:x=>{jSon=x;LS.set("fmjson",x?"1":"0")},musique:v.mu!==0,surMusique:x=>kMaj(q=>q.mu=x?1:0),niveau:v.niv||0,surNiveau:n=>kMaj(q=>q.niv=n),vu:v.vb||0,parti:()=>kMaj(q=>{q.vu=(q.vu||0)+1;q.vb=(q.vb||0)+1}),records:rec,joueur:{peau:JSK[jMe.sk]||JSK[1],coupe:co,cheveux:ch,num:jMe.n,maillot:sh,couleur:sh,short:jLum(sh)>.6?"#14234b":"#ffffff"},
    fin({id,place,temps,pieces}){const old=rec[id];kMaj(q=>{q.r=q.r||{};q.r[id]=rec[id]={t:old?Math.min(old.t,temps):temps,p:old?Math.min(old.p,place):place};q.n=(q.n||0)+1;if(place==1)q.w=(q.w||0)+1});badgeCheck();
     return{record:!!old&&temps<old.t,html:kGain([30,22,16,12,10,8,6,5][place-1]+Math.min(20,pieces),place==1?1:0)}},
    finCoupe({place}){if(place==1)kMaj(q=>q.cp=(q.cp||0)+1);badgeCheck();return{html:kGain([60,40,25,10,10,10,10,10][place-1],[2,1,1,0,0,0,0,0][place-1])}},
@@ -2708,7 +2708,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 </script>
 <script>
 /* Mise à jour automatique (appli sur l'écran d'accueil) */
-var APPV="2026-12-28.3";
+var APPV="2026-12-28.4";
 /* les boutons ronds (thème, son) se poussent quand on fait défiler, puis reviennent */
 (()=>{let t=0,y=scrollY;addEventListener("scroll",()=>{if(Math.abs(scrollY-y)<8)return;y=scrollY;document.body.classList.add("fabh");clearTimeout(t);t=setTimeout(()=>document.body.classList.remove("fabh"),800)},{passive:true})})();
 (function(){let busy=false,last=0;async function chk(){const now=Date.now();if(busy||now-last<30000||!/^https?:/.test(location.protocol))return;busy=true;last=now;
