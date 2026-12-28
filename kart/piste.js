@@ -3,7 +3,7 @@
 /* fourches : la route se sépare en deux chemins (un à gauche, un à droite) puis se rejoint. RAMPE = longueur de la séparation. */
 export const RAMPE=46,ECART=14,VOIE=5.4;
 const doux=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
-export const MARGE=5.2,/* bande d'herbe entre la route et les panneaux */TREMPLIN={long:7.5,haut:1.5,larg:2.6};
+export const MARGE=5.2,/* bande d'herbe entre la route et les panneaux */TREMPLIN={long:7.5,haut:1.5,larg:2.6},GRAND={long:13,haut:2.7};/* larg = demi-largeur ; un grand tremplin prend toute la route */
 export function piste(C){
  const p=C.pts,n=p.length,cr=(a,b,c,d,t)=>.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t);
  const br=[];for(let i=0;i<n;i++)for(let k=0;k<60;k++){const t=k/60,g=j=>p[(i+j+n)%n];br.push([0,1,2].map(q=>cr(g(-1)[q],g(0)[q],g(1)[q],g(2)[q],t)))}
@@ -16,7 +16,7 @@ export function piste(C){
  for(let i=0;i<N;i++){const a=m(i-2),b=m(i+2),u=P.x[b]-P.x[a],v=P.z[b]-P.z[a],l=Math.hypot(u,v);P.tx[i]=u/l;P.tz[i]=v/l}
  /* virage : positif = à droite */
  for(let i=0;i<N;i++){const a=m(i-3),b=m(i+3);P.k[i]=-(P.tz[a]*P.tx[b]-P.tx[a]*P.tz[b])/(6*pas)}
- P.tremplins=(C.tremplins||[]).map(([s,d])=>({s:s*L,d:d*C.larg*.6}));
+ P.tremplins=(C.tremplins||[]).map(([s,d,g])=>({s:s*L,...(g?{...GRAND,larg:C.larg,d:0,grand:true}:{...TREMPLIN,d:d*C.larg*.6})}));
  /* cherche le point de la piste le plus proche, en partant du dernier connu */
  P.proche=(x,z,i0)=>{let b=0,bd=1e18;if(i0==null){for(let i=0;i<N;i+=3){const q=(P.x[i]-x)**2+(P.z[i]-z)**2;if(q<bd){bd=q;b=i}}i0=b}bd=1e18;for(let j=-8;j<=8;j++){const i=m(i0+j),q=(P.x[i]-x)**2+(P.z[i]-z)**2;if(q<bd){bd=q;b=i}}return b};
  P.lieu=(x,z,i0,o)=>{const i=P.proche(x,z,i0),u=x-P.x[i],v=z-P.z[i],f=u*P.tx[i]+v*P.tz[i];o.i=i;o.s=i*pas+f;o.d=-u*P.tz[i]+v*P.tx[i];return o};
@@ -40,7 +40,7 @@ export function piste(C){
  P.pos=(s,d,o)=>{const tx=li(P.tx,s),tz=li(P.tz,s);o.x=li(P.x,s)-tz*d;o.z=li(P.z,s)+tx*d;o.y=P.haut(s,d);o.a=Math.atan2(tx,tz);return o};
  P.ecart=(a,b)=>{let e=(a-b)%L;if(e>L/2)e-=L;if(e<-L/2)e+=L;return e};
  /* hauteur de la route, tremplins compris */
- P.sol=(s,d)=>{let h=P.haut(s,d);for(const t of P.tremplins){const e=P.ecart(s,t.s);if(e>0&&e<TREMPLIN.long&&Math.abs(d-t.d)<TREMPLIN.larg+.3)h+=TREMPLIN.haut*(e/TREMPLIN.long)**1.25}return h};
+ P.sol=(s,d)=>{let h=P.haut(s,d);for(const t of P.tremplins){const e=P.ecart(s,t.s);if(e>0&&e<t.long&&Math.abs(d-t.d)<t.larg+.3)h+=t.haut*(e/t.long)**1.25}return h};
  P.glace=s=>{if(!C.glace)return false;const f=((s%L+L)%L)/L;return f>C.glace[0]&&f<C.glace[1]};
  P.ponton=s=>{if(!C.ponton)return 0;const f=((s%L+L)%L)/L,[a,b]=C.ponton;return doux(a,a+.02,f)*doux(b,b-.02,f)};
  return P}
