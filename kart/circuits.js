@@ -4,6 +4,8 @@
    Positions le long de la piste, de 0 (départ) à 1 (un tour) :
    cadeaux = rangées de pochettes surprise, pieces = [position, côté de −1 à 1, combien], turbos = [position, côté], tremplins = [position, côté],
    ia = vitesse des adversaires sur ce circuit (1 = normale),
+   fourches = deux chemins entre deux points [x, z] (haut = hauteur en plus à gauche et à droite),
+   tunnels = entre deux points (cote : -1 seulement le chemin de gauche, 1 celui de droite, 0 toute la route),
    mobiles = [position, vitesse] de l'obstacle qui traverse la route (ballon géant, crabe ou pingouin), glace = [début, fin] où ça glisse. */
 export const CIRCUITS=[
 {id:"stade",nom:"Le Grand Stade",ico:"🏟️",mot:"Pars devant les supporters et fais le tour du terrain.",larg:7.5,graine:5,
@@ -20,4 +22,27 @@ export const CIRCUITS=[
  pts:[[0,0,2],[42,0,2],[84,-6,3],[120,8,5],[128,44,8],[100,68,11],[60,64,12],[34,84,12],[46,118,10],[86,126,7],[116,150,4],[108,188,2],[68,204,1],[24,196,1],[-20,200,1],[-62,190,1.5],[-84,156,3],[-60,124,5],[-32,96,6],[-46,64,6],[-88,64,5],[-116,40,3.5],[-104,8,2.4],[-66,0,2],[-32,0,2]],
  cadeaux:[.13,.33,.56,.7,.87],pieces:[[.08,.5,5],[.22,-.5,5],[.37,.5,5],[.54,0,8],[.66,-.4,5],[.9,0,6]],turbos:[[.05,.4],[.24,-.3],[.41,0],[.52,-.45],[.61,.4],[.76,0],[.95,-.4]],tremplins:[[.47,0]],mobiles:[[.29,.8],[.8,.8]],glace:[.5,.635],ia:.93,
  theme:{soleil:[.45,.55,.4],solC:"#c3d6ff",solI:2.5,cielI:2.1,cielH:"#8fb0f5",cielB:"#8d9cc9",haut:"#0a1238",bas:"#31528f",halo:"#9fc0ff",nuage:"#41588f",ombreN:"#1a2a58",couv:.3,brume:"#34548f",brumeD:[90,640],expo:1.05,mont:["#4a68a8","#6a86c0","#8aa4d6"],
-  sol:["#e9f1ff","#d5e3fb","#ffffff"],route:"#8790a6",bord:["#36a8ff","#ffffff"],panneau:["#1c2c74","#7ff0ff"],nuit:true}}];
+  sol:["#e9f1ff","#d5e3fb","#ffffff"],route:"#8790a6",bord:["#36a8ff","#ffffff"],panneau:["#1c2c74","#7ff0ff"],nuit:true}},
+{id:"champi",nom:"La Forêt Fluo",ico:"🍄",mot:"Champignons géants qui brillent, deux chemins et un tunnel arc-en-ciel.",larg:7.8,graine:31,mob:"ballon",sol:"herbe",psy:true,
+ pts:[[0,0,2],[55,0,2],[115,0,2],[168,14,2],[200,52,2.5],[208,104,3],[208,162,3],[208,216,3],[190,262,4],[148,286,5],[98,286,6],[50,274,6],[12,246,5],[-12,206,4],[-36,170,3],[-76,150,3],[-122,146,3],[-164,126,3],[-184,86,2.5],[-172,42,2],[-136,12,2],[-90,0,2],[-45,0,2]],
+ fourches:[{de:[207,58],a:[207,232],haut:[0,5]}],tunnels:[{de:[207,108],a:[207,184],cote:-1},{de:[-60,156],a:[-140,140]}],
+ cadeaux:[.1,.29,.46,.62,.85],pieces:[[.05,-.5,6],[.24,.7,6],[.33,-.5,6],[.52,.4,6],[.7,0,8],[.9,.5,6]],turbos:[[.06,0],[.13,.4],[.265,-.75],[.31,.75],[.42,0],[.55,-.3],[.67,.3],[.94,0]],tremplins:[[.52,0]],mobiles:[[.44,.8],[.8,.8]],
+ theme:{soleil:[.4,.6,-.5],solC:"#ffd9ff",solI:2.6,cielI:2.3,cielH:"#d9a6ff",cielB:"#3fae9a",haut:"#2a0f6e",bas:"#ff7ac8",halo:"#ffd0f4",nuage:"#ff9be0",ombreN:"#6a37b8",couv:.42,brume:"#c06ad6",brumeD:[120,680],expo:1.02,mont:["#7a3fc0","#a04fc8","#2f9c9a"],
+  sol:["#2fae8c","#2492a0","#6fdc8a"],usee:"#7a4fb0",route:"#54408c",bord:["#ff3fb4","#3ff0ff"],panneau:["#3a1a86","#7dffcf"],lum:true,
+  plasma:["#ff4fd0","#36e0ff","#ffe45c",.3],points:"#d8ff7a",tunnel:["#ff3fb4","#3ff0ff","#ffe45c"],roche:"#6a3fa8"}},
+{id:"cosmos",nom:"La Planète Cosmique",ico:"🪐",mot:"Des planètes géantes, des cristaux et de très longues lignes droites.",larg:8,graine:44,mob:"ballon",sol:"neige",psy:true,
+ pts:[[0,0,3],[65,0,3],[130,0,3],[195,0,3],[244,20,4],[266,64,5],[250,110,6],[204,134,7],[150,142,7],[102,154,6],[72,188,5],[64,234,4],[42,276,3],[-4,294,3],[-52,280,3],[-80,238,3],[-92,186,3.5],[-122,144,4],[-164,110,4],[-196,68,4],[-182,22,3.5],[-134,0,3],[-65,0,3]],
+ fourches:[{de:[34,0],a:[208,3],haut:[6,0]}],tunnels:[{de:[84,0],a:[156,0],cote:1},{de:[-106,162],a:[-166,108]}],
+ cadeaux:[.1,.27,.43,.6,.86],pieces:[[.07,-.7,6],[.14,.7,6],[.31,0,8],[.5,.5,6],[.66,-.4,6],[.9,0,8]],turbos:[[.09,.75],[.125,-.75],[.22,.3],[.35,-.3],[.47,0],[.66,.35],[.76,0],[.95,0]],tremplins:[[.355,0]],mobiles:[[.52,.8],[.8,.9]],ia:1.01,
+ theme:{soleil:[-.4,.55,.5],solC:"#cfe4ff",solI:2.7,cielI:2.2,cielH:"#a99bff",cielB:"#7a4a9c",haut:"#05031c",bas:"#3b1a7a",halo:"#8fd8ff",nuage:"#7a3fd0",ombreN:"#1d0f52",couv:.36,brume:"#3a2080",brumeD:[140,720],expo:1.05,mont:["#5a3fb0","#7a4fc8","#a06ae0"],
+  sol:["#8f7ac8","#7563b4","#b39ae6"],usee:"#5a4796",route:"#3d3f66",bord:["#00f0ff","#ffffff"],panneau:["#10104a","#ffe45c"],lum:true,
+  plasma:["#7a3fff","#00d8ff","#ff4fa0",.34],points:"#ffffff",tunnel:["#00f0ff","#7a3fff","#ff4fa0"],roche:"#5a4a9a",etoiles:true}},
+{id:"canyon",nom:"Le Canyon Disco",ico:"🪩",mot:"Des boules disco géantes, un grand saut et la plus longue ligne droite.",larg:8,graine:57,mob:"ballon",sol:"sable",psy:true,
+ pts:[[0,0,3],[75,0,3],[150,0,3],[214,2,3],[262,24,4],[284,68,5],[264,110,6],[218,138,7],[164,170,8],[110,202,8],[56,234,7],[10,264,6],[-42,284,5],[-94,274,4],[-124,234,4],[-128,176,4],[-128,118,3.5],[-134,66,3],[-120,22,3],[-80,0,3],[-40,0,3]],
+ fourches:[{de:[238,126],a:[60,232],haut:[0,5]},{de:[-125,226],a:[-131,84],haut:[4,0]}],tunnels:[{de:[190,155],a:[116,199],cote:-1},{de:[60,0],a:[128,0]}],
+ cadeaux:[.13,.29,.44,.61,.88],pieces:[[.06,.4,6],[.16,-.4,8],[.32,.7,6],[.41,-.7,6],[.55,0,8],[.7,.7,6],[.93,0,6]],turbos:[[.05,0],[.15,.3],[.35,-.75],[.38,.75],[.5,0],[.68,-.75],[.72,.75],[.94,-.3]],tremplins:[[.2,0]],mobiles:[[.56,.9],[.87,.8]],ia:1.02,
+ theme:{soleil:[.62,.36,.4],solC:"#ffc08a",solI:3.3,cielI:1.9,cielH:"#ffb0e0",cielB:"#c8603c",haut:"#5a1f9c",bas:"#ff9a4a",halo:"#ffe08a",nuage:"#ff8fb0",ombreN:"#9a3fa0",couv:.4,brume:"#f08a72",brumeD:[150,780],expo:1,mont:["#c0507a","#d8683c","#a8408a"],
+  sol:["#e88a4a","#d46a3f","#f4b05c"],usee:"#b04a5a",route:"#6a4a6e",bord:["#ffd400","#ff3f8e"],panneau:["#7a1a6e","#ffe45c"],lum:true,
+  plasma:["#ff5fa0","#ffb03f","#7a3fff",.26],points:"#ffe45c",tunnel:["#ffd400","#ff3f8e","#7a3fff"],roche:"#c25a3a"}}];
+/* les deux coupes : trois circuits à la suite */
+export const COUPES=[{id:"max",nom:"La Coupe Max",ico:"🏆",l:[0,1,2]},{id:"fluo",nom:"La Coupe Fluo",ico:"🌈",l:[3,4,5]}];
