@@ -1,10 +1,10 @@
 /* Foot Kart : construction d'un circuit en 3D (route, terrain, tribunes, mer, neige, arbres…). */
 import * as T from "../golf/three.min.js";
 import{fuse,mat,hasard,bruit,doux,TEMPS,ciel,monts,espece,plante,brins,imgFeuilles,imgSapin,tex,toile,geo}from"../golf/monde.js?v=5";
-import{decorer,roche,paroi,cielImage}from"./mondes.js?v=7";
-import{piste,MARGE,ELAN}from"./piste.js?v=7";
-import{cadres,batir}from"./ravins.js?v=7";
-import{creerPublic,vie,REGARD}from"./public.js?v=7";
+import{decorer,roche,paroi,cielImage}from"./mondes.js?v=8";
+import{piste,MARGE,ELAN}from"./piste.js?v=8";
+import{cadres,batir}from"./ravins.js?v=8";
+import{creerPublic,vie,REGARD}from"./public.js?v=8";import{nature}from"./nature.js?v=8";import{REF,CIEL_GL}from"./karts.js?v=8";
 const TAU=Math.PI*2,clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,lerp=(a,b,t)=>a+(b-a)*t;
 const Lam=o=>new T.MeshLambertMaterial(o),VC=()=>Lam({vertexColors:true}),Bas=o=>new T.MeshBasicMaterial({toneMapped:false,...o});
 const S=(x,y,z,a,b,c,col,rx=0,ry=0,rz=0,n=10)=>[new T.SphereGeometry(1,n,Math.round(n*.7)),col,mat(x,y,z,a,b,c,rx,ry,rz)];
@@ -94,7 +94,15 @@ export function construireCircuit(ren,C,opt={}){
  const zones=[];{const sp=C.ponton?["planches",...C.ponton]:C.glace?["glace",...C.glace]:null;if(sp){zones.push(["route",0,sp[1]],sp,["route",sp[2],1])}else{let a=0;for(const f of P.fourches){zones.push(["route",a,f.s0/L_],["route",f.s0/L_,f.s1/L_,1]);a=f.s1/L_}zones.push(["route",a,(a+1)/2],["route",(a+1)/2,1])}}
  /* un pont en bois : la route devient un plancher */
  for(const v of P.ravins)if(!v.saut&&v.pont=="bois"){const f0=v.s0/L_-.003,f1=v.s1/L_+.003,i=zones.findIndex(z=>z[1]<=f0&&z[2]>=f1&&!z[3]&&z[0]=="route");if(i>=0){const z=zones[i];zones.splice(i,1,["route",z[1],f0],["planches",f0,f1],["route",f1,z[2]])}}
- const TR={},MR={};let FL=null;for(const[g,a,b,fo]of zones){const t=TR[g]||(TR[g]=texRoute(th.route,r,g)),q=n=>s=>{const{i,e}=P.bords(s);return i+(e-i)*n};for(const l of fo?[[[s=>-q(1)(s),0],[s=>-q(.5)(s),0],[s=>-q(0)(s),0]],[[q(0),0],[q(.5),0],[q(1),0]]]:[[[-hw,0],[-hw/2,0],[0,0],[hw/2,0],[hw,0]]])bande(l,a*L_,b*L_,MR[g]||=g=="glace"?new T.MeshStandardMaterial({map:t,roughness:.18}):avecGrain(new T.MeshStandardMaterial({map:t,roughness:g=="planches"?.7:.78,bumpMap:gB,bumpScale:g=="planches"?.6:1.6}),gB,g=="planches"?5:10,g=="planches"?5:16),{dy:.03,ls:24,trou:1})}
+ /* la route brille : de loin elle reflète le ciel, et par endroits il reste des flaques où l'on voit les nuages */
+ const mouille={ville:.46,montagne:.36,gp:.2,stade:.16,canyon:0,plage:.1}[C.id]||0,avecReflets=(m,gr,u,v)=>{avecGrain(m,gr,u,v);const f=m.onBeforeCompile;m.onBeforeCompile=s=>{f(s);Object.assign(s.uniforms,{rH:REF.h,rB:REF.b,rS:REF.s});
+   s.vertexShader="varying vec3 vMonde;\n"+s.vertexShader.replace("#include <project_vertex>","#include <project_vertex>\nvMonde=(modelMatrix*vec4(transformed,1.)).xyz;");
+   s.fragmentShader="uniform vec3 rH,rB,rS;varying vec3 vMonde;float flq;float hF(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float nF(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hF(i),hF(i+vec2(1,0)),f.x),mix(hF(i+vec2(0,1)),hF(i+vec2(1,1)),f.x),f.y);}\n"+CIEL_GL+s.fragmentShader.replace("#include <map_fragment>",`#include <map_fragment>
+    {vec2 p=vMonde.xz;float n=nF(p*.16)*.6+nF(p*.41+7.3)*.3+nF(p*1.3)*.1;flq=smoothstep(${(.72-mouille*.22).toFixed(3)},${(.76-mouille*.22).toFixed(3)},n)*${mouille>0?"1.":"0."};diffuseColor.rgb*=mix(1.,.55,flq);}`)
+    .replace("#include <roughnessmap_fragment>","#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.06,flq);").replace("#include <normal_fragment_maps>","#include <normal_fragment_maps>\nnormal=normalize(mix(normal,nonPerturbedNormal,flq));")
+    .replace("#include <opaque_fragment>",`{vec3 V=normalize(vViewPosition),R=inverseTransformDirection(reflect(-V,normal),viewMatrix);float F0=pow(1.-max(dot(V,normal),0.),5.);vec3 rc=refletCiel(R,rH,rB,rS);${C.id=="ville"?"{vec2 g=vec2(atan(R.x,R.z)*26.,R.y*34.);float im=step(.3,hF(vec2(floor(g.x),3.))),ht=.1+.42*hF(vec2(floor(g.x),7.)),fen=step(.45,hF(floor(g)))*step(.2,fract(g.x))*step(.25,fract(g.y));rc=mix(rc,mix(vec3(.05,.06,.12),vec3(1.,.82,.5)*1.25,fen),step(R.y,ht)*step(.015,R.y)*im);}":""}outgoingLight+=rc*mix(F0*.16,.04+.6*F0,flq);}
+    #include <opaque_fragment>`)};m.customProgramCacheKey=()=>"rt"+u+"_"+v+"_"+mouille;return m};
+ const TR={},MR={};let FL=null;for(const[g,a,b,fo]of zones){const t=TR[g]||(TR[g]=texRoute(th.route,r,g)),q=n=>s=>{const{i,e}=P.bords(s);return i+(e-i)*n};for(const l of fo?[[[s=>-q(1)(s),0],[s=>-q(.5)(s),0],[s=>-q(0)(s),0]],[[q(0),0],[q(.5),0],[q(1),0]]]:[[[-hw,0],[-hw/2,0],[0,0],[hw/2,0],[hw,0]]])bande(l,a*L_,b*L_,MR[g]||=g=="glace"?new T.MeshStandardMaterial({map:t,roughness:.18}):(g=="planches"?avecGrain:avecReflets)(new T.MeshStandardMaterial({map:t,roughness:g=="planches"?.7:.78,bumpMap:gB,bumpScale:g=="planches"?.6:1.6}),gB,g=="planches"?5:10,g=="planches"?5:16),{dy:.03,ls:24,trou:1})}
  const tB=tex(toile(64,64,x=>{x.fillStyle=th.bord[0];x.fillRect(0,0,64,32);x.fillStyle=th.bord[1];x.fillRect(0,32,64,32)}),true),mB=avecGrain(Lam({map:tB}),gB,.6,3);
  for(let k=0;k<2;k++)for(const s of[-1,1]){const q=[[-.15,.035],[.3,.11],[.8,.0]].map(([d,h])=>[ext(s,d),h]);bande(s<0?q.reverse():q,L_*k/2,L_*(k+1)/2,mB,{ls:4,dy:.01,trou:1})}
  const tP=texPanneau(...th.panneau);for(const s of[-1,1])for(let k=0;k<morceaux;k++){const q=[[ext(s,MARGE),-.15],[ext(s,MARGE),1.05]];bande(q,L_*k/morceaux,L_*(k+1)/morceaux,(th.nuit?Bas:Lam)({map:s<0?tP:(M.tP2||(M.tP2=(()=>{const t=tP.clone();t.wrapS=T.RepeatWrapping;t.repeat.x=-1;t.needsUpdate=true;return t})())),side:double}),{lu:"haut",ls:25})}
@@ -168,7 +176,7 @@ export function construireCircuit(ren,C,opt={}){
  const saute=m=>{m.onBeforeCompile=s=>{s.uniforms.uT=TEMPS;s.vertexShader="uniform float uT;\n"+s.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nvec4 ip=instanceMatrix[3];transformed.y+=abs(sin(uT*(3.6+fract(ip.x*.37)*2.)+ip.x*1.7+ip.z*2.3))*.32*step(.3,fract(ip.x*.71+ip.z*.53));")};m.customProgramCacheKey=()=>"saute";return m};
  const PEAU=["#f3cfae","#e8b98f","#b97a50","#7a4a2c"],MAI=["#e23b32","#1f5fd0","#ffd400","#ffffff","#0b8f4f","#ff8a1e","#7b3fc4","#20242e"];
  /* le public : de vraies silhouettes, rangées par groupes (champ g) pour ne dessiner en détail que les plus proches */
- const PUB=creerPublic({add,r,th,leger});M.public=PUB;const foule=(L,o)=>{const G=new Map();for(const p of L){const k=p.g||0;G.has(k)||G.set(k,[]);G.get(k).push(p)}for(const l of G.values())PUB.peuple(l,l[0].fond?{...o,pres:-1}:o)};M.regard=REGARD.value;
+ const PUB=creerPublic({add,r,th,leger,climat:C.id=="neige"||C.id=="montagne"?"froid":C.id=="plage"||C.id=="canyon"?"chaud":""});M.public=PUB;const foule=(L,o)=>{const G=new Map();for(const p of L){const k=p.g||0;G.has(k)||G.set(k,[]);G.get(k).push(p)}for(const l of G.values())PUB.peuple(l,l[0].fond?{...o,pres:-1}:o)};M.regard=REGARD.value;
  /* une tribune de longueur l, regarde vers +z tournée de a */
  let nTrib=0;const gens=[],tribune=(x,z,a,l,rg,y,toit=true)=>{nTrib++;const c=Math.cos(a),s=Math.sin(a),L=[];for(let i=0;i<rg;i++){L.push(B(0,(.9+i*.62)/2,-i*1.05,l,.9+i*.62,1.05,i%2?"#c9d0d8":"#e3e8ed"));for(let u=-l/2+.6;u<l/2-.4;u+=leger?1.5:1.02)if(r()<.8){const X=u+(r()-.5)*.3,Z=-i*1.05;gens.push({x:x+X*c+Z*s,z:z-X*s+Z*c,y:y+.9+i*.62,a:a+(r()-.5)*.5,g:nTrib*100+(i>3?99:Math.floor((u+l/2)/20)+1),fond:i>3})}}
   const f=-rg*1.05,H=rg*.62+4.6;L.push(B(0,H/2-.8,f-.1,l,H-1.4,.35,"#0b6b3f"));if(toit){L.push(B(0,H,f+rg*.5,l+1,.22,rg*1.1+1,"#f4f6f8",.1));for(let u=-l/2;u<=l/2+.1;u+=l/4)L.push(Cy(u,H/2,f+.2,.14,.14,H,"#9aa5b1"))}
@@ -182,8 +190,10 @@ export function construireCircuit(ren,C,opt={}){
  /* le sol est plus sombre au pied des arbres */
  const ombrer=(L,R)=>{const A=gT.attributes.color;for(const a of L){const i0=cherche(X,a.x-R),i1=cherche(X,a.x+R)+1,j0=cherche(Z,a.z-R),j1=cherche(Z,a.z+R)+1;for(let j=j0;j<=j1&&j<D;j++)for(let i=i0;i<=i1&&i<W;i++){const q=Math.hypot(X[i]-a.x,Z[j]-a.z)/R;if(q<1){const k=j*W+i,f=1-.34*(1-q*q);A.setXYZ(k,A.getX(k)*f,A.getY(k)*f,A.getZ(k)*f)}}}A.needsUpdate=true};
  /* ---- arbres ---- */
- const foret=(esp,L,teintes,tx,pinS)=>{ombrer(L,5.5);const e=espece(esp,r),m=plante(Lam({map:tx,vertexColors:true,alphaTest:.42,side:double}),{fond:1,bal:"(.02+position.y*.009)"}),tC=a=>teintes[(a.q*97|0)%teintes.length],pres=L.filter(a=>a.d<24&&!leger),loin=L.filter(a=>!(a.d<24&&!leger));
-  poser(e.t,VC(),L,debout,1);const p=poser(e.p,m,pres,debout,1,tC),l=poser(e.l,m,loin,debout,0,tC)};
+ /* tout près de la piste : des arbres très fins (branches, beaucoup de petites feuilles) ; un peu plus loin : fins ; au fond : simples */
+ const rA=hasard(C.graine*31+7),foret=(esp,L,teintes,tx,pinS)=>{ombrer(L,5.5);const e=espece(esp,r),eF=leger?e:espece(esp,rA,3),eM=leger?e:espece(esp,rA,1.7),m=plante(Lam({map:tx,vertexColors:true,alphaTest:.42,side:double}),{fond:1,bal:"(.02+position.y*.009)"}),tC=a=>teintes[(a.q*97|0)%teintes.length],
+   d1=bordD+11,d2=bordD+30,tp=leger?[]:L.filter(a=>a.d<d1),pres=leger?[]:L.filter(a=>a.d>=d1&&a.d<d2),loin=leger?L:L.filter(a=>a.d>=d2);
+  poser(eF.t,VC(),tp,debout,1);poser(e.t,VC(),[...pres,...loin],debout,1);poser(eF.p,m,tp,debout,1,tC);poser(eM.p,m,pres,debout,1,tC);poser(e.l,m,loin,debout,0,tC);(M.arbres||(M.arbres=[])).push(...tp.map(a=>({...a,esp,cr:e.cr,cy:e.cy,t:tC(a)})))};
 
  if(C.id=="stade"){
   cache.push([-20,58,58,44],[0,-26,66,16]);
@@ -263,6 +273,8 @@ export function construireCircuit(ren,C,opt={}){
  /* le ciel : une image calculée à l'avance ; en attendant qu'elle arrive, un ciel plus simple */
  const mo=monts(th,C.graine),c0=add(ciel(ren,th,sol,C.graine));add(mo);if(M.mer)mo.scale.y=.45;M.anime.push((t,c)=>{mo.position.set(c.position.x,0,c.position.z)});
  if(th.ciel)imageCiel(th.ciel[0]).then(i=>{if(M.fini)return;add(cielImage(i,th.halo,new T.Vector3(...th.ciel[1]).normalize()));mo.visible=c0.visible=false}).catch(()=>{});
+ /* la nature au bord de la piste : fleurs, buissons, feuilles qui tombent, papillons */
+ nature({M,P,C,r:hasard(C.graine*53+11),add,poser,debout,sousT,EB,leger,GS,MARGE,L_});
  const vT=new T.Vector3();M.avant=(t,cam)=>{TEMPS.value=t;for(const h of M.touffes){const b=h.boundingSphere;h.visible=vT.copy(b.center).sub(cam.position).length()-b.radius<(leger?32:62)}for(const f of M.anime)f(t,cam);PUB.vue(cam)};
  M.jeter=()=>{M.fini=true;sc.traverse(o=>{if(o.geometry)o.geometry.dispose();const m=o.material;if(m){for(const k in m)if(m[k]&&m[k].isTexture)m[k].dispose();if(m.uniforms)for(const k in m.uniforms){const u=m.uniforms[k].value;if(u&&u.isTexture)u.dispose()}m.dispose()}})};
  return M}

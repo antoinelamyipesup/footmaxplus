@@ -1,5 +1,5 @@
 /* Foot Kart : les règles de la course (conduite, adversaires, bonus). Aucun dessin ici : on peut donc la tester sans écran. */
-import{piste,MARGE,ELAN}from"./piste.js?v=7";
+import{piste,MARGE,ELAN}from"./piste.js?v=8";
 const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,TAU=Math.PI*2,ang=a=>Math.atan2(Math.sin(a),Math.cos(a));
 /* ---- réglages ---- */
 export const VMAX=40,PES=30,TOURS=3,NB=8;
@@ -9,13 +9,13 @@ export const NITRO={recharge:5,max:2,duree:2.3,force:1.42};
 /* place visée par chaque adversaire autour du joueur, en mètres : ça les éparpille sur la piste */
 const PLACE=[0,95,-70,58,-30,130,24,-115];
 /* v = vitesse des adversaires, el = élastique (ils attendent / rattrapent), aide = aide au volant, mech = envie de viser le joueur */
-export const NIVEAUX=[{nom:"Facile",v:.77,el:[.26,0],aide:2.6,mech:.25},{nom:"Normal",v:.82,el:[.13,.04],aide:1.7,mech:.7},{nom:"Champion",v:.885,el:[.06,.06],aide:.7,mech:1}];
+export const NIVEAUX=[{nom:"Facile",v:.77,el:[.26,0],aide:2.6,mech:.25},{nom:"Normal",v:.828,el:[.13,.04],aide:1.7,mech:.5},{nom:"Champion",v:.9,el:[.06,.06],aide:.7,mech:1}];
 /* bonus : [dessin, nom, mot écrit sur le bouton, explication] */
-export const OBJETS={ballon:["⚽","Ballon","TIRE !","tire sur le kart devant toi !"],boisson:["🥤","Turbo","TURBO","un coup de turbo !"],fusee:["🚀","Super turbo","SUPER TURBO","un turbo plus fort et plus long !"],gants:["🛡️","Bouclier","BOUCLIER","le prochain ballon ou choc ne te fait rien !"],jaune:["🟨","Carton jaune","RALENTIS 1 KART","le kart devant toi ralentit !"],rouge:["🟥","Carton rouge","RALENTIS TOUS","tous les karts devant toi ralentissent !"],or:["🌟","Ballon d'or","INVINCIBLE","tu files et personne ne peut te toucher !"]};
+export const OBJETS={ballon:["⚽","Ballon","TIRE !","tire sur le kart le plus proche !"],trio:["⚽⚽⚽","3 ballons","TIRE ×3","ils tournent autour de toi, puis touchent 3 karts !"],gants:["🛡️","Bouclier","BOUCLIER","le prochain ballon ou choc ne te fait rien !"],jaune:["🟨","Carton jaune","RALENTIS 1 KART","le kart devant toi ralentit !"],rouge:["🟥","Carton rouge","RALENTIS TOUS","tous les karts devant toi ralentissent !"],or:["🌟","Ballon d'or","INVINCIBLE","tu files et personne ne peut te toucher !"]};
 /* durée des effets, en secondes. subi = quand c'est le joueur qui est ralenti : moins long, pour ne pas l'énerver */
-export const DUREE={boisson:2.7,fusee:4.6,gants:16,or:9,jaune:2.6,rouge:3.1,subi:1.9,sol:1.25};
-/* chances d'avoir chaque bonus selon la place */
-const TIRAGE=[{boisson:55,gants:45},{ballon:29,boisson:33,fusee:16,gants:12,jaune:10},{ballon:22,boisson:28,fusee:22,jaune:15,gants:3,or:10},{boisson:22,fusee:30,or:24,rouge:10,ballon:14}];
+export const DUREE={trio:1.25,gants:16,or:9,jaune:2.6,rouge:3.1,subi:1.9,sol:1.25};
+/* chances d'avoir chaque bonus selon la place (1er, 2e-3e, 4e-5e, 6e-8e). Pas de turbo ici : la vitesse, c'est la nitro. Le ballon de foot est le bonus roi. */
+const TIRAGE=[{ballon:42,gants:46,trio:12},{ballon:46,trio:16,gants:14,jaune:14,or:10},{ballon:38,trio:20,jaune:14,or:20,gants:4,rouge:4},{ballon:26,trio:22,or:36,rouge:16}];
 
 export function course(C,{niveau=1,joueur=0,rnd=Math.random,tours=TOURS}={}){
  const P=piste(C),L=P.L,hw=C.larg,bord=hw+MARGE,N=NIVEAUX[niveau],R={P,C,t:-3.6,tours,ev:[],karts:[],balles:[],cadeaux:[],pieces:[],mobiles:[],ordre:[],fini:0,niveau},ev=(...a)=>R.ev.push(a),o={};
@@ -30,13 +30,17 @@ export function course(C,{niveau=1,joueur=0,rnd=Math.random,tours=TOURS}={}){
  R.moi=joueur>=0?R.karts[joueur]:null;
 
  /* ---- bonus ---- */
- function tirer(k){const r=k.rang<=1?0:k.rang<=3?1:k.rang<=5?2:3,T=TIRAGE[r];let q=rnd()*Object.values(T).reduce((a,b)=>a+b);for(const n in T)if((q-=T[n])<0)return n;return"boisson"}
+ function tirer(k){const r=k.rang<=1?0:k.rang<=3?1:k.rang<=5?2:3,T=TIRAGE[r];let q=rnd()*Object.values(T).reduce((a,b)=>a+b);/* les adversaires tirent moins souvent que le joueur : sinon on se fait toucher sans arrêt */for(const n in T)if((q-=T[n])<0)return!k.humain&&(n=="ballon"||n=="trio")&&rnd()<.5?(r>1?"or":"gants"):n;return"ballon"}
  const devant=k=>{let b=null;for(const a of R.karts)if(a!=k&&!a.fin&&a.prog>k.prog&&(!b||a.prog<b.prog))b=a;return b};
  function toucher(k,par,quoi){if(k.inv>0||k.or>0||k.fin)return false;if(k.bouclier>0){k.bouclier=0;k.inv=.8;ev("pare",k,par);return false}k.tete=1.05;k.inv=k.tete+1.6;k.boost=0;k.derive=0;k.charge=0;k.palier=0;k.pieces=Math.max(0,k.pieces-2);ev("touche",k,par,quoi);return true}
  R.toucher=toucher;
  function utiliser(k){const q=k.objet;if(!q||k.tete>0||k.tirage>0)return;k.objet=null;ev("objet",k,q);
-  if(q=="ballon")R.balles.push({s:k.s+2.5,d:k.d,de:k,t:0,y:k.y});
-  else if(q=="boisson")k.boost=Math.max(k.boost,DUREE.boisson);else if(q=="fusee"){k.boost=Math.max(k.boost,DUREE.fusee);k.fusee=DUREE.fusee}else if(q=="gants")k.bouclier=DUREE.gants;else if(q=="or"){k.or=DUREE.or;k.lent=0}
+  /* le ballon part vers le kart de devant ; quand on est premier, il part vers l'arrière */
+  if(q=="ballon"){const g=devant(k)?1:-1;R.balles.push({s:k.s+2.5*g,d:k.d,de:k,t:0,y:k.y,sens:g})}
+  /* 3 ballons : ils tournent autour du kart, puis chacun file vers un kart ennemi (d'abord ceux de devant, sinon ceux de derrière) */
+  else if(q=="trio"){const c=R.karts.filter(a=>a!=k&&!a.fin&&!(a.humain&&!k.humain&&rnd()>N.mech)).map(a=>({a,e:P.ecart(a.s,k.s)})).filter(x=>x.e>-70&&x.e<170).sort((x,y)=>(x.e<0)-(y.e<0)||Math.abs(x.e)-Math.abs(y.e));
+   for(let i=0;i<3;i++)R.balles.push({s:k.s,d:k.d,de:k,t:0,y:k.y,sens:1,orb:DUREE.trio,ph:i*2.0944,cible:c[i]?c[i].a:null,n:i})}
+  else if(q=="gants")k.bouclier=DUREE.gants;else if(q=="or"){k.or=DUREE.or;k.lent=0}
   else{const L_=q=="jaune"?[devant(k)]:R.karts.filter(a=>a!=k&&a.prog>k.prog);for(const a of L_)if(a&&!a.fin){if(a.or>0||a.inv>0)continue;if(a.bouclier>0){a.bouclier=0;ev("pare",a,k);continue}a.lent=a.humain?DUREE.subi:DUREE[q];a.carton=q;ev("carton",a,k,q)}}}
  R.utiliser=utiliser;
 
@@ -55,7 +59,7 @@ export function course(C,{niveau=1,joueur=0,rnd=Math.random,tours=TOURS}={}){
   /* les adversaires ont aussi la nitro : ils la gardent pour les lignes droites */
   c.ni=false;if(k.nit>=1&&Math.abs(kk)<.012&&!k.boost&&!k.fin){k.tn=(k.tn??1+rnd()*5)-dt;if(k.tn<=0){c.ni=true;k.tn=null}}
   c.st=clamp(k.derive?(w*k.derive-GLISSE[0])/GLISSE[1]*k.derive:w/VIRAGE,-1,1);
-  if(k.objet&&k.tirage<=0&&!k.fin){k.at-=dt;if(k.at<=0){const m=R.moi,q=k.objet,a=devant(k),vise=(q=="ballon"||q=="jaune")&&a&&a==m;if(q=="ballon"&&(!a||P.ecart(a.s,k.s)>45)&&k.at>-6)return;if(vise&&rnd()>N.mech){k.at=2+rnd()*3;return}if((q=="boisson"||q=="or"||q=="fusee")&&Math.abs(kk)>.02&&k.at>-3)return;utiliser(k)}}}
+  if(k.objet&&k.tirage<=0&&!k.fin){k.at-=dt;if(k.at<=0){const m=R.moi,q=k.objet,a=devant(k);let ci=a;if(q=="ballon"&&!a){/* premier : le ballon partira vers l'arrière */ci=null;let be=40;for(const x of R.karts){const e=P.ecart(k.s,x.s);if(x!=k&&!x.fin&&e>0&&e<be){be=e;ci=x}}if(!ci&&k.at>-8)return}else if(q=="ballon"&&P.ecart(a.s,k.s)>45&&k.at>-6)return;if(q=="trio"&&!R.karts.some(x=>x!=k&&!x.fin&&Math.abs(P.ecart(x.s,k.s))<60)&&k.at>-6)return;const vise=(q=="ballon"||q=="jaune")&&ci&&ci==m;if(vise&&rnd()>N.mech){k.at=2+rnd()*3;return}if(q=="or"&&Math.abs(kk)>.02&&k.at>-3)return;utiliser(k)}}}
 
  /* ---- la conduite ---- */
  function avance(k,dt){const c=k.cmd,gl=P.glace(k.s);if(!k.humain||k.fin)pilote(k,dt);
@@ -115,7 +119,11 @@ export function course(C,{niveau=1,joueur=0,rnd=Math.random,tours=TOURS}={}){
   R.classer();if(R.t<0)return;
   for(const k of R.karts)avance(k,dt);
   for(const q of R.cadeaux)q.t-=dt;for(const q of R.pieces)q.t-=dt;
-  for(let i=R.balles.length-1;i>=0;i--){const b=R.balles[i];b.t+=dt;b.s+=64*dt;let c=null,cd=42;for(const k of R.karts){const e=P.ecart(k.s,b.s);if((k!=b.de||b.t>1.5)&&e>-1.5&&e<cd&&!k.fin){cd=e;c=k}}if(c)b.d+=clamp(c.d-b.d,-10*dt,10*dt);{const q=P.bords(b.s);if(q.i>.5)b.d=Math.sign(b.d||1)*clamp(Math.abs(b.d),q.i+.8,q.e-.8)}b.y=P.haut(b.s,b.d);let f=b.t>4.5;if(c&&cd<1.7&&Math.abs(c.d-b.d)<1.5&&c.y-b.y<2){toucher(c,b.de,"ballon");f=true}
+  for(let i=R.balles.length-1;i>=0;i--){const b=R.balles[i];b.t+=dt;
+   if(b.orb>0){b.orb-=dt;const k=b.de,a=b.ph+b.t*8.5,ra=1.9;b.s=k.s+Math.cos(a)*ra;b.d=k.d+Math.sin(a)*ra;b.y=k.y;b.tourne=1;if(b.orb<=0||k.fin){b.orb=0;b.tourne=0;b.t=0;b.sens=b.cible&&P.ecart(b.cible.s,k.s)<0?-1:1;if(!b.n)ev("part",k,b)}continue}
+   const g=b.sens||1,vl=b.cible?17:10;b.s+=(g>0?64:-28)*dt;let c=null,cd=42;
+   if(b.cible){if(!b.cible.fin){c=b.cible;cd=g*P.ecart(c.s,b.s)}}else for(const k of R.karts){const e=g*P.ecart(k.s,b.s);if((k!=b.de||b.t>1.5)&&e>-1.5&&e<cd&&!k.fin){cd=e;c=k}}
+   if(c)b.d+=clamp(c.d-b.d,-vl*dt,vl*dt);{const q=P.bords(b.s);if(q.i>.5)b.d=Math.sign(b.d||1)*clamp(Math.abs(b.d),q.i+.8,q.e-.8)}b.y=P.haut(b.s,b.d);let f=b.t>(b.cible?7:4.5)||b.cible&&(!c||cd<-4);if(c&&cd<1.7&&cd>-2.5&&Math.abs(c.d-b.d)<1.5&&c.y-b.y<2){toucher(c,b.de,"ballon");f=true}
    if(f){ev("pouf",null,b);R.balles.splice(i,1)}}
   /* les karts se poussent */
   for(let i=0;i<NB;i++)for(let j=i+1;j<NB;j++){const a=R.karts[i],b=R.karts[j],dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz)||.01;if(d<1.75&&Math.abs(a.y-b.y)<1.3){const p=(1.75-d)/2,u=dx/d,v=dz/d;a.x-=u*p;a.z-=v*p;b.x+=u*p;b.z+=v*p;if(a.or>0&&b.or<=0)toucher(b,a,"or");else if(b.or>0&&a.or<=0)toucher(a,b,"or");const q=(b.v-a.v)*.12;a.v+=q;b.v-=q;if((a.humain||b.humain)&&!(R.choc>R.t)){R.choc=R.t+.4;ev("choc",a,b)}}}};
