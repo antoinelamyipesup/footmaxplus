@@ -2326,10 +2326,12 @@ const mLA=p=>{const u=p*6.2832,A=u+.35*Math.sin(u);return[A,A+.34*Math.min(1,A/.
 /* centre de la roue avant levée de a degrés, sur la route ou dans le looping */
 function mWP(a,F){if(!F.L)return mWh(a+F.sl);const[A,o]=mLA(F.L),r=o+a*Math.PI/180;return[MX+(LR-MR)*Math.sin(A)+MW*Math.cos(r),MRD-LR+(LR-MR)*Math.cos(A)-MW*Math.sin(r)]}
 /* point où le ballon doit arriver pour être tapé par le dessus de la roue */
-function mPt(q,F){const w=mWP(q,F),o=F.L?mLA(F.L)[1]:0,c=Math.cos(o),s=Math.sin(o);return[w[0]+14*c-45*s,w[1]-14*s-45*c]}
+/* roue avant : la moto se lève de l'arrière, en équilibre sur la roue de devant (j.a est alors négatif). Centre de la roue arrière : */
+const mRe=(b,sl)=>{const f=mWh(sl),t=(sl-b)*Math.PI/180;return[f[0]-MW*Math.cos(t),f[1]+MW*Math.sin(t)]};
+function mPt(q,F,re){if(re){const w=mRe(q,F.sl);return[w[0]-30,w[1]-36]}const w=mWP(q,F),o=F.L?mLA(F.L)[1]:0,c=Math.cos(o),s=Math.sin(o);return[w[0]+14*c-45*s,w[1]-14*s-45*c]}
 /* le ballon est en chute libre : même pesanteur MG pour tous (le ballon de plage, très léger, tombe moins vite). Plus on le tape fort, plus il monte et plus il met de temps à redescendre */
 const MG=560;
-function mHop(a,q,T,g=MG,F={sl:0}){const b=mPt(q,F);return{a,b,q,T,g,v:(b[1]-a[1])/T-g*T/2,t:0,w:0,k:"",lv:0}}
+function mHop(a,q,T,g=MG,F={sl:0},re=false){const b=mPt(q,F,re);return{re,a,b,q,T,g,v:(b[1]-a[1])/T-g*T/2,t:0,w:0,k:"",lv:0}}
 const mThrow=()=>mHop([JW+30,150],34,1.4,MG,mFut(1.4));
 /* difficulté : mX monte doucement de 0 à 1 en 90 touches. Au début presque tout est facile, puis il y a de plus en plus de ballons moyens et difficiles,
    le rythme accélère, le cercle demande plus de précision, les pentes sont plus raides et les bosses plus fréquentes */
@@ -2354,7 +2356,10 @@ const mPos=(h,t)=>{const u=t/h.T;return[h.a[0]+(h.b[0]-h.a[0])*u+(u<1?h.w*4*u*(1
 /* ballon raté : il garde son élan, rebondit sur la route en perdant de la force, et reste derrière la moto */
 function mFree(h){h.free=.001;h.vx=(h.b[0]-h.a[0])/h.T;h.vy=h.v+h.g*h.t}
 /* tolérance en degrés autour du cercle (facile, moyen, difficile) */
-const mTol=h=>[31,27,23][h.lv]*(1-.3*mX()),mPer=()=>12-3.5*mX();
+const mTol=h=>([31,27,23][h.lv]+(h.re?9:0)+(J2.n<12?5:0))*(1-.3*mX()),mPer=()=>12-3.5*mX();
+/* voitures : on les rattrape à la vitesse MCV. Si la roue avant est levée quand on arrive dessus, la moto saute par-dessus ; sinon, c'est l'accident.
+   j.car.x = arrière de la voiture à l'écran, j.jump = temps depuis le début du saut */
+const MCV=430,MCX=280,MCL=132,MCJ=.7,MCCO=["#ffd400","#e0262f","#3fa9ff","#ffffff","#7ed957","#ff8a1f"],mCMin=()=>13+7*mX(),mJy=()=>J2.jump?4*82*(J2.jump/MCJ)*(1-J2.jump/MCJ):0;
 function mNext(from,T){const j=J2,n=j.n,x=mX(),R=(a,b)=>a+Math.random()*(b-a),m=mMix(x),r=Math.random(),lp=mIn();let lv=n<4||T?0:r<m[0]?0:r<m[0]+m[1]?1:2,k="",t,q;if(lv==2&&j.h.lv==2)lv=n<40?0:1;
  if(lp){/* dans le looping : toujours le temps de bien viser */lv=Math.min(lv,1);t=R(1.02,1.12);q=R(24,40)}
  else if(lv==0){t=R(1.18,1.3);q=R(28,42);if(!T&&n>=5&&Math.random()<.12){k="plage";t=1.5}}
@@ -2364,20 +2369,24 @@ function mNext(from,T){const j=J2,n=j.n,x=mX(),R=(a,b)=>a+Math.random()*(b-a),m=
  /* très rarement, une chandelle : le ballon part super haut */
  if(!T&&!k&&!lp&&n>=6&&Math.random()<.035){k="haut";t=1.9}
  if(!T&&!lp&&k!="haut")t*=1-.13*x;
- t=T||t;const F=mFut(t);if(!F.L)q=Math.min(q,64-F.sl);j.h=mHop(from,q,t,k=="plage"?380:MG,F);j.h.lv=lv;j.h.k=k;j.h.w=k=="tour"?pick([-1,1])*42:0;if(k)mTune(k=="feu"?[587,784]:[784,988],.07);
+ /* une voiture : le ballon part un peu plus haut, le temps de sauter puis de le retrouver */
+ if(!T&&!lp&&!j.car&&n>=4&&n<j.nl&&n-j.lc>=3&&(n==4||Math.random()<.3+.25*x)){lv=0;k="";q=R(28,42);t=1.62;const tc=R(.62,.72);j.lc=n;j.bump=null;j.car={x:MCX+MCV*tc,c:pick(MCCO),k:Math.floor(Math.random()*3),done:false,hit:false};mBell(659,.07);mBell(659,.07,.16)}
+ /* ballon derrière : il faut faire une roue avant pour le taper avec la roue arrière */
+ let re=false;if(!T&&!lp&&!j.car&&n>=2&&n<j.nl&&(n==2||(n>4&&Math.random()<.2+.12*x))){re=true;lv=Math.min(lv,1);k=k=="or"?k:"";t=R(1.22,1.34)*(1-.1*x);q=R(24,40)}
+ t=T||t;const F=mFut(t);if(!F.L&&!re)q=Math.min(q,64-F.sl);j.h=mHop(from,q,t,k=="plage"?380:MG,F,re);j.h.lv=lv;j.h.k=k;j.h.w=k=="tour"?pick([-1,1])*42:0;if(k)mTune(k=="feu"?[587,784]:[784,988],.07);
  /* de temps en temps une bosse sur la route, visible à l'avance */
- if(!T&&n>=8&&!j.flat&&j.bump==null&&Math.random()<.08+.18*x)j.bump=MX+j.sp*1.4}
-function mNew(){J2={on:true,n:0,lives:3,combo:0,best:0,tr:0,a:0,w:0,h:null,rot:0,fx:[],pops:[],shake:0,st:0,bgk:1,flash:0,trail:[],time:0,dist:0,over:0,pause:false,trick:0,trk:0,crash:0,bonus:0,up:0,bump:null,sp:0,wr:0,rs:-5,sq:0,sl:0,z:1,seg:[[-3000,4200,0,0]],flat:false,loop:null,nl:5,r0:mRec()};
+ if(!T&&n>=8&&!j.flat&&!j.car&&j.bump==null&&Math.random()<.08+.18*x)j.bump=MX+j.sp*1.4}
+function mNew(){J2={on:true,n:0,lives:3,combo:0,best:0,tr:0,a:0,w:0,h:null,rot:0,fx:[],pops:[],shake:0,st:0,bgk:1,flash:0,trail:[],time:0,dist:0,over:0,pause:false,trick:0,trk:0,crash:0,bonus:0,up:0,bump:null,sp:0,wr:0,rs:-5,sq:0,sl:0,z:1,seg:[[-3000,4200,0,0]],flat:false,loop:null,nl:7,dir:1,car:null,lc:-9,jump:0,cars:0,r0:mRec()};
  J2.h=mThrow();J2.ball=mPos(J2.h,0)}
 const mPop=(t,x,y,c,sz=34)=>{if(J2.pops.length>3)J2.pops.shift();J2.pops.push({t,x,y,c,sz,a:0})};
 function mBurst(x,y,n,cols){if(JCALM)return;for(let i=0;i<n;i++){const a=Math.random()*6.28,v=60+Math.random()*190;J2.fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,c:cols[i%cols.length],a:0,l:.45+Math.random()*.35,r:2+Math.random()*3})}}
-function mTap(){const j=J2;if(!j||!j.on)return;if(j.pause){j.pause=false;mGo();return}if(j.trick||j.crash||j.over)return;
+function mTap(sd=1){const j=J2;if(!j||!j.on)return;if(j.pause){j.pause=false;mGo();return}if(j.trick||j.crash||j.over)return;
  /* plus la roue est déjà haute, moins le coup de gaz lève la moto ; taper sans arrêt fait quand même basculer */
- j.w=Math.max(j.w*.4,0)+165*(1-j.a/125);j.a=Math.max(j.a,.5);mAir();
+ if(mIn())sd=1;const A=j.a*sd;j.dir=sd;j.w=sd*(A<-1?260:Math.max(j.w*sd*.4,0)+165*(1-Math.max(0,A)/125));if(Math.abs(j.a)<.5)j.a=sd*.5;mAir();
  if(!JCALM)for(let i=0;i<5;i++)j.fx.push({x:MX-22,y:MRD-4,vx:-60-Math.random()*110,vy:-20-Math.random()*60,c:"#d9d4c8",a:0,l:.4,r:3+Math.random()*3})}
 function mHit(pos,perf){const j=J2,h=j.h,kb=JKB[h.k],lp=mIn()&&j.loop.p>0;j.n++;let T=0;if(kb&&kb[2]){j.bonus+=kb[2];mBurst(pos[0],pos[1],16,[kb[1],"#fff"])}j.sq=1;j.rs=-7-Math.random()*5;if(!perf)mBell(440,.1,0,.2);
  if(perf){j.combo++;mBell(MGA[Math.min(7,j.combo-1)],.13);j.best=Math.max(j.best,j.combo);mBurst(pos[0],pos[1],14,["#ffd400","#fff","#ff9f1a"]);
-  if(j.combo%5==0&&!lp){j.trk=j.tr%2;j.tr++;j.trick=.001;T=1.45;j.bump=null;j.pops=[];mPop(MTR[j.trk]+" +5 🪙",200,150,"#ffd400",38);mTune([587,784,988]);if(j.combo%10==0&&j.lives<3&&j.up<2){j.up++;j.lives++;mPop("+1 ❤️",200,196,"#fff",30)}}else mPop("PARFAIT !",pos[0],pos[1]-44,"#ffd400",30)}
+  if(j.combo%5==0&&!lp){j.trk=j.tr%2;j.tr++;j.trick=.001;j.dir=1;T=1.45;j.bump=null;j.pops=[];mPop(MTR[j.trk]+" +5 🪙",200,150,"#ffd400",38);mTune([587,784,988]);if(j.combo%10==0&&j.lives<3&&j.up<2){j.up++;j.lives++;mPop("+1 ❤️",200,196,"#fff",30)}}else mPop("PARFAIT !",pos[0],pos[1]-44,"#ffd400",30)}
  else{j.combo=0;mBurst(pos[0],pos[1],5,["#fff"]);mPop("BIEN !",pos[0],pos[1]-44,"#fff",26)}
  if(lp){j.bonus+=5;j.pops=[];mPop((perf?"PARFAIT":"BIEN")+" ! +5 🪙",285,250,"#ffd400",34);mTune([587,784],.07)}
  try{if(navigator.vibrate)navigator.vibrate(perf?18:9)}catch(e){}
@@ -2400,22 +2409,30 @@ function mStep(dt){const j=J2,h=j.h;j.time+=dt;
  for(const f of j.fx){f.a+=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=520*dt}j.fx=j.fx.filter(f=>f.a<f.l);
  for(const p of j.pops)p.a+=dt;j.pops=j.pops.filter(p=>p.a<1);
  /* la moto */
- if(j.crash){j.crash+=dt;j.a=Math.min(98,j.a+90*dt);if(j.crash>1.15&&!j.over){j.crash=0;j.a=j.w=0;j.h=mThrow()}}
+ if(j.crash){j.crash+=dt;j.a=j.car&&j.car.hit?j.a*(1-dt*9):j.dir<0?Math.max(-80,j.a-90*dt):Math.min(98,j.a+90*dt);if(j.crash>1.15&&!j.over){j.crash=0;j.car=null;j.dir=1;j.a=j.w=0;j.h=mThrow()}}
  else if(j.trick){j.trick+=dt/.85;j.a+=((j.trk?48:0)-j.a)*Math.min(1,dt*9);if(j.trick>=1){j.trick=0;j.w=0}}
- else if(j.a>0||j.w>0){j.w-=300*dt;j.a+=j.w*dt;if(j.a<=0){j.a=0;j.w=0;}
+ else if(j.a||j.w){/* la moto retombe toujours vers ses deux roues, qu'elle soit levée de l'avant (dir = 1) ou de l'arrière (dir = -1) */
+  const S=j.dir;let A=j.a*S,W=j.w*S;if(A>0)W-=300*dt;A+=W*dt;if(A<=0&&W<=0)A=W=0;j.a=A*S;j.w=W*S;
+  if(j.a<=-62&&!j.over){j.crash=.001;mLose("TROP EN AVANT !")}
   if(lp&&j.a>60){j.a=60;j.w=Math.min(j.w,0)}/* dans le looping on ne peut pas basculer */
   if(j.a>=MFALL&&!j.over){j.crash=.001;mLose("TROP HAUT !")}}
- if(j.bump!=null){const b=j.bump;j.bump-=j.sp*dt;if(b>MX&&j.bump<=MX&&!j.crash&&!j.trick){j.w=Math.max(j.w,0)+60;j.a=Math.max(j.a,.5);j.shake=.12;mPop("BOSSE !",MX,250,"#ffb35c",28)}if(j.bump<-60)j.bump=null}
+ if(j.jump&&(j.jump+=dt)>=MCJ){j.jump=0;j.shake=.1}
+ if(j.car){const c=j.car;if(j.crash||j.over)c.x+=(c.hit?380:-MCV)*dt;else c.x-=MCV*dt;
+  if(!c.done&&!j.crash&&!j.over&&c.x<=MCX){c.done=true;
+   if(j.a>=mCMin()){j.jump=.001;j.cars++;j.bonus+=3;mPop("ESQUIVÉE ! +3 🪙",200,235,"#4dff88",32);mTune([494,659,784],.07);mAir()}
+   else{c.hit=true;j.crash=.001;j.w=0;mBurst(MCX,MRD-34,18,["#ffd400","#fff","#ff8a1f"]);mLose("BOUM ! LA VOITURE !")}}
+  if(c.x<-420||c.x>900)j.car=null}
+ if(j.bump!=null){const b=j.bump;j.bump-=j.sp*dt;if(b>MX&&j.bump<=MX&&!j.crash&&!j.trick&&j.a>=0){j.dir=1;j.w=Math.max(j.w,0)+60;j.a=Math.max(j.a,.5);j.shake=.12;mPop("BOSSE !",MX,250,"#ffb35c",28)}if(j.bump<-60)j.bump=null}
  /* le ballon */
- const lq=mIn()&&j.loop.p>0,w=mWP(j.a,{sl:j.sl,L:lq?j.loop.p:0}),gy=MRD-15-mH(j.dist+j.ball[0]-MX)+mH(j.dist);let d;if(j.crash&&!h.free){mFree(h);h.lost=true}
+ const lq=mIn()&&j.loop.p>0,A=h.re?-j.a:j.a,w=h.re?mRe(Math.max(0,A),j.sl):mWP(Math.max(0,A),{sl:j.sl,L:lq?j.loop.p:0}),gy=MRD-15-mH(j.dist+j.ball[0]-MX)+mH(j.dist);let d;w[1]-=mJy();if(j.crash&&!h.free){mFree(h);h.lost=true}
  if(h.free){h.free+=dt;h.vy+=h.g*dt;j.ball[0]+=h.vx*dt;j.ball[1]+=h.vy*dt;
   /* vg = vitesse de la route sous le ballon (elle monte ou descend selon la pente) */const vg=h.gy==null?0:Math.max(-400,Math.min(400,(gy-h.gy)/dt)),rv=h.vy-vg;h.gy=gy;
   if(j.ball[1]>=gy){j.ball[1]=gy;if(rv>0)h.vy=vg-.62*rv;if(rv>65){h.vx=h.vx*.5-j.sp*.2;j.rs=9;j.sq=.8;mBell(330,.05,0,.12)}
-   if(!h.lost){h.lost=true;h.free=.001;mBurst(j.ball[0],MRD-6,8,["#fff","#c9ccd6"]);if(!j.over)mLose(h.msg||(j.a>h.q?"ROUE TROP HAUTE !":"LÈVE LA ROUE !"))}}
+   if(!h.lost){h.lost=true;h.free=.001;mBurst(j.ball[0],MRD-6,8,["#fff","#c9ccd6"]);if(!j.over)mLose(h.msg||(A>h.q?"ROUE TROP HAUTE !":h.re?"FAIS UNE ROUE AVANT !":"LÈVE LA ROUE !"))}}
   if(h.lost&&h.free>.85&&!j.crash&&!j.over)j.h=mThrow()}
  else{h.t+=dt;j.ball=mPos(h,h.t);d=Math.hypot(j.ball[0]-w[0],j.ball[1]-w[1]);
-  if(!j.trick&&(d<47||(lq&&h.t>=h.T&&d<66))&&(lq?h.t>h.T-.2:h.v+h.g*h.t>0)){const e=Math.abs(j.a-h.q);if(j.a>7&&!j.over&&e<=(lq?60:mTol(h)))mHit(j.ball.slice(),e<=mPer());
-   else{/* roue au sol : le ballon rebondit mollement dessus et part devant */mFree(h);if(j.a>7)h.msg=j.a>h.q?"ROUE TROP HAUTE !":"ROUE TROP BASSE !";const X=(j.ball[0]-w[0])/d,Y=(j.ball[1]-w[1])/d,q=h.vx*X+h.vy*Y;h.vx=h.vx-1.45*q*X+70;h.vy-=1.45*q*Y;j.sq=.6}}
+  if(!j.trick&&(d<47||(lq&&h.t>=h.T&&d<66))&&(lq?h.t>h.T-.2:h.v+h.g*h.t>0)){const e=Math.abs(A-h.q);if(A>7&&!j.over&&e<=(lq?60:mTol(h)))mHit(j.ball.slice(),e<=mPer());
+   else{/* roue au sol : le ballon rebondit mollement dessus et part devant */mFree(h);if(A>7)h.msg=A>h.q?"ROUE TROP HAUTE !":"ROUE TROP BASSE !";const X=(j.ball[0]-w[0])/d,Y=(j.ball[1]-w[1])/d,q=h.vx*X+h.vy*Y;h.vx=h.vx-1.45*q*X+70;h.vy-=1.45*q*Y;j.sq=.6}}
   else if(j.ball[1]>=gy)mFree(h)}
  j.sq=Math.max(0,j.sq-dt*7);j.rs*=1-dt*.25;
  j.rot+=dt*j.rs;j.trail.push(j.ball.slice());if(j.trail.length>12)j.trail.shift();
@@ -2463,13 +2480,27 @@ function mScene(x,i,al){const j=J2;x.globalAlpha=al;x.drawImage(mBg(i,"s"),-8,-8
   x.fillStyle="#15171c";x.beginPath();x.roundRect?x.roundRect(X-92,Y-LR-62,184,44,10):x.rect(X-92,Y-LR-62,184,44);x.fill();x.fillStyle="#ffd400";x.font='800 34px "Barlow Condensed",sans-serif';x.textAlign="center";x.fillText("LOOPING",X,Y-LR-28)}
  x.restore();x.globalAlpha=1}
 /* ----- la moto et son pilote, vus de côté ----- */
+/* une voiture vue de côté, qui roule dans le même sens que nous */
+function mCar(x,c){const j=J2,X=c.x+MCL/2,h=X=>mH(j.dist+X-MX),y=MRD-h(X)+h(MX),OL="#15171c",b=Math.sin(j.time*30)*.6;
+ x.save();x.translate(X,y);x.rotate(-Math.atan2(h(X+40)-h(X-40),80));x.lineJoin=x.lineCap="round";
+ x.fillStyle="#0005";x.beginPath();x.ellipse(0,3,72,6,0,0,7);x.fill();x.translate(0,b);
+ const P=(p,q)=>{x.beginPath();p.forEach((v,i)=>v.length>2?x.quadraticCurveTo(...v):i?x.lineTo(...v):x.moveTo(...v));x.closePath();x.fillStyle=q;x.fill()};
+ const body=[[[-66,-12],[-66,-30],[-64,-36,-54,-37],[-40,-39],[-28,-58,-18,-58],[12,-58],[24,-57,38,-37],[56,-33],[66,-31,66,-20],[66,-12]],[[-66,-12],[-66,-50],[-66,-60,-56,-60],[24,-60],[34,-59,46,-38],[60,-33],[66,-31,66,-20],[66,-12]],[[-62,-12],[-64,-34],[-56,-60,-28,-60],[4,-60],[30,-58,40,-36],[58,-32],[64,-28,63,-12]]][c.k];
+ P(body,c.c);x.strokeStyle=OL;x.lineWidth=2.5;x.stroke();
+ const win=[[[[-34,-38],[-24,-53],[-4,-53],[-4,-38]],[[2,-38],[2,-53],[12,-53],[20,-52,31,-38]]],[[[-58,-38],[-58,-53],[-30,-53],[-30,-38]],[[2,-38],[2,-53],[22,-53],[29,-52,38,-38]]],[[[-52,-38],[-44,-53,-28,-54],[-14,-54],[-14,-38]],[[-8,-38],[-8,-54],[4,-54],[22,-53,32,-38]]]][c.k];
+ win.forEach(w=>{P(w,"#bfe6ff");x.lineWidth=2;x.stroke()});
+ /* conducteur */x.save();x.beginPath();x.rect(3,-53,24,15);x.clip();x.fillStyle="#e8b98f";x.beginPath();x.arc(12,-42,7,0,7);x.fill();x.fillStyle="#3a2415";x.beginPath();x.arc(11,-45,7,3.1,6.2);x.fill();x.restore();
+ x.fillStyle="#ffffff66";x.fillRect(-58,-32,112,3);x.fillStyle="#0003";x.fillRect(-63,-19,126,6);x.strokeStyle="#0005";x.lineWidth=1.5;x.beginPath();x.moveTo(-1,-36);x.lineTo(-1,-15);x.stroke();x.fillStyle=OL;x.fillRect(4,-31,9,2.5);
+ x.fillStyle="#fff6c0";x.beginPath();x.ellipse(62,-26,4,5,0,0,7);x.fill();x.fillStyle="#ff2d2d";x.fillRect(-66,-31,5,9);
+ [-40,40].forEach(X=>{x.save();x.translate(X,-11-b);x.fillStyle=OL;x.beginPath();x.arc(0,0,14,0,7);x.fill();x.rotate(j.wr*1.6);x.fillStyle="#cfd4dc";x.beginPath();x.arc(0,0,7.5,0,7);x.fill();x.strokeStyle="#6b727e";x.lineWidth=2;for(let k=0;k<5;k++){x.beginPath();x.moveTo(0,0);x.lineTo(Math.cos(k*1.2566)*7,Math.sin(k*1.2566)*7);x.stroke()}x.restore()});
+ x.restore()}
 function mBike(x){const j=J2,lp=mIn()&&j.loop.p>0?j.loop.p:0,f=CLUBS.find(c=>c[0]==FAV),sh=f&&/^#[0-9a-f]{6}$/i.test(f[2])?f[2]:"#ffd400",li=jLum(sh)>.6,ink=li?"#111":"#fff",sho=li?"#14234b":"#fff",sk=JSK[jMe.sk]||JSK[1],[hs,hc]=JHR[jMe.h]||JHR[0],OL="#15171c",mc=MCO[jMe.mo||0]||MCO[0];
  const tk=j.trick,e=tk<.5?2*tk*tk:1-2*(1-tk)**2,flip=tk&&!j.trk&&!JCALM,free=tk&&j.trk?Math.min(1,Math.sin(tk*3.1416)*1.8):0,sad=j.crash||j.over;
  x.save();x.translate(MX,MRD);x.rotate(-j.sl*Math.PI/180);x.translate(-MX,-MRD);if(!lp){x.fillStyle="#0005";x.beginPath();x.ellipse(MX+58*Math.cos(j.a*.01745),MRD+3,flip?50:30+48*Math.cos(j.a*.01745),6,0,0,7);x.fill()}x.restore();
  x.save();x.lineCap=x.lineJoin="round";
  if(flip){x.translate(MX+55,MY-40-Math.sin(tk*3.1416)*105);x.rotate(-e*6.283);x.translate(-(MX+55),-(MY-40))}
  if(lp){/* tour du looping : plus lent en haut, comme en vrai */const[A,ro]=mLA(lp);x.translate(MX+LR*Math.sin(A),MRD-LR+LR*Math.cos(A));x.rotate(-A);x.translate(0,-MR);x.rotate(A-ro-j.a*Math.PI/180)}
- else{x.translate(MX,MY);x.rotate(-(j.a+j.sl)*Math.PI/180)}
+ else{const R=j.a<0?mRe(-j.a,j.sl):[MX,MY];x.translate(R[0],R[1]-mJy());x.rotate(-(j.a+j.sl)*Math.PI/180)}
  const limb=(p,w,c)=>{x.beginPath();p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.strokeStyle=OL;x.lineWidth=w+3.5;x.stroke();x.strokeStyle=c;x.lineWidth=w;x.stroke()};
  const poly=(p,c)=>{x.beginPath();p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.closePath();x.fillStyle=c;x.fill();x.strokeStyle=OL;x.lineWidth=2;x.stroke()};
  const wheel=X=>{x.save();x.translate(X,0);x.rotate(j.wr);if(j.sp>600){x.fillStyle="#cfd4dc59";x.beginPath();x.arc(0,0,MR-12,0,7);x.fill()}x.strokeStyle=OL;x.lineWidth=11;x.beginPath();x.arc(0,0,MR-5.5,0,7);x.stroke();x.strokeStyle="#555b66";x.lineWidth=3;x.setLineDash([5,5]);x.beginPath();x.arc(0,0,MR-2,0,7);x.stroke();x.setLineDash([]);x.strokeStyle="#cfd4dc";x.lineWidth=3;x.beginPath();x.arc(0,0,MR-12,0,7);x.stroke();x.lineWidth=1.6;if(j.sp>600)x.globalAlpha=.5;for(let k=0;k<6;k++){x.beginPath();x.moveTo(0,0);x.lineTo(Math.cos(k*1.047)*(MR-12),Math.sin(k*1.047)*(MR-12));x.stroke()}x.globalAlpha=1;x.fillStyle="#8d95a3";x.beginPath();x.arc(0,0,6,0,7);x.fill();x.restore()};
@@ -2507,17 +2538,22 @@ function mDraw(){const cv=$("#mcv");if(!cv||!J2)return;const x=cv.getContext("2d
  if(j.bump!=null){x.save();x.translate(0,gY(j.bump)-MRD);x.fillStyle="#ffb35c";x.strokeStyle="#15171c";x.lineWidth=2;x.beginPath();x.moveTo(j.bump-26,MRD+3);x.quadraticCurveTo(j.bump,MRD-24,j.bump+26,MRD+3);x.closePath();x.fill();x.stroke();x.restore()}
  const b=j.ball,ub=Math.max(0,Math.min(1,(gY(b[0])-b[1])/330));x.fillStyle="#0004";x.beginPath();x.ellipse(b[0],gY(b[0])+4,16-ub*7,4.5-ub*2,0,0,7);x.fill();
  const ball=()=>{const g=j.sq*.22;x.save();x.translate(b[0],b[1]);x.scale(1+g*.6,1-g);jBall(x,0,0,h.k=="plage"?20:15,j.rot,h.k);x.restore()};
- if(h.lost)ball();mBike(x);
- const live=!j.crash&&!j.over&&!h.free,e=Math.abs(j.a-h.q);
+ if(h.lost)ball();if(j.car)mCar(x,j.car);mBike(x);
+ const live=!j.crash&&!j.over&&!h.free,A=h.re?-j.a:j.a,e=Math.abs(A-h.q);
  if((j.combo>=3||h.k=="feu")&&!JCALM&&!j.crash)j.trail.forEach((p,i)=>{const a=i/j.trail.length;x.globalAlpha=a*.5;x.fillStyle=a>.6?"#ffd400":"#ff6a1a";x.beginPath();x.arc(p[0],p[1],16*a,0,7);x.fill()});x.globalAlpha=1;
  /* le cercle : là où la roue doit taper le ballon ; il se referme quand le ballon arrive */
- if(live&&!j.trick&&h.t<h.T+.05){const rem=Math.max(0,h.T-h.t),col=j.a>7&&e<=mPer()?"#4dff88":j.a>7&&e<=mTol(h)?"#ffd400":["#fff","#ffa040","#ff4d5e"][h.lv];x.globalAlpha=Math.min(1,h.t/.18)*.95;x.setLineDash([5,5]);x.strokeStyle="#0008";x.lineWidth=5;x.beginPath();x.arc(h.b[0],h.b[1],20,0,7);x.stroke();x.strokeStyle=col;x.lineWidth=3;x.stroke();x.setLineDash([]);x.strokeStyle="#0007";x.lineWidth=7;x.beginPath();x.arc(h.b[0],h.b[1],20+Math.min(1.3,rem)*46,0,7);x.stroke();x.strokeStyle=col;x.lineWidth=4;x.stroke();x.globalAlpha=1}
+ if(live&&!j.trick&&h.t<h.T+.05&&(!j.car||j.car.done)){const rem=Math.max(0,h.T-h.t),col=A>7&&e<=mPer()?"#4dff88":A>7&&e<=mTol(h)?"#ffd400":["#fff","#ffa040","#ff4d5e"][h.lv];x.globalAlpha=Math.min(1,h.t/.18)*.95;x.setLineDash([5,5]);x.strokeStyle="#0008";x.lineWidth=5;x.beginPath();x.arc(h.b[0],h.b[1],20,0,7);x.stroke();x.strokeStyle=col;x.lineWidth=3;x.stroke();x.setLineDash([]);x.strokeStyle="#0007";x.lineWidth=7;x.beginPath();x.arc(h.b[0],h.b[1],20+Math.min(1.3,rem)*46,0,7);x.stroke();x.strokeStyle=col;x.lineWidth=4;x.stroke();x.globalAlpha=1}
  if(!h.lost)ball();x.restore();
  x.save();mCam(x);
  for(const f of j.fx){x.globalAlpha=1-f.a/f.l;x.fillStyle=f.c;x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}x.globalAlpha=1;x.restore();
  const tx=(t,X,Y,s,c,al="center")=>{x.font=`800 ${s}px "Barlow Condensed",sans-serif`;x.textAlign=al;x.lineJoin="round";let w=x.measureText(t).width;if(w>JW-16){s*=(JW-16)/w;x.font=`800 ${s}px "Barlow Condensed",sans-serif`;w=JW-16}if(al=="center")X=Math.max(w/2+8,Math.min(JW-w/2-8,X));x.strokeStyle="#0c1410";x.lineWidth=s/5.5;x.strokeText(t,X,Y);x.fillStyle=c;x.fillText(t,X,Y)};
  if(j.bump!=null&&j.bump>JW-40)tx("⚠️ BOSSE",JW-14,374,24,"#ffb35c","right");
- if(live&&j.on&&!j.trick&&!mIn()){if(j.n<4&&j.a<4&&h.T-h.t<.5&&h.t<h.T+.1)tx("TAPE !",200,446,44,"#4dff88");else if(j.a>58&&j.w>0)tx("DOUCEMENT !",200,446,32,"#ff8a80")}
+ const cw=j.car&&!j.car.done&&live;
+ /* deux côtés de l'écran : à gauche la roue avant, à droite la roue arrière ; le bon côté s'allume */
+ if(j.on&&!mIn()){const need=!live||j.trick?0:cw?1:h.re?-1:1;[[-1,8,"◀ ROUE AVANT"],[1,204,"ROUE ARRIÈRE ▶"]].forEach(([S,X,t])=>{const on=need==S;x.globalAlpha=on?.95:.45;x.fillStyle=on?(S<0?"#8a35d6":"#0b8a4c"):"#04120b";x.beginPath();x.roundRect?x.roundRect(X,424,188,30,15):x.rect(X,424,188,30);x.fill();x.globalAlpha=on?1:.75;x.fillStyle="#fff";x.textAlign="center";x.font='800 20px "Barlow Condensed",sans-serif';x.fillText(t,X+94,446)});x.globalAlpha=1}
+ if(cw){if(Math.sin(j.time*22)>-.4)tx("🚗 VOITURE !",JW-12,250,30,"#ff8a80","right");if(j.cars<3&&j.a<8&&j.car.x-MCX<MCV*.32)tx("SAUTE ! TAPE À DROITE",200,414,32,"#4dff88")}
+ if(h.re&&live&&!cw&&h.t<h.T)tx("ROUE AVANT !",12,160,28,"#d9a6ff","left");
+ if(live&&j.on&&!j.trick&&!mIn()&&!cw){if((j.n<6||(h.re&&j.n<14))&&A<4&&h.T-h.t<.5&&h.t<h.T+.1)tx(h.re?"TAPE À GAUCHE !":"TAPE À DROITE !",200,414,36,h.re?"#d9a6ff":"#4dff88");else if(Math.abs(j.a)>50&&j.w*j.a>0)tx("DOUCEMENT !",200,414,30,"#ff8a80")}
  if(h.k&&live&&!mIn()){const K=JKB[h.k]||["CHANDELLE ! ⬆️","#fff"];tx(K[0],200,128,24,K[1])};
  for(const p of j.pops){const s=p.a<.12?.4+p.a/.12*.75:p.a<.2?1.15-(p.a-.12)/.08*.15:1;x.globalAlpha=p.a>.7?(1-p.a)/.3:1;tx(p.t,p.x,p.y-p.a*22,p.sz*s,p.c)}x.globalAlpha=1;
  x.restore();if(j.flash&&!JCALM){x.fillStyle=`rgba(255,255,255,${j.flash*.55})`;x.fillRect(0,0,JW,JH)}
@@ -2533,13 +2569,13 @@ function mOver(){const o=$("#mov");if(!o)return;const j=J2,r=mRec();o.hidden=!!(
  const foot=`<div class="jgf"><button id="mgMe" type="button">🏍️ Mon pilote</button><button id="mgSn" type="button" aria-pressed="${jSon}">${jSon?"🔊 Sons":"🔇 Sons"}</button></div>`;
  if(j&&j.end){const nx=JPK.find(p=>p[0]>j.n);
   o.innerHTML=`<div class="jgc"><b class="jgtt">${j.rec?"🏆 Nouveau record !":j.n>=20?"👏 Bien joué !":"Fin de la balade !"}</b><div class="jgn">${j.n}<small>touche${j.n>1?"s":""}</small></div><p>${j.rec?"":`Ton record : <b>${r}</b>. `}Meilleure série parfaite : <b>${j.best}</b></p><p>${CG?(j.pc?`Tu gagnes <b>+${j.pc} 🪙</b>${j.pk?` et <b>+${j.pk} Pochette${j.pk>1?"s":""} classique${j.pk>1?"s":""}</b>`:""}.`:"Lève la roue juste avant que le ballon arrive."):"Commence Cartes Max pour gagner des pièces et des pochettes à moto."}${nx?`<br><small>${j.pk?"Encore une pochette":"Une pochette"} à ${nx[0]} touches !</small>`:""}</p><div class="cbtns"><button class="cta" id="mgGo" type="button">Rejouer</button>${CG&&j.pk?'<button class="ghost" id="mgPk" type="button">🎁 Pochettes</button>':""}</div>${foot}</div>`}
- else o.innerHTML=`<div class="jgc"><b class="jgtt">🏍️ Moto en roue arrière</b><p>Touche l'écran pour <b>lever la roue avant</b> et taper le ballon avec ! Vise le cercle : quand il devient vert, c'est parfait.</p><p>Si tu tapes trop, la moto bascule en arrière. 5 « parfaits » d'affilée = une figure ! Dans les loopings aussi, tu peux taper le ballon.</p>${r?`<p>🏆 Ton record : <b>${r}</b></p>`:""}<div class="cbtns"><button class="cta" id="mgGo" type="button">Jouer</button></div>${foot}</div>`;
+ else o.innerHTML=`<div class="jgc"><b class="jgtt">🏍️ Moto en roue arrière</b><p>Touche <b>à droite</b> pour une roue arrière, <b>à gauche</b> pour une roue avant. Tape le ballon avec la roue levée, dans le cercle !</p><p>Si tu tapes trop, la moto bascule. 5 « parfaits » d'affilée = une figure ! Lève aussi la roue pour <b>sauter par-dessus les voitures</b> 🚗 !</p>${r?`<p>🏆 Ton record : <b>${r}</b></p>`:""}<div class="cbtns"><button class="cta" id="mgGo" type="button">Jouer</button></div>${foot}</div>`;
  $("#mgMe").onclick=()=>{mIdle();jEdit(o,mDraw,mOver,1)};$("#mgSn").onclick=()=>{jSon=!jSon;LS.set("fmjson",jSon?"1":"0");if(jSon){jAudio();mTune([587,784])}mOver();$("#mgSn").focus({preventScroll:true})};
  $("#mgGo").onclick=()=>{jAudio();mNew();mOver();const c=$("#mcv"),hd=$("header");scrollTo({top:c.getBoundingClientRect().top+scrollY-(hd?hd.offsetHeight:0)-8});c.focus({preventScroll:true});mGo()};
  const pk=$("#mgPk");if(pk)pk.onclick=()=>{jg="carte";cMode="pk";renderJeux()}}
 function renderMoto(){const el=$("#jmoto");if(!$("#mcv")){el.innerHTML=`<div class="jgb"><canvas id="mcv" class="jcv" tabindex="0" role="button" aria-label="Lever la roue avant de la moto"></canvas><div id="mov" class="jov"></div></div>`;
   const c=$("#mcv"),s=Math.min(2.5,Math.max(1.5,devicePixelRatio||1));c.width=JW*s;c.height=JH*s;
-  c.addEventListener("pointerdown",e=>{if(J2&&J2.on){e.preventDefault();mTap()}});c.addEventListener("keydown",e=>{if((e.key==" "||e.key=="Enter")&&!e.repeat){e.preventDefault();mTap()}});
+  c.addEventListener("pointerdown",e=>{if(J2&&J2.on){e.preventDefault();const b=c.getBoundingClientRect();mTap(e.clientX<b.left+b.width/2?-1:1)}});c.addEventListener("keydown",e=>{const L=e.key=="ArrowLeft";if((L||e.key=="ArrowRight"||e.key==" "||e.key=="Enter")&&!e.repeat){e.preventDefault();mTap(L?-1:1)}});
   if(document.fonts&&document.fonts.load)document.fonts.load('800 30px "Barlow Condensed"').then(()=>{for(const k in MBG)delete MBG[k];mDraw()}).catch(()=>{})}
  if(!J2)mIdle();else if(J2.on)J2.pause=true;
  mDraw();mOver()}
@@ -2713,7 +2749,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 </script>
 <script>
 /* Mise à jour automatique (appli sur l'écran d'accueil) */
-var APPV="2026-12-29.3";
+var APPV="2026-12-30.1";
 /* les boutons ronds (thème, son) se poussent quand on fait défiler, puis reviennent */
 (()=>{let t=0,y=scrollY;addEventListener("scroll",()=>{if(Math.abs(scrollY-y)<8)return;y=scrollY;document.body.classList.add("fabh");clearTimeout(t);t=setTimeout(()=>document.body.classList.remove("fabh"),800)},{passive:true})})();
 (function(){let busy=false,last=0;async function chk(){const now=Date.now();if(busy||now-last<30000||!/^https?:/.test(location.protocol))return;busy=true;last=now;
