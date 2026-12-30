@@ -71,8 +71,10 @@ function personne(o){const f=o.fin,L=[],ep=o.femme?.172:.19,jb=o.short||o.jupe||
  g.deleteAttribute("uv");g.setAttribute("pt",new T.BufferAttribute(pt,1));g.setAttribute("br",new T.BufferAttribute(br,1));return g}
 /* la matière : choisit les couleurs de chaque personne, fait bouger les bras et le corps, et tourne la tête vers les karts (uK) */
 export const REGARD={value:new T.Vector2(1e5,1e5)};
-function matiere(){const m=new T.MeshLambertMaterial({vertexColors:true});m.onBeforeCompile=s=>{s.uniforms.uT=TEMPS;s.uniforms.uK=REGARD;
- s.vertexShader=`attribute float pt,br;attribute vec3 cHaut,cBas,cPeau,cChev,cAcc,an;uniform float uT;uniform vec2 uK;varying vec3 vPers,vAcc;varying vec4 vDet;varying vec2 vSty;mat3 rX(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}mat3 rZ(float a){float c=cos(a),s=sin(a);return mat3(c,s,0.,-s,c,0.,0.,0.,1.);}mat3 rY(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}\n`+s.vertexShader
+/* FETE.x = tout le public se lève, bras en l'air, et saute (0 à 1) ; FETE.y = un grand « oooh » : les bras s'écartent, tout le monde recule (0 à 1) */
+export const FETE={value:new T.Vector2(0,0)};
+function matiere(){const m=new T.MeshLambertMaterial({vertexColors:true});m.onBeforeCompile=s=>{s.uniforms.uT=TEMPS;s.uniforms.uK=REGARD;s.uniforms.uF=FETE;
+ s.vertexShader=`attribute float pt,br;attribute vec3 cHaut,cBas,cPeau,cChev,cAcc,an;uniform float uT;uniform vec2 uK,uF;varying vec3 vPers,vAcc;varying vec4 vDet;varying vec2 vSty;mat3 rX(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}mat3 rZ(float a){float c=cos(a),s=sin(a);return mat3(c,s,0.,-s,c,0.,0.,0.,1.);}mat3 rY(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}\n`+s.vertexShader
   .replace("#include <beginnormal_vertex>",`#include <beginnormal_vertex>
    /* an.x = décalage de chacun, an.y = envie de bouger (0 calme, 1 supporter déchaîné, 2 = agite un drapeau sans arrêt) */
    float ph=an.x*6.2832,tp=uT*.11+an.x*7.,cyc=fract(tp),mode=floor(fract(an.x*3.7+floor(tp)*.37)*4.),act=smoothstep(0.,.12,cyc)*smoothstep(1.,.85,cyc)*step(.5,an.y+fract(an.x*5.3+floor(tp)*.61)*.8-.35);
@@ -83,14 +85,18 @@ function matiere(){const m=new T.MeshLambertMaterial({vertexColors:true});m.onBe
    else if(mode<3.){ax=cote>0.?-2.9:-.1;az=cote>0.?.5*sin(uT*7.+ph):.0;}
    else{ax=cote>0.?-2.5+.3*sin(uT*5.+ph):-.15;az=cote>0.?.6*sin(uT*5.+ph):0.;}
    /* au repos : les bras pendent un peu en avant et écartés, jamais deux personnes pareilles */
-   ax=mix(-.04-.28*h1+.03*sin(uT*1.1+ph),ax,act);az=mix(.03+.1*h2,az,act);ay*=act;saut*=act;mat3 RB=rZ(-az*cote)*rY(ay*cote)*rX(ax);
+   ax=mix(-.04-.28*h1+.03*sin(uT*1.1+ph),ax,act);az=mix(.03+.1*h2,az,act);ay*=act;saut*=act;
+   /* les grands moments : tout le monde se lève en même temps (un peu en décalé, comme une vraie foule), ou fait « oooh » */
+   float fe=clamp(uF.x*1.5-h1*.5,0.,1.),oo=clamp(uF.y*1.4-h2*.4,0.,1.);
+   if(an.y<1.5){ax=mix(ax,-2.75+.25*sin(uT*9.+ph),fe);az=mix(az,.25+.2*sin(uT*9.+ph),fe);ay*=1.-fe;saut=mix(saut,abs(sin(uT*5.4+ph))*.3,fe);}
+   ax=mix(ax,-2.25,oo);az=mix(az,.8,oo);ay*=1.-oo;saut*=1.-oo;mat3 RB=rZ(-az*cote)*rY(ay*cote)*rX(ax);
    /* la tête suit les karts */
    vec3 pw=(modelMatrix*instanceMatrix*vec4(0.,1.6,0.,1.)).xyz;vec2 fz=normalize((modelMatrix*instanceMatrix*vec4(0.,0.,1.,0.)).xz),dk=uK-pw.xz;float rel=atan(dk.x,dk.y)-atan(fz.x,fz.y);rel=mod(rel+3.14159,6.28318)-3.14159;
    float yaw=clamp(rel,-1.15,1.15)*smoothstep(110.,45.,length(dk))+(h2-.5)*.5*smoothstep(45.,110.,length(dk));mat3 RT=rY(yaw);
    if(abs(br)==1.)objectNormal=RB*objectNormal;else if(br>1.5)objectNormal=RT*objectNormal;`)
   .replace("#include <begin_vertex>",`#include <begin_vertex>
    if(abs(br)==1.){vec3 pv=vec3(${EP[0]}*cote,${EP[1]},0.);transformed=pv+RB*(transformed-pv);}else if(br>1.5){vec3 pv=vec3(0.,1.5,0.);transformed=pv+RT*(transformed-pv);}
-   transformed.y+=saut;transformed.x+=sin(uT*1.3+ph)*.014*transformed.y;
+   transformed.y+=saut;transformed.x+=sin(uT*1.3+ph)*.014*transformed.y;transformed.z-=oo*.1*transformed.y;
    vec3 chau=h1<.45?vec3(.07,.07,.09):h1<.8?vec3(.82,.82,.8):cAcc*.8;vPers=pt<.5?cHaut:pt<1.5?cBas:pt<2.5?cPeau:pt<3.5?cChev:pt<4.5?chau:pt<5.5?cAcc:pt<6.5?vec3(.03):vec3(1.);vAcc=cAcc;vDet=vec4(position,pt);vSty=vec2(an.z,abs(br));vPers*=.74+.26*smoothstep(0.,1.5,position.y);`);
  /* les habits : rayures de maillot, marinière, carreaux, bande sur la poitrine, manches d'une autre couleur, plis du tissu, jean délavé */
  s.fragmentShader="varying vec3 vPers,vAcc;varying vec4 vDet;varying vec2 vSty;\n"+s.fragmentShader.replace("#include <color_fragment>",`#include <color_fragment>
@@ -137,6 +143,8 @@ export function creerPublic({add,r,th,leger,climat=""}){const M_=matiere(),G={},
 /* ---- la vie autour de la piste : commissaires, caméras de télé, flashs des photos, feux de départ, écran géant, hélicoptère, oiseaux ---- */
 const POL="'Barlow Condensed','Arial Narrow',Arial,sans-serif";
 export function vie(X){const{M,P,C,th,r,add,poser,debout,sousT,EB,gens,PUB,leger}=X,L_=P.L,o3={},VC=()=>new T.MeshLambertMaterial({vertexColors:true}),Bas=o=>new T.MeshBasicMaterial({toneMapped:false,...o});
+ /* le jeu prévient le public : M.fete(durée) = tout le monde se lève et saute ; M.oooh() = un grand « oooh » */
+ {let tf=0,to=0,tp=null;FETE.value.set(0,0);M.fete=(d=3)=>{tf=Math.max(tf,d)};M.oooh=()=>{to=1.5;tf=0};M.anime.push(t=>{const dt=tp==null?0:Math.min(.05,Math.max(0,t-tp));tp=t;tf=Math.max(0,tf-dt);to=Math.max(0,to-dt);const F=FETE.value;F.x+=((tf>0?1:0)-F.x)*Math.min(1,dt*(tf>0?7:2.2));F.y+=((to>0?1:0)-F.y)*Math.min(1,dt*(to>0?10:3))})}
  const libre=s=>!sousT(s)&&!P.fourche(s)&&!(P.ponton(s)>0);
  /* commissaires de piste : en orange, sur un petit poste, ils agitent un drapeau */
  {const Lc=[],Lp=[];let j=0;for(let s=70;s<L_-40;s+=118+r()*50){if(!libre(s)||!libre(s+6))continue;const c=j++%2?-1:1;P.pos(s,c*(EB(s)+1.5),o3);const y=M.haut(o3.x,o3.z);Lp.push({x:o3.x,z:o3.z,y,a:o3.a+c*Math.PI/2});Lc.push({x:o3.x,z:o3.z,y:y+.34,a:o3.a+c*Math.PI/2-c*.5})}

@@ -2,8 +2,8 @@
    cadres(P, C) calcule la forme de chaque ravin ; batir(X) fabrique ce qu'on voit (X = les outils de decor.js). */
 import * as T from "../golf/three.min.js";
 import{fuse,mat,bruit,doux,tex,toile}from"../golf/monde.js?v=5";
-import{roche,rocher}from"./mondes.js?v=8";
-import{MARGE,ELAN}from"./piste.js?v=8";
+import{roche,rocher}from"./mondes.js?v=9";
+import{MARGE,ELAN}from"./piste.js?v=9";
 const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,lerp=(a,b,t)=>a+(b-a)*t,double=T.DoubleSide;
 const Lam=o=>new T.MeshLambertMaterial(o),Bas=o=>new T.MeshBasicMaterial({toneMapped:false,...o}),VC=o=>Lam({vertexColors:true,...o});
 const B=(x,y,z,a,b,c,col,rx=0,ry=0,rz=0)=>[new T.BoxGeometry(1,1,1),col,mat(x,y,z,a,b,c,rx,ry,rz)];
@@ -36,6 +36,9 @@ export function cadres(P,C){const hw=C.larg;return P.ravins.map((r,n)=>{
 
 /* texture d'eau qui coule : des traînées claires */
 const texEau=(r,blanc)=>tex(toile(256,256,(x,w,h)=>{x.fillStyle=blanc?"#0000":"#8fa6ad";x.clearRect(0,0,w,h);if(!blanc)x.fillRect(0,0,w,h);for(let i=0;i<(blanc?420:260);i++){const u=r()*w,v=r()*h,l=20+r()*(blanc?120:70),e=1+r()*(blanc?5:3);const g=x.createLinearGradient(0,v,0,v+l);g.addColorStop(0,"#fff0");g.addColorStop(.5,blanc?`rgba(255,255,255,${.25+r()*.6})`:`rgba(255,255,255,${.1+r()*.35})`);g.addColorStop(1,"#fff0");x.fillStyle=g;for(const dv of[0,-h])x.fillRect(u,v+dv,e,l)}}),true);
+/* une vraie chute : beaucoup de filets d'eau blancs, plus clairs vers le bas, et de larges nappes */
+const texChute=r=>tex(toile(256,512,(x,w,h)=>{x.clearRect(0,0,w,h);const f=(u,v,e,l,al)=>{const g=x.createLinearGradient(0,v,0,v+l);g.addColorStop(0,"#fff0");g.addColorStop(.72,`rgba(255,255,255,${al})`);g.addColorStop(1,"#fff0");x.fillStyle=g;for(const dv of[0,-h])for(const du of[0,-w])x.fillRect(u+du,v+dv,e,l)};
+ for(let i=0;i<46;i++)f(r()*w,r()*h,14+r()*34,200+r()*300,.1+r()*.16);for(let i=0;i<520;i++){const q=r();f(r()*w,r()*h,1+q*q*9,60+r()*300,.2+r()*.6)}}),true);
 const texBrume=()=>tex(toile(128,128,x=>{const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,"#ffffffcc");g.addColorStop(.4,"#ffffff66");g.addColorStop(1,"#fff0");x.fillStyle=g;x.fillRect(0,0,128,128)}));
 
 export function batir(X){const{M,P,C,th,r,add,RV,relief,teinte,mSol,bande,poser,debout,leger,O:O_}=X,hw=C.larg,o3={},q3={};
@@ -59,12 +62,34 @@ export function batir(X){const{M,P,C,th,r,add,RV,relief,teinte,mSol,bande,poser,
    Ds.forEach((d,j)=>{const c=sg*(l-d);let ym=0;for(let i=0;i<=nl;i++){const t=e.d+(i/nl-.5)*(d<0?6:11)*(1+.12*Math.sin(d*.7+i));const x=V.o.x+V.ux*t+V.vx*c,z=V.o.z+V.uz*t+V.vz*c;const hh=e=>relief(x+V.vx*sg*e,z+V.vz*sg*e)[1],h=Math.max((d<0?hh(0)+.15:Math.max(hh(-.5),hh(0),hh(.5))+(d<1?.15+d*.6:.75)),eau+.1);ym+=h/(nl+1);Po.push(x,h,z)}if(py!=null)v+=Math.hypot(py-ym,Ds[j]-Ds[j-1]);py=ym;for(let i=0;i<=nl;i++){U.push(i/nl,v/14);if(j<Ds.length-1&&i<nl){const k=j*(nl+1)+i;I.push(k,k+1,k+nl+1,k+1,k+nl+2,k+nl+1)}}});
    const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(Po,3));g.setAttribute("uv",new T.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();
    if(gel)add(new T.Mesh(g,new T.MeshStandardMaterial({color:"#cfeaf7",roughness:.18,metalness:.1,side:double,emissive:"#6fa8c8",emissiveIntensity:.25})));
-   else{const t=texEau(r,true);t.repeat.set(2,1);const m=Lam({color:"#eaf7ff",emissive:"#9fc4d6",emissiveIntensity:.55,map:t,alphaMap:null,transparent:true,side:double,depthWrite:false}),fd=Lam({color:"#8fcfe2",emissive:"#3f8fa8",emissiveIntensity:.45,transparent:true,opacity:.8,side:double,depthWrite:false});add(new T.Mesh(g,fd));const o=add(new T.Mesh(g,m));o.renderOrder=2;M.anime.push(tt=>{t.offset.y=(tt*.55)%1});
+   else{const t=texEau(r,true);t.repeat.set(2,1);const m=Lam({color:"#eaf7ff",emissive:"#9fc4d6",emissiveIntensity:.55,map:t,alphaMap:null,transparent:true,side:double,depthWrite:false}),fd=Lam({color:"#8fcfe2",emissive:"#3f8fa8",emissiveIntensity:.45,transparent:true,opacity:.8,side:double,depthWrite:false});add(new T.Mesh(g,fd));const o=add(new T.Mesh(g,m));o.renderOrder=2;M.anime.push(tt=>{t.offset.y=1-(tt*.55)%1});
     /* l'écume et la brume au pied de la chute */
     const tb=texBrume(),mb=Bas({map:tb,transparent:true,opacity:.55,depthWrite:false,color:"#f4fbff",side:double}),G_=new T.PlaneGeometry(1,1),L=[];V.pt(0,sg*(l-mur-2.5),q3);const bx=V.o.x+V.ux*e.d+V.vx*sg*(l-mur-2.5),bz=V.o.z+V.uz*e.d+V.vz*sg*(l-mur-2.5);
     const ec=add(new T.Mesh(G_,mb));ec.rotation.x=-Math.PI/2;ec.position.set(bx,eau+.15,bz);ec.scale.set(22,22,1);
     for(let i=0;i<5;i++){const b=add(new T.Mesh(G_,mb));b.position.set(bx+(r()-.5)*7,eau+2.5+i*1.6,bz+(r()-.5)*7);b.scale.setScalar(9+i*2.2);b.userData.p=r()*6;L.push(b)}
     M.anime.push((tt,cam)=>{for(const b of L){if(cam)b.quaternion.copy(cam.quaternion);const k=1+.12*Math.sin(tt*1.3+b.userData.p);b.scale.setScalar((b.userData.s||=b.scale.x)*k)}})}}
+  /* ---- la grande arche de roche au-dessus du saut : une cascade en tombe, les karts la traversent en plein vol ---- */
+  if(V.r.arche&&sautR){const T0=8,A=25,B=15,yb=yr+15,l=17.5,an=Math.atan2(V.ux,V.uz),cx=V.o.x+V.ux*T0,cz=V.o.z+V.uz*T0,mR=roche({...st.ro,k:st.ro.k*1.2});
+   /* l'arche : un demi-anneau de roche, plus épais près des piliers */
+   {const g=new T.TorusGeometry(1,.2,18,60,Math.PI),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),a=Math.atan2(y,x),e=(Math.hypot(x,y)-1)/.2,q=(.8+.5*bruit(a*2.1+V.n*9,z*3+1.7))*(1+.6*Math.abs(Math.cos(a))**3);p.setXYZ(i,Math.cos(a)*(A+e*4.3*q),Math.sin(a)*(B+e*4.3*q),z/.2*5.4*q)}g.computeVertexNormals();
+    const m=add(new T.Mesh(g,mR));m.position.set(cx,yb,cz);m.rotation.y=an;m.castShadow=m.receiveShadow=true}
+   /* ses deux piliers montent du fond du ravin */
+   poser(rocher(V.n*5+31,true),mR,[-1,1].map(c=>({x:cx+V.vx*c*A,z:cz+V.vz*c*A,a:c*1.3+V.n,R:9})),a=>{O_.position.set(a.x,fond-.5,a.z);O_.rotation.set(0,a.a,0);O_.scale.set(a.R,(yb+3-fond)/3,a.R)},1);
+   /* le rideau d'eau : il part de sous l'arche et tombe jusqu'à la rivière */
+   const nx=28,ny=22,y0=eau+.05,Po=[],U=[],I=[];for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){const x=(i/nx*2-1)*l,f=j/ny,y=lerp(yb+B*Math.sqrt(1-(x/A)**2),y0,f),t=T0+Math.sin(x*.42+f*5)*.3*f;Po.push(V.o.x+V.ux*t+V.vx*x,y,V.o.z+V.uz*t+V.vz*x);U.push(x/9,y/14);if(j<ny&&i<nx){const k=j*(nx+1)+i;I.push(k,k+1,k+nx+1,k+1,k+nx+2,k+nx+1)}}
+   const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(Po,3));g.setAttribute("uv",new T.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();
+   const t1=texChute(r),t2=texChute(r);t1.repeat.set(.62,1);t2.repeat.set(.37,.7);const voile=o=>Lam({color:"#eaf7ff",emissive:"#9fc4d6",emissiveIntensity:.55,transparent:true,side:double,depthWrite:false,...o});
+   add(new T.Mesh(g,Lam({color:"#b4e2ee",emissive:"#5aa5ba",emissiveIntensity:.5,transparent:true,opacity:.4,side:double,depthWrite:false})));for(const[t,op]of[[t1,1],[t2,.85]]){const o=add(new T.Mesh(g,voile({map:t,opacity:op})));o.renderOrder=2}
+   /* l'écume au pied du rideau, et un arc-en-ciel dans la brume */
+   const tb=texBrume(),mb=Bas({map:tb,transparent:true,opacity:.5,depthWrite:false,color:"#f4fbff",side:double}),G_=new T.PlaneGeometry(1,1),L=[];
+   const ec=add(new T.Mesh(G_,mb));ec.rotation.x=-Math.PI/2;ec.position.set(cx,eau+.18,cz);ec.scale.set(l*2.5,20,1);ec.rotation.z=-an;
+   for(let i=0;i<9;i++){const b=add(new T.Mesh(G_,mb)),x=(i/8*2-1)*l*.9;b.position.set(cx+V.vx*x+(r()-.5)*4,eau+2.5+r()*7,cz+V.vz*x+(r()-.5)*4);b.scale.setScalar(10+r()*8);b.userData.p=r()*6;L.push(b)}
+   for(let i=0;i<8;i++){const b=add(new T.Mesh(G_,mb)),x=(i/7*2-1)*l*.92;b.position.set(cx+V.vx*x,yb+B*Math.sqrt(1-(x/A)**2)-5.2+r(),cz+V.vz*x);b.scale.setScalar(6+r()*3);b.userData.p=r()*6;L.push(b)}
+   const ta=tex(toile(256,128,x=>{const c=["#ff3b30","#ff9500","#ffe14a","#4cd964","#3fa9ff","#6a5cff"];for(let i=0;i<6;i++){x.strokeStyle=c[i];x.lineWidth=5.4;x.beginPath();x.arc(128,128,121-i*5,Math.PI,0);x.stroke()}x.globalCompositeOperation="destination-in";const g=x.createLinearGradient(0,0,256,0);g.addColorStop(0,"#0000");g.addColorStop(.22,"#000");g.addColorStop(.78,"#000");g.addColorStop(1,"#0000");x.fillStyle=g;x.fillRect(0,0,256,128)}));
+   const arc=add(new T.Mesh(G_,Bas({map:ta,transparent:true,opacity:.34,depthWrite:false,side:double,blending:T.AdditiveBlending})));arc.position.set(cx-V.ux*15,eau+12,cz-V.uz*15);arc.rotation.y=an;arc.scale.set(60,30,1);arc.renderOrder=3;
+   M.anime.push((tt,cam)=>{t1.offset.y=(tt*.62)%1;t2.offset.y=(tt*.41)%1;for(const b of L){if(cam)b.quaternion.copy(cam.quaternion);b.scale.setScalar((b.userData.s||=b.scale.x)*(1+.12*Math.sin(tt*1.3+b.userData.p)))}});
+   /* pour le jeu : où est le rideau (éclaboussures quand un kart le traverse) */
+   M.rideau={x:cx,z:cz,ux:V.ux,uz:V.uz,l,T0,haut:yb+B}}
   /* ---- les culées en béton sous la route, de chaque côté du vide ---- */
   if(sautR){const Lb=[],be="#8c8f94",be2="#6f7378",w=2*(hw+MARGE)+1.6;for(const[s,sg]of[[V.r.s0,-1],[V.r.s1,1]]){P.pos(s+sg*2.4,0,o3);const m=mat(o3.x,o3.y,o3.z,1,1,1,0,o3.a,0),p=(L)=>L.forEach(q=>{q[2]=m.clone().multiply(q[2]);Lb.push(q)});
     p([B(0,-4.6,0,w,9,6.4,be),B(0,-9.6,-sg*1.2,w+1.2,1.4,8.4,be2),B(0,-.55,-sg*3.3,w,.5,.5,be2)]);for(const c of[-1,-.6,-.2,.2,.6,1])p([B(c*(w/2-.6),-5.2,-sg*3.3,1.1,9.6,.9,be2)])}

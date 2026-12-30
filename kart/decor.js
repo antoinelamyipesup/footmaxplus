@@ -1,10 +1,10 @@
 /* Foot Kart : construction d'un circuit en 3D (route, terrain, tribunes, mer, neige, arbres…). */
 import * as T from "../golf/three.min.js";
 import{fuse,mat,hasard,bruit,doux,TEMPS,ciel,monts,espece,plante,brins,imgFeuilles,imgSapin,tex,toile,geo}from"../golf/monde.js?v=5";
-import{decorer,roche,paroi,cielImage}from"./mondes.js?v=8";
-import{piste,MARGE,ELAN}from"./piste.js?v=8";
-import{cadres,batir}from"./ravins.js?v=8";
-import{creerPublic,vie,REGARD}from"./public.js?v=8";import{nature}from"./nature.js?v=8";import{REF,CIEL_GL}from"./karts.js?v=8";
+import{decorer,roche,paroi,cielImage}from"./mondes.js?v=9";
+import{piste,MARGE,ELAN}from"./piste.js?v=9";
+import{cadres,batir}from"./ravins.js?v=9";
+import{creerPublic,vie,REGARD}from"./public.js?v=9";import{nature}from"./nature.js?v=9";import{REF,CIEL_GL}from"./karts.js?v=9";import{arrivee}from"./arrivee.js?v=9";
 const TAU=Math.PI*2,clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,lerp=(a,b,t)=>a+(b-a)*t;
 const Lam=o=>new T.MeshLambertMaterial(o),VC=()=>Lam({vertexColors:true}),Bas=o=>new T.MeshBasicMaterial({toneMapped:false,...o});
 const S=(x,y,z,a,b,c,col,rx=0,ry=0,rz=0,n=10)=>[new T.SphereGeometry(1,n,Math.round(n*.7)),col,mat(x,y,z,a,b,c,rx,ry,rz)];
@@ -150,12 +150,6 @@ export function construireCircuit(ren,C,opt={}){
  /* pas de décor posé sur un tunnel */
  const sousT=s=>P.tunnels.some(u=>s>u.s0-4&&s<u.s1+4)||!!P.ravin(s,7);for(const v of RV){const q={};for(let c=-v.lg-8;c<=v.ld+8;c+=7){const w=v.larg(c)+7;for(let t=-w;t<=w;t+=7){v.pt(t,c,q);cache.push([q.x,q.z,6,6])}}}{const q={};for(const u of P.tunnels)for(let s=u.s0;s<=u.s1;s+=5){P.pos(s,P.voie(s,u.cote).c,q);cache.push([q.x,q.z,15,15])}}
 
- /* ---- le but géant du départ ---- */
- {const g=new T.Group(),w=hw+2.2,h=7.4;P.pos(1.5,0,o3);g.position.set(o3.x,o3.y,o3.z);g.rotation.y=o3.a;const bl="#ffffff",L=[Cy(-w,h/2,0,.22,.22,h,bl),Cy(w,h/2,0,.22,.22,h,bl),Cy(0,h,0,.22,.22,w*2+.4,bl,0,0,Math.PI/2)];
-  for(let i=0;i<=16;i++){const x=-w+i*w/8;L.push(Cy(x,h-1.1,1.3,.025,.025,3.4,"#dfe7ee",-.86,0,0,4))}for(let i=1;i<6;i++)L.push(Cy(0,h-i*.44,i*.52,.025,.025,w*2,"#dfe7ee",0,0,Math.PI/2,4));
-  const a=new T.Mesh(fuse(L),VC());a.castShadow=true;g.add(a);const t=tex(toile(1024,160,x=>{x.fillStyle="#0b6b3f";x.fillRect(0,0,1024,160);x.fillStyle="#ffd400";x.fillRect(0,0,1024,10);x.fillRect(0,150,1024,10);x.font=`800 128px ${POL}`;x.textAlign="center";x.textBaseline="middle";x.fillText("⚽ FOOT MAX + ⚽",512,86)}));
-  const b=new T.Mesh(new T.PlaneGeometry(13,2.03),Bas({map:t}));b.rotation.y=Math.PI;b.position.set(0,h-.95,-.3);g.add(b);const b2=b.clone();b2.rotation.y=0;b2.position.z=.3;g.add(b2);add(g)}
-
  /* ---- pour poser beaucoup d'objets pareils ---- */
  const O=new T.Object3D(),cc=new T.Color(),poser=(g,m,L,f,ombre,te)=>{if(!L.length)return null;const I=new T.InstancedMesh(g,m,L.length);L.forEach((a,i)=>{O.rotation.set(0,0,0);O.scale.setScalar(1);f(a,i);O.updateMatrix();I.setMatrixAt(i,O.matrix);if(te)I.setColorAt(i,cc.set(te(a,i)))});I.computeBoundingSphere();I.castShadow=!!ombre;return add(I)};
  const debout=a=>{O.position.set(a.x,a.y,a.z);O.rotation.set(0,a.a||0,0);O.scale.setScalar(a.s||1)};
@@ -194,6 +188,11 @@ export function construireCircuit(ren,C,opt={}){
  const rA=hasard(C.graine*31+7),foret=(esp,L,teintes,tx,pinS)=>{ombrer(L,5.5);const e=espece(esp,r),eF=leger?e:espece(esp,rA,3),eM=leger?e:espece(esp,rA,1.7),m=plante(Lam({map:tx,vertexColors:true,alphaTest:.42,side:double}),{fond:1,bal:"(.02+position.y*.009)"}),tC=a=>teintes[(a.q*97|0)%teintes.length],
    d1=bordD+11,d2=bordD+30,tp=leger?[]:L.filter(a=>a.d<d1),pres=leger?[]:L.filter(a=>a.d>=d1&&a.d<d2),loin=leger?L:L.filter(a=>a.d>=d2);
   poser(eF.t,VC(),tp,debout,1);poser(e.t,VC(),[...pres,...loin],debout,1);poser(eF.p,m,tp,debout,1,tC);poser(eM.p,m,pres,debout,1,tC);poser(e.l,m,loin,debout,0,tC);(M.arbres||(M.arbres=[])).push(...tp.map(a=>({...a,esp,cr:e.cr,cy:e.cy,t:tC(a)})))};
+
+ /* ---- l'arrivée dans un stade : la cage de but géante sur la ligne, une deuxième tribune en face de la première et quatre grands projecteurs ---- */
+ {const F={plage:[16.5,46,4,1.4],neige:[16.5,46,4,1.4],montagne:[19,46,4,1.6],canyon:[19,46,4,2.6]}[C.id],mats=[];
+  if(F){const[z,l,rg,y]=F;tribune(0,z,Math.PI,l,rg,y);cache.push([0,z+4,l/2+5,rg+4]);for(const a of[-1,1])for(const b of[-1,1]){mats.push([a*28,b*28]);cache.push([1.5+b*28,-a*28,2.5,2.5])}}
+  arrivee({M,P,C,add,ballon:opt.ballon,mats})}
 
  if(C.id=="stade"){
   cache.push([-20,58,58,44],[0,-26,66,16]);
