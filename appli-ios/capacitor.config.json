@@ -1,0 +1,15 @@
+{
+  "appId": "fr.footmaxplus.app",
+  "appName": "Foot Max +",
+  "webDir": "www",
+  "backgroundColor": "#0b6b3f",
+  "ios": {
+    "contentInset": "never",
+    "limitsNavigationsToAppBoundDomains": false
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#0b6b3f"
+    }
+  }
+}
