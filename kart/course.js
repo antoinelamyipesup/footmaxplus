@@ -1,5 +1,5 @@
 /* Foot Kart : les règles de la course (conduite, adversaires, bonus). Aucun dessin ici : on peut donc la tester sans écran. */
-import{piste,MARGE,ELAN}from"./piste.js?v=8";
+import{piste,MARGE,ELAN}from"./piste.js?v=9";
 const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,TAU=Math.PI*2,ang=a=>Math.atan2(Math.sin(a),Math.cos(a));
 /* ---- réglages ---- */
 export const VMAX=40,PES=30,TOURS=3,NB=8;
@@ -43,6 +43,11 @@ export function course(C,{niveau=1,joueur=0,rnd=Math.random,tours=TOURS}={}){
   else if(q=="gants")k.bouclier=DUREE.gants;else if(q=="or"){k.or=DUREE.or;k.lent=0}
   else{const L_=q=="jaune"?[devant(k)]:R.karts.filter(a=>a!=k&&a.prog>k.prog);for(const a of L_)if(a&&!a.fin){if(a.or>0||a.inv>0)continue;if(a.bouclier>0){a.bouclier=0;ev("pare",a,k);continue}a.lent=a.humain?DUREE.subi:DUREE[q];a.carton=q;ev("carton",a,k,q)}}}
  R.utiliser=utiliser;
+ /* qui serait touché si ce kart utilisait son bonus maintenant (le jeu montre un viseur au-dessus de ces karts : on comprend sans lire un mot) */
+ R.cibles=k=>{const q=k.objet;if(!q||k.tirage>0)return[];
+  if(q=="ballon"){const a=devant(k);if(a)return a.prog-k.prog<150?[a]:[];let b=null;for(const x of R.karts)if(x!=k&&!x.fin&&(!b||x.prog>b.prog))b=x;return b&&k.prog-b.prog<70?[b]:[]}
+  if(q=="trio")return R.karts.filter(a=>a!=k&&!a.fin).map(a=>({a,e:P.ecart(a.s,k.s)})).filter(x=>x.e>-70&&x.e<170).sort((x,y)=>(x.e<0)-(y.e<0)||Math.abs(x.e)-Math.abs(y.e)).slice(0,3).map(x=>x.a);
+  if(q=="jaune"){const a=devant(k);return a?[a]:[]}if(q=="rouge")return R.karts.filter(a=>a!=k&&!a.fin&&a.prog>k.prog);return[]};
 
  /* ---- le pilote automatique ---- */
  function pilote(k,dt){const c=k.cmd,v=k.v,la=7+v*.4,V=P.bords(k.s+la);let kk=0;for(let q=6;q<=30;q+=6)kk+=P.k[P.m(k.idx+q)]/5;

@@ -43,10 +43,10 @@ export const CIRCUITS=[
  cadeaux:[.09,.27,.45,.62,.82],pieces:[[.05,.5,6],[.2,-.4,6],[.36,.5,6],[.52,0,8],[.72,-.5,6],[.93,.4,8]],turbos:[[.07,0],[.17,-.3],[.3,.3],[.42,0],[.55,-.3],[.68,0],[.8,.3],[.94,0]],tremplins:[[.105,0,1],[.51,0],[.895,0,1]],mobiles:[[.4,.8],[.75,.9]],ia:1.01,
  theme:{soleil:[.3,.6,-.7],ciel:["lac",[.14,.245,-.95]],solC:"#fff0d4",solI:3.1,cielI:1.75,cielH:"#d5e9ff",cielB:"#86a35c",haut:"#2673d8",bas:"#c3e2f8",halo:"#fff3d2",nuage:"#ffffff",ombreN:"#a9bdd3",couv:.4,brume:"#c5dfee",brumeD:[240,1300],expo:1,mont:["#6f9ab0","#5b9068","#4a8543"],
   sol:["#6aa63c","#5a9635","#86b94a"],usee:"#8a7448",route:"#4c4f56",bord:["#d8281e","#ffffff"],panneau:["#ffffff","#c4201c"],tunnel:"beton",roche:"#9a9c9e"}},
-{id:"canyon",nom:"Le Canyon Rouge",ico:"🏜️",mot:"Un gouffre géant à sauter, une cascade et un pont en bois au-dessus de la rivière.",larg:8,graine:57,mob:"ballon",sol:"sable",
+{id:"canyon",nom:"Le Canyon Rouge",ico:"🏜️",mot:"Un saut géant à travers une cascade, et un pont en bois au-dessus de la rivière.",larg:8,graine:57,mob:"ballon",sol:"sable",
  pts:[[0,0,3],[75,0,3],[150,0,3],[214,2,3],[262,24,4],[284,68,6],[264,110,8],[218,138,10],[164,170,11],[110,202,11],[56,234,10],[10,264,9],[-42,284,8],[-94,274,7],[-124,234,6],[-128,176,5],[-128,118,4],[-134,66,3.4],[-120,22,3],[-80,0,3],[-40,0,3]],
  fourches:[{de:[238,126],a:[60,232],haut:[0,5]},{de:[-125,226],a:[-131,84],haut:[4,0]}],tunnels:[{de:[190,155],a:[116,199],cote:-1}],
- ravins:[{de:[88,0],a:[152,0],prof:34,lon:[230,105],fond:"eau"},{type:"pont",pont:"bois",de:.537,a:.59,prof:25,lon:[80,80],fond:"eau"}],
+ ravins:[{de:[88,0],a:[152,0],prof:34,lon:[230,105],fond:"eau",arche:1},{type:"pont",pont:"bois",de:.537,a:.59,prof:25,lon:[80,80],fond:"eau"}],
  cadeaux:[.13,.29,.44,.61,.88],pieces:[[.079,0,15],[.16,-.4,8],[.32,.7,6],[.41,-.7,6],[.55,0,8],[.7,.7,6],[.93,0,6]],turbos:[[.045,-.5],[.045,.5],[.15,.3],[.35,-.75],[.38,.75],[.5,0],[.68,-.75],[.72,.75],[.94,-.3]],tremplins:[[.955,0,1]],mobiles:[[.63,.9],[.87,.8]],ia:1.02,
  theme:{soleil:[.45,.55,-.7],ciel:["canyon",[.4,.3,-.86]],solC:"#ffe2b8",solI:3.3,cielI:1.6,cielH:"#cfe0f8",cielB:"#c07a4c",haut:"#2267c4",bas:"#cfe0ee",halo:"#fff0d0",nuage:"#ffffff",ombreN:"#c0a090",couv:.3,brume:"#e3c3a4",brumeD:[180,1300],expo:1,mont:["#c08060","#b07050","#d09a70"],
   sol:["#cf8a55","#bd7443","#dca26c"],usee:"#a8683c",route:"#5d5752",bord:["#d8281e","#ffffff"],panneau:["#7a2a14","#ffe0a0"],tunnel:"roche",roche:"#a8552e"}}];
