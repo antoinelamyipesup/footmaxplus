@@ -103,5 +103,5 @@ export function joueur(me_){
   /* la frappe du pied droit */
   const q=Math.min(1,(k-.62)/.38),arm=Math.min(1,q/.45),fr=q<.45?0:Math.min(1,(q-.45)/.55),e=fr*fr*(3-2*fr),fin=k>1?Math.min(1,(k-1)/.9):0,f=1-fin;
   tor.rotation.set((.2-e*.12)*f,(.35*arm-.75*e)*f,-.1*f);hip.rotation.y=(.25*arm-.5*e)*f;hip.position.y=.92-.028*f;jd[0].rotation.set((.95*arm-2.15*e)*f,0,.12*f);jd[1].rotation.x=(1.35*arm*(1-e)+.08)*f;jg[0].rotation.x=(-.25+.3*e)*f;jg[1].rotation.x=.28*f;bg[0].rotation.set((-.5-.4*e)*f,0,(-1.15)*f-.12);bd[0].rotation.set((.5-.2*e)*f,0,.8*f+.12);bg[1].rotation.x=bd[1].rotation.x=-.45*f-.1;tete.rotation.x=(.35-.3*e)*f-.08*fin};
- g.userData.os={hip,tor,tete,bras,jam};/* les articulations, pour les jeux qui font leurs propres gestes (duel/) */
+ g.userData.os={hip,tor,tete,bras,jam};/* les articulations, pour les jeux qui font leurs propres gestes (duel/, tennis/) */
  g.userData.pose(-1,0);return g}

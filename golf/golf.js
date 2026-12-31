@@ -3,7 +3,7 @@ import * as T from "./three.min.js";
 import{PARCOURS}from"./trous.js?v=2";
 import{construire,doux}from"./monde.js?v=5";
 import{peupler,ballon}from"./betes.js?v=3";
-import{joueur}from"./joueur.js?v=1";
+import{joueur}from"./joueur.js?v=3";
 import{finition}from"./post.js?v=2";
 import{musique}from"./musique.js?v=3";
 export{PARCOURS};

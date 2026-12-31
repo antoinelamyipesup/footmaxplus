@@ -3,7 +3,7 @@
 import * as T from "../golf/three.min.js";
 import{TEMPS}from"../golf/monde.js?v=5";
 import{ballon}from"../golf/betes.js?v=3";
-import{joueur}from"../golf/joueur.js?v=2";
+import{joueur}from"../golf/joueur.js?v=3";
 import{finition}from"../golf/post.js?v=2";
 import{FETE,REGARD}from"../kart/public.js?v=9";
 import{stade,ciel}from"./stade.js?v=1";
