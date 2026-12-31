@@ -233,6 +233,8 @@ button.bdg{font:inherit;color:inherit;cursor:pointer;width:100%;transition:trans
 .jgg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}@media(min-width:700px){.jgg{grid-template-columns:repeat(4,1fr)}}
 .jgt{display:flex;flex-direction:row;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;text-decoration:none;color:inherit;min-height:60px;align-items:center;justify-content:flex-start;text-align:left;transition:transform .12s}.jgt:active{transform:scale(.97)}.jgt span{font-size:28px;line-height:1.1;flex:none}.jgt b{font-size:18px;line-height:1.15}.jgt small{color:var(--soft);font-size:13px;line-height:1.25}
 #jgch.jgbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.jgback{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700;text-decoration:none;color:inherit}.jgbar>b{font-size:20px}.jgback{font-size:17px}
+.hsec{margin-top:14px}.hsec .jpromo{margin-top:0}.hmore{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font-weight:700;font-size:17px;color:inherit}
+.pld>summary{font-weight:800;font-size:20px;cursor:pointer;min-height:32px;list-style-position:outside;margin-left:18px}.pld[open]>summary{margin-bottom:10px}
 .xvm{margin-top:10px}.xvm summary{list-style:none;cursor:pointer;display:block;text-align:center;font-weight:700;padding:11px 12px;border-radius:12px;background:#0b6b3f;color:#fff}.xvm summary::-webkit-details-marker{display:none}.xvm[open] summary{opacity:.75}.xvh{margin:18px 0 0;font-size:20px;border-left:4px solid var(--acc);padding-left:8px}.yt{margin-top:10px}.yt b{display:block;font-size:18px;margin-bottom:6px}.ytf{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}.ytf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.ytp{display:block;width:100%;border:0;padding:0;cursor:pointer}.ytp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ytplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:#d02818;color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px #0007}.yt small{display:block;color:var(--soft);margin-top:6px}.vid small{color:#bbb}
 .more{background:var(--pitch2);border-radius:16px;padding:20px;margin-top:28px}
 .more h3{font-size:26px;margin-bottom:6px}
@@ -499,12 +501,12 @@ header .wrap{min-height:52px;gap:8px}header .brand{font-size:24px}header .blogo{
 <div id="v-boutique">
  <section class="wrap" id="favbox"></section>
  <section class="wrap" id="mdj"></section>
- <div class="wrap"><a class="jpromo cdfpromo" href="#cdf"><span>🏆</span><span><b>Coupe de France : le tableau</b><small>Les 16es de finale, les exploits des petits clubs et ton pronostic jusqu'à la finale</small></span><span>›</span></a></div>
  <section class="wrap" id="fdm" hidden></section>
+ <section class="wrap hsec"><h3 class="jgh">🎮 À jouer</h3><div class="jgg"><a class="jgt" href="#jeux/kart"><span>🏎️</span><b>Foot Kart</b></a><a class="jgt" href="#jeux/golf"><span>⛳</span><b>Foot golf</b></a><a class="jgt" href="#jeux/tab"><span>🥅</span><b>Tirs au but</b></a><a class="jgt" href="#jeux/mys"><span>🕵️</span><b>Joueur mystère</b></a></div><a class="hmore" href="#jeux">Tous les jeux ›</a></section>
+ <section class="wrap hsec"><h3 class="jgh">🏆 Compétitions</h3><a class="jpromo cdfpromo" href="#cdf"><span>🏆</span><span><b>Coupe de France : le tableau</b><small>Les 16es de finale, les exploits des petits clubs et ton pronostic jusqu'à la finale</small></span><span>›</span></a><a class="hmore" href="#classements">Tous les classements ›</a></section>
  <section class="wrap" id="jds"></section>
- <section class="wrap" id="savais"></section>
- <div class="wrap"><a class="jpromo" href="#jeux/mys"><span>🕵️</span><span><b>Le joueur mystère du jour</b><small>Un joueur de Ligue 1 à deviner avec 6 indices, et un nouveau chaque jour</small></span><span>›</span></a></div>
  <section class="wrap" id="une"></section>
+ <section class="wrap" id="savais"></section>
  <div id="shopz" hidden>
  <div class="hero"><div class="wrap">
   <div>
@@ -545,10 +547,10 @@ header .wrap{min-height:52px;gap:8px}header .brand{font-size:24px}header .blogo{
    <button type="button" class="prw" data-pl="lang" style="display:none"><span>🌍</span><b>Langue</b><small id="plLang"></small></button>
    <a class="prw" href="#jeux/bad"><span>🏅</span><b>Mes badges</b><small>›</small></a>
   </div>
-  <div id="fmvid"><div class="cocab"><h3>🎬 La vidéo officielle Foot Max +</h3><video class="fmv" src="video/foot-max-video.mp4?v=7" poster="video/affiche.jpg?v=6" controls playsinline preload="none"></video></div></div>
+  <div id="fmvid"><details class="cocab pld"><summary>🎬 La vidéo officielle Foot Max +</summary><video class="fmv" src="video/foot-max-video.mp4?v=7" poster="video/affiche.jpg?v=6" controls playsinline preload="none"></video></details></div>
   <div id="coca"><div class="cocab"><h3>🥤 Payez-moi un coca</h3><p>Foot Max + a été créée par un jeune fan de foot et de Gims de 9 ans, qui a tout fait lui-même. J'espère que vous aimez l'appli ! Si elle vous plaît, vous pouvez offrir un coca pour soutenir son créateur.</p><button class="cocabtn" type="button">Payez-moi un coca 🥤</button><small>Le paiement se fait sur PayPal, sur le compte d'un parent. C'est un don libre et facultatif : l'appli reste gratuite.</small></div></div>
   <div><div class="shbox"><b>📤 Fais découvrir Foot Max + à tes potes</b><button class="shbtn" type="button">Partager l'appli</button><small class="shmsg" hidden></small></div></div>
-  <div class="cocab"><h3>📲 Mettre l'appli sur ton écran d'accueil</h3><p>Dans Safari, touche le bouton <b>Partager</b> ⬆️ en bas, puis <b>« Sur l'écran d'accueil »</b>. Foot Max + s'ouvre alors comme une vraie appli.</p></div>
+  <details class="cocab pld"><summary>📲 Mettre l'appli sur ton écran d'accueil</summary><p>Dans Safari, touche le bouton <b>Partager</b> ⬆️ en bas, puis <b>« Sur l'écran d'accueil »</b>. Foot Max + s'ouvre alors comme une vraie appli.</p></details>
  </section>
 </div>
 <div id="v-premium" hidden>
@@ -1376,9 +1378,10 @@ function shareXI(){const c=xiCanvas();c.toBlob(async b=>{if(!b)return;const f=ne
  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Ma compo de rêve Foot Max +"});return}}catch(e){if(e.name=="AbortError")return}
  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=f.name;document.body.appendChild(a);a.click();a.remove()},"image/png")}
 let jg="";
-const JGM=[["⚽ Jouer",[["carte","🃏","Cartes Max","Collectionne les joueurs et bats les 18 clubs"],["tab","🥅","Tirs au but","Tire, puis plonge avec ton gardien"],["jong","🤹","Jongles","Garde le ballon en l'air"],["moto","🏍️","Moto","Tape le ballon en roue arrière"],["golf","⛳","Foot golf","Mets le ballon dans le trou"],["kart","🏎️","Foot Kart","Fais la course contre 7 animaux"],["car","🚀","Carrière","Deviens une star, jusqu'au Ballon d'or"]]],
- ["🧠 Quiz et défis",[["quiz","🧠","Quiz foot","10 questions pour tester tes connaissances"],["flag","🚩","Drapeaux","Reconnais les pays"],["mys","🕵️","Joueur mystère","Un joueur à deviner chaque jour"],["duel","⚔️","Duel de stats","Qui a les meilleurs chiffres ?"],["pro","🔮","Devine les scores","Trouve les scores des prochains matchs"]]],
- ["⭐ Mon coin",[["xi","⭐","Compo de rêve","Compose ton équipe idéale"],["vote","🗳️","Votes","Donne ton avis"],["leg","🏆","Légendes","Les plus grands joueurs"],["bad","🏅","Badges","Tes récompenses"]]]];
+const JGM=[["🎮 Jeux d'action",[["kart","🏎️","Foot Kart","Fais la course contre 7 animaux"],["golf","⛳","Foot golf","Mets le ballon dans le trou"],["moto","🏍️","Moto","Tape le ballon en roue arrière"],["jong","🤹","Jongles","Garde le ballon en l'air"]]],
+ ["⚽ Jeux de foot",[["tab","🥅","Tirs au but","Tire, puis plonge avec ton gardien"],["carte","🃏","Cartes Max","Collectionne les joueurs et bats les 18 clubs"],["car","🚀","Carrière","Deviens une star, jusqu'au Ballon d'or"],["xi","⭐","Compo de rêve","Compose ton équipe idéale"]]],
+ ["🧠 Quiz et devinettes",[["quiz","🧠","Quiz foot","10 questions pour tester tes connaissances"],["flag","🚩","Drapeaux","Reconnais les pays"],["mys","🕵️","Joueur mystère","Un joueur à deviner chaque jour"],["duel","⚔️","Duel de stats","Qui a les meilleurs chiffres ?"],["pro","🔮","Devine les scores","Trouve les scores des prochains matchs"],["vote","🗳️","Votes","Donne ton avis"]]],
+ ["⭐ Mon coin",[["leg","🏆","Légendes","Les plus grands joueurs"],["bad","🏅","Badges","Tes récompenses"]]]];
 function renderJeux(){/* Tirs au but = un mode de Cartes Max, avec son propre bouton ; l'ancien mini-jeu Penalty est retiré */
  if(jg=="tab"||jg=="pen"){jg="carte";cMode="tab"}const jgOn=jg=="carte"&&typeof cMode!="undefined"&&cMode=="tab"?"tab":jg;
  /* Menu des jeux : tous les jeux visibles d'un coup, rangés par famille ; dans un jeu, un bouton « Tous les jeux » */
@@ -2760,7 +2763,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 </script>
 <script>
 /* Mise à jour automatique (appli sur l'écran d'accueil) */
-var APPV="2026-12-30.3";
+var APPV="2026-12-31.1";
 /* les boutons ronds (thème, son) se poussent quand on fait défiler, puis reviennent */
 (()=>{let t=0,y=scrollY;addEventListener("scroll",()=>{if(Math.abs(scrollY-y)<8)return;y=scrollY;document.body.classList.add("fabh");clearTimeout(t);t=setTimeout(()=>document.body.classList.remove("fabh"),800)},{passive:true})})();
 (function(){let busy=false,last=0;async function chk(){const now=Date.now();if(busy||now-last<30000||!/^https?:/.test(location.protocol))return;busy=true;last=now;
