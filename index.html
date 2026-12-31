@@ -704,7 +704,7 @@ header .wrap{min-height:52px;gap:8px}header .brand{font-size:24px}header .blogo{
 
 <div id="v-jeux" hidden>
  <div class="pband"><div class="wrap"><h2>Jeux 🎮</h2><p>Choisis ton jeu !</p></div></div>
- <section class="wrap"><div id="jgch" style="margin-bottom:14px"></div><div id="jcarte" hidden></div><div id="jpro" hidden></div><div id="jmys" hidden></div><div id="jbad" hidden></div><div id="jflag" hidden></div><div id="jcar" hidden></div><div id="jduel" hidden></div><div id="jjong" hidden></div><div id="jten" hidden></div><div id="jmoto" hidden></div><div id="jgolf" hidden></div><div id="jkart" hidden></div><div id="jquiz"></div><div id="jxi" hidden></div><div id="vote" hidden></div><div id="jleg" hidden><h3 class="sec">Les légendes</h3><div id="legs"></div><div id="bleus"></div></div></section>
+ <section class="wrap"><div id="jgch" style="margin-bottom:14px"></div><div id="jcarte" hidden></div><div id="jpro" hidden></div><div id="jmys" hidden></div><div id="jbad" hidden></div><div id="jflag" hidden></div><div id="jcar" hidden></div><div id="jduel" hidden></div><div id="jjong" hidden></div><div id="jten" hidden></div><div id="jmoto" hidden></div><div id="jgolf" hidden></div><div id="jkart" hidden></div><div id="jgard" hidden></div><div id="jquiz"></div><div id="jxi" hidden></div><div id="vote" hidden></div><div id="jleg" hidden><h3 class="sec">Les légendes</h3><div id="legs"></div><div id="bleus"></div></div></section>
 </div>
 
 <div id="v-equipes" hidden>
@@ -1378,7 +1378,7 @@ function shareXI(){const c=xiCanvas();c.toBlob(async b=>{if(!b)return;const f=ne
  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Ma compo de rêve Foot Max +"});return}}catch(e){if(e.name=="AbortError")return}
  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=f.name;document.body.appendChild(a);a.click();a.remove()},"image/png")}
 let jg="";
-const JGM=[["🎮 Jeux d'action",[["kart","🏎️","Foot Kart","Fais la course contre 7 animaux"],["golf","⛳","Foot golf","Mets le ballon dans le trou"],["ten","🎾","Tennis foot","Du tennis avec ton pied ou ta tête"],["moto","🏍️","Moto","Tape le ballon en roue arrière"],["jong","🤹","Jongles","Garde le ballon en l'air"]]],
+const JGM=[["🎮 Jeux d'action",[["kart","🏎️","Foot Kart","Fais la course contre 7 animaux"],["golf","⛳","Foot golf","Mets le ballon dans le trou"],["gard","🧤","Duel au gardien","Fais rire ou danser le gardien, puis marque"],["ten","🎾","Tennis foot","Du tennis avec ton pied ou ta tête"],["moto","🏍️","Moto","Tape le ballon en roue arrière"],["jong","🤹","Jongles","Garde le ballon en l'air"]]],
  ["⚽ Jeux de foot",[["tab","🥅","Tirs au but","Tire, puis plonge avec ton gardien"],["carte","🃏","Cartes Max","Collectionne les joueurs et bats les 18 clubs"],["car","🚀","Carrière","Deviens une star, jusqu'au Ballon d'or"],["xi","⭐","Compo de rêve","Compose ton équipe idéale"]]],
  ["🧠 Quiz et devinettes",[["quiz","🧠","Quiz foot","10 questions pour tester tes connaissances"],["flag","🚩","Drapeaux","Reconnais les pays"],["mys","🕵️","Joueur mystère","Un joueur à deviner chaque jour"],["duel","⚔️","Duel de stats","Qui a les meilleurs chiffres ?"],["pro","🔮","Devine les scores","Trouve les scores des prochains matchs"],["vote","🗳️","Votes","Donne ton avis"]]],
  ["⭐ Mon coin",[["leg","🏆","Légendes","Les plus grands joueurs"],["bad","🏅","Badges","Tes récompenses"]]]];
@@ -1388,7 +1388,7 @@ function renderJeux(){/* Tirs au but = un mode de Cartes Max, avec son propre bo
  {const w=$("#jgch"),all=JGM.flatMap(g=>g[1]),cur=all.find(x=>x[0]==jgOn);if(jg&&!cur){jg="";}
   if(!jg){w.className="jgmenu";w.innerHTML=JGM.map(([t,L])=>`<h3 class="jgh">${t}</h3><div class="jgg">${L.map(([k,e,n,d])=>`<a class="jgt" href="#jeux/${k}"><span>${e}</span><b>${n}</b></a>`).join("")}</div>`).join("")}
   else{w.className="jgbar";w.innerHTML=`<a class="jgback" href="#jeux">‹ Tous les jeux</a><b>${cur[1]} ${cur[2]}</b>`}}
- $("#jcarte").hidden=jg!="carte";$("#jquiz").hidden=jg!="quiz";$("#jxi").hidden=jg!="xi";$("#vote").hidden=jg!="vote";$("#jleg").hidden=jg!="leg";["pro","mys","bad","flag","car","duel","jong","moto","golf","kart","ten"].forEach(k=>$("#j"+k).hidden=jg!=k);if(!jg)return;if(jg=="jong")return renderJong();if(jg=="moto")return renderMoto();if(jg=="golf")return renderGolf();if(jg=="kart")return renderKart();if(jg=="ten")return renderTen();if(jg=="flag")return renderFlag();if(jg=="car")return renderCar();if(jg=="duel")return renderDuel();if(jg=="pro")return renderPro();if(jg=="mys")return renderMys();if(jg=="bad")return renderBadges();if(jg=="carte")renderCartes();else if(jg=="quiz")renderQuiz();else if(jg=="xi")renderXI();else if(jg=="vote")renderVote();else{renderLeg();$("#bleus").innerHTML=bleusHTML()}}
+ $("#jcarte").hidden=jg!="carte";$("#jquiz").hidden=jg!="quiz";$("#jxi").hidden=jg!="xi";$("#vote").hidden=jg!="vote";$("#jleg").hidden=jg!="leg";["pro","mys","bad","flag","car","duel","jong","moto","golf","kart","ten","gard"].forEach(k=>$("#j"+k).hidden=jg!=k);if(!jg)return;if(jg=="jong")return renderJong();if(jg=="moto")return renderMoto();if(jg=="golf")return renderGolf();if(jg=="kart")return renderKart();if(jg=="ten")return renderTen();if(jg=="gard")return renderGard();if(jg=="flag")return renderFlag();if(jg=="car")return renderCar();if(jg=="duel")return renderDuel();if(jg=="pro")return renderPro();if(jg=="mys")return renderMys();if(jg=="bad")return renderBadges();if(jg=="carte")renderCartes();else if(jg=="quiz")renderQuiz();else if(jg=="xi")renderXI();else if(jg=="vote")renderVote();else{renderLeg();$("#bleus").innerHTML=bleusHTML()}}
 $("#jgch").addEventListener("click",e=>{const b=e.target.closest("[data-jg]");if(b){jg=b.dataset.jg;if(jg=="carte"&&cMode=="tab")cMode="champ";renderJeux()}});
 
 /* ---- Comparateur de joueurs ---- */
@@ -2599,7 +2599,7 @@ function renderMoto(){const el=$("#jmoto");if(!$("#mcv")){el.innerHTML=`<div cla
    Sauvegarde fmgolf : r = record par parcours (score par rapport au par), n = parcours finis, bi = trous sous le par, t1 = trous en un, vu = parties lancées, v2 = parties depuis le tir au doigt, mu = musique, lent = 2 si décor allégé. */
 let gJeu=null,gLoad=false;const gSv=()=>LSJ("fmgolf",{}),gPar=n=>n==0?"Par":n>0?"+"+n:"−"+-n,GNM=[["lac","🦆","Le Lac des Canards"],["foret","🍁","La Forêt d'Automne"],["cote","🌅","La Côte au Soleil couchant"]];
 async function gGo(){if(gLoad||gJeu)return;gLoad=true;const b=$("#ggGo");if(b){b.disabled=true;b.textContent="Chargement…"}
- try{const m=await import("./golf/golf.js?v=4");if(jg!="golf"||$("#v-jeux").hidden)return;const v=gSv(),f=CLUBS.find(c=>c[0]==FAV),sh=f&&/^#[0-9a-f]{6}$/i.test(f[2])?f[2]:"#ffd400",li=jLum(sh)>.6,[co,ch]=JHR[jMe.h]||JHR[0];
+ try{const m=await import("./golf/golf.js?v=5");if(jg!="golf"||$("#v-jeux").hidden)return;const v=gSv(),f=CLUBS.find(c=>c[0]==FAV),sh=f&&/^#[0-9a-f]{6}$/i.test(f[2])?f[2]:"#ffd400",li=jLum(sh)>.6,[co,ch]=JHR[jMe.h]||JHR[0];
   gJeu=m.ouvrir({son:jSon,surSon:x=>{jSon=x;LS.set("fmjson",x?"1":"0")},vu:v.v2||0,musique:v.mu!==0,surMusique(x){const q=gSv();q.mu=x?1:0;LSS("fmgolf",q)},leger:v.lent==2,lent(){const q=gSv();q.lent=2;LSS("fmgolf",q)},records:v.r||{},joueur:{peau:JSK[jMe.sk]||JSK[1],coupe:co,cheveux:ch,num:jMe.n,maillot:sh,encre:li?"#111":"#fff",short:li?"#14234b":"#ffffff"},
    trou({coups,par,ab}){const q=gSv();if(!ab&&coups<par)q.bi=(q.bi||0)+1;if(!ab&&coups==1)q.t1=(q.t1||0)+1;LSS("fmgolf",q);badgeCheck()},
    fin({id,score,liste,pars}){const q=gSv();q.r=q.r||{};const old=q.r[id],record=old==null||score<old;if(record)q.r[id]=score;q.n=(q.n||0)+1;LSS("fmgolf",q);v.r=Object.assign(v.r||{},q.r);
@@ -2632,13 +2632,28 @@ function renderKart(){const r=kSv().r||{},L=KNM.filter(g=>r[g[0]]);$("#jkart").i
    Sauvegarde fmtennis : r = victoires par adversaire, n = matchs finis, w = victoires, ret = retournés réussis, vu et lb = frappes et lobs déjà vus (pour les conseils du début), so et mu = sons et musique (0 = coupés), lent = 2 si décor allégé. */
 let tJeu=null,tLoad=false;const tSv=()=>LSJ("fmtennis",{}),tMaj=f=>{const q=tSv();f(q);LSS("fmtennis",q);return q},TNM=[["tom","🌱","Tom"],["nina","🌅","Nina"],["viktor","🌆","Viktor"]];
 async function tGo(){if(tLoad||tJeu)return;tLoad=true;const b=$("#tnGo");if(b){b.disabled=true;b.textContent="Chargement…"}
- try{const m=await import("./tennis/tennis.js?v=1");if(jg!="ten"||$("#v-jeux").hidden)return;const v=tSv(),f=CLUBS.find(c=>c[0]==FAV),sh=f&&/^#[0-9a-f]{6}$/i.test(f[2])?f[2]:"#ffd400",li=jLum(sh)>.6,[co,ch]=JHR[jMe.h]||JHR[0],rec=v.r||{};
+ try{const m=await import("./tennis/tennis.js?v=2");if(jg!="ten"||$("#v-jeux").hidden)return;const v=tSv(),f=CLUBS.find(c=>c[0]==FAV),sh=f&&/^#[0-9a-f]{6}$/i.test(f[2])?f[2]:"#ffd400",li=jLum(sh)>.6,[co,ch]=JHR[jMe.h]||JHR[0],rec=v.r||{};
   tJeu=m.ouvrir({son:v.so!==0,surSon:x=>tMaj(q=>q.so=x?1:0),musique:v.mu!==0,surMusique:x=>tMaj(q=>q.mu=x?1:0),vu:v.vu||0,lobs:v.lb||0,frappeVue:n=>tMaj(q=>q.vu=n),lobVu:n=>tMaj(q=>{q.lb=n;q.ret=(q.ret||0)+1}),leger:v.lent==2,lent:()=>tMaj(q=>q.lent=2),records:rec,joueur:{peau:JSK[jMe.sk]||JSK[1],coupe:co,cheveux:ch,num:jMe.n,maillot:sh,encre:li?"#111":"#fff",short:li?"#14234b":"#ffffff"},
    fin({id,n,gagne,parfaits,retournes}){if(gagne)rec[id]=(rec[id]||0)+1;tMaj(q=>{q.r=rec;q.n=(q.n||0)+1;if(gagne)q.w=(q.w||0)+1});badgeCheck();return{html:kGain((gagne?[20,30,45][n]:8)+Math.min(15,parfaits)+retournes*2,gagne?[1,1,2][n]:0)}},
    ferme(){tJeu=null;badgeCheck();if(jg=="ten")renderTen()}})}
  catch(e){const n=$("#tnEr");if(n)n.textContent="Le jeu n'a pas pu se charger. Vérifie ta connexion et réessaie."}finally{tLoad=false;if(b){b.disabled=false;b.textContent="Jouer"}}}
 addEventListener("hashchange",()=>{if(tJeu)tJeu.finir()});
 function renderTen(){const r=tSv().r||{},L=TNM.filter(g=>r[g[0]]);$("#jten").innerHTML=`<div class="jgb" style="background:#fff"><img src="tennis/affiche.jpg" width="880" height="620" alt="Un joueur fait un retourné sur un court de tennis" style="display:block;width:100%;height:auto"><div class="jgc" style="max-width:none;box-shadow:none;animation:none;border-radius:0"><b class="jgtt">🎾 Tennis foot</b><p>Du tennis sans raquette : frappe avec ton pied ou ta tête, choisis ton effet, et réponds aux lobs avec un retourné !</p>${L.length?`<p>${L.map(g=>`${g[1]} Victoires contre ${g[2]} : <b>${r[g[0]]}</b>`).join("<br>")}</p>`:""}<p id="tnEr" role="status"></p><div class="cbtns"><button class="cta" id="tnGo" type="button">Jouer</button></div></div></div>`;$("#tnGo").onclick=tGo}
+
+/* ---------- 🧤 Duel au gardien ---------- */
+/* Le jeu en 3D est rangé dans le dossier duel/ (gestes.js = règles et réglages, corps.js = poses, objets.js = accessoires, stade.js = décor, duel.js = jeu). Il n'est chargé que quand on appuie sur Jouer.
+   Sauvegarde fmgard : r = record de buts, n = parties finies, b = buts en tout, g = nombre de buts par geste, so = sons (0 = coupés), lent = 1 si décor allégé. */
+let dJeu=null,dLoad=false;const dSv=()=>LSJ("fmgard",{}),dMaj=f=>{const q=dSv();f(q);LSS("fmgard",q);return q},dTous=L=>{const g=dSv().g||{};return L.every(k=>g[k])};
+async function dGo(){if(dLoad||dJeu)return;dLoad=true;const b=$("#ddGo");if(b){b.disabled=true;b.textContent="Chargement…"}
+ try{const m=await import("./duel/duel.js?v=1");if(jg!="gard"||$("#v-jeux").hidden)return;const v=dSv(),f=CLUBS.find(c=>c[0]==FAV),sh=f&&/^#[0-9a-f]{6}$/i.test(f[2])?f[2]:"#ffd400",li=jLum(sh)>.6,[co,ch]=JHR[jMe.h]||JHR[0];
+  dJeu=m.ouvrir({son:v.so!==0,surSon:x=>dMaj(q=>q.so=x?1:0),vu:v.n||0,record:v.r||0,leger:v.lent==1,lent:()=>dMaj(q=>q.lent=1),joueur:{peau:JSK[jMe.sk]||JSK[1],coupe:co,cheveux:ch,num:jMe.n,maillot:sh,encre:li?"#111":"#fff",short:li?"#14234b":"#ffffff"},
+   but({g}){dMaj(q=>{q.g=q.g||{};q.g[g]=(q.g[g]||0)+1;q.b=(q.b||0)+1})},
+   fin({score}){const old=dSv().r||0;dMaj(q=>{q.r=Math.max(old,score);q.n=(q.n||0)+1});const pc=score*3,pk=score>=20?2:score>=8?1:0;if(CG&&score){cFix();CG.pc+=pc;for(let i=0;i<pk;i++)CG.pk.push("cla");cSave()}badgeCheck();
+    return{record:old>0&&score>old,html:CG?(score?`Tu gagnes <b>+${pc} 🪙</b>${pk?` et <b>+${pk} Pochette${pk>1?"s":""} classique${pk>1?"s":""}</b>`:""} pour Cartes Max.`:""):"Commence Cartes Max pour gagner des pièces et des pochettes ici."}},
+   ferme(){dJeu=null;if(jg=="gard")renderGard()}})}
+ catch(e){const n=$("#ddEr");if(n)n.textContent="Le jeu n'a pas pu se charger. Vérifie ta connexion et réessaie."}finally{dLoad=false;if(b){b.disabled=false;b.textContent="Jouer"}}}
+addEventListener("hashchange",()=>{if(dJeu)dJeu.finir()});
+function renderGard(){const r=dSv().r;$("#jgard").innerHTML=`<div class="jgb" style="background:#fff"><img src="duel/affiche.jpg" width="880" height="620" alt="Un ballon passe en arc-en-ciel au-dessus du gardien" style="display:block;width:100%;height:auto"><div class="jgc" style="max-width:none;box-shadow:none;animation:none;border-radius:0"><b class="jgtt">🧤 Duel au gardien</b><p>Seul face au gardien ! Fais-lui un truc drôle, ou fais-le danser : arc-en-ciel, sombrero, virgule, petit pont ou frappe.</p>${r?`<p>Ton record : <b>${r} but${r>1?"s":""}</b></p>`:""}<p id="ddEr" role="status"></p><div class="cbtns"><button class="cta" id="ddGo" type="button">Jouer</button></div></div></div>`;$("#ddGo").onclick=dGo}
 
 /* ---------- 🏅 Badges ---------- */
 const BADGES=[
@@ -2668,6 +2683,9 @@ const BADGES=[
  ["🏎️","Pilote de kart","Finir une course de Foot Kart",()=>(LSJ("fmkart",{}).n||0)>=1],
  ["🏁","Drapeau à damier","Gagner une course de Foot Kart",()=>(LSJ("fmkart",{}).w||0)>=1],
  ["🏆","Roi de la Coupe Max","Gagner la Coupe Max de Foot Kart",()=>(LSJ("fmkart",{}).cp||0)>=1],
+ ["🧤","Cauchemar des gardiens","Marquer 10 buts dans une partie de Duel au gardien",()=>(dSv().r||0)>=10],
+ ["🕺","Roi du dribble","Marquer avec les 5 gestes de Duel au gardien",()=>dTous(["arc","som","vir","pont","tir"])],
+ ["🤡","Grand farceur","Marquer avec les 5 trucs drôles de Duel au gardien",()=>dTous(["ban","cha","ovni","dis","dod"])],
  ["🎾","Tennisman du pied","Gagner un match de tennis foot",()=>(LSJ("fmtennis",{}).w||0)>=1],
  ["🚲","Roi du retourné","Faire 10 retournés au tennis foot",()=>(LSJ("fmtennis",{}).ret||0)>=10],
  ["👑","Champion des courts","Battre Viktor au tennis foot",()=>((LSJ("fmtennis",{}).r||{}).viktor||0)>=1],

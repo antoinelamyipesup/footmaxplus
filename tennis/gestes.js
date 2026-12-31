@@ -1,6 +1,6 @@
 /* Tennis foot : les gestes des joueurs (attendre, courir, frapper du pied, de la tête, faire un retourné, fêter).
    Chaque pose est une liste d'angles ; le corps glisse d'une pose à l'autre pour que rien ne saute. */
-import{joueur}from"../golf/joueur.js?v=2";
+import{joueur}from"../golf/joueur.js?v=3";
 const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,lerp=(a,b,t)=>a+(b-a)*t,doux=t=>{t=clamp(t);return t*t*(3-2*t)};
 export function acteur(opts,s){
  const g=joueur(opts),{hip,tor,tete,bras,jam}=g.userData.os,N=[hip,tor,tete,...bras.flatMap(m=>[m[0],m[1]]),...jam.flatMap(m=>[m[0],m[1]])];

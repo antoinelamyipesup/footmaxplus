@@ -6,7 +6,7 @@ import{finition}from"../golf/post.js?v=2";
 import{musique}from"../golf/musique.js?v=3";
 import{partie,EFFETS,L,W,RB,nomPts}from"./regles.js?v=1";
 import{construireCourt,imageCiel,COURTS}from"./court.js?v=1";
-import{acteur}from"./gestes.js?v=1";
+import{acteur}from"./gestes.js?v=2";
 const TAU=Math.PI*2,clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,lerp=(a,b,t)=>a+(b-a)*t;
 export const MATCHS=[
  {id:"tom",nom:"Tom",ico:"🌱",sol:"gazon",lieu:"Le Court en Herbe",niv:"Facile",air:"lac",tenue:{maillot:"#d9252d",short:"#ffffff",encre:"#fff",cheveux:"#c98a3a",coupe:"court",peau:"#f3cfae",num:7}},
