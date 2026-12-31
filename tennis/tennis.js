@@ -4,8 +4,8 @@ import * as T from "../golf/three.min.js";
 import{ballon}from"../golf/betes.js?v=3";
 import{finition}from"../golf/post.js?v=2";
 import{musique}from"../golf/musique.js?v=3";
-import{partie,EFFETS,L,W,RB,nomPts}from"./regles.js?v=1";
-import{construireCourt,imageCiel,COURTS}from"./court.js?v=1";
+import{partie,EFFETS,L,W,RB,nomPts}from"./regles.js?v=3";
+import{construireCourt,imageCiel,COURTS}from"./court.js?v=3";
 import{acteur}from"./gestes.js?v=2";
 const TAU=Math.PI*2,clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,lerp=(a,b,t)=>a+(b-a)*t;
 export const MATCHS=[
@@ -32,7 +32,7 @@ const CSS=`.tf{position:fixed;inset:0;z-index:50;background:#0b2a1c;color:#fff;f
 .tf .cta2{width:100%;min-height:58px;border-radius:18px;background:#ffd400;color:#12301f;font:800 25px/1 ${POL};margin-top:10px}.tf .sec2{width:100%;min-height:50px;border-radius:16px;background:#06291bcc;font-weight:700;margin-top:9px}
 .tf .bil{width:100%;border-collapse:collapse;background:#fffffff2;color:#12301f;border-radius:16px;overflow:hidden}.tf .bil td{padding:10px 14px;border-bottom:1px solid #12301f22}.tf .bil td+td{text-align:right;font:800 22px/1 ${POL}}.tf .bil tr:last-child td{border:0}
 .tf .voile{position:absolute;z-index:3;inset:0;background:#07301f;display:flex;align-items:center;justify-content:center;font:800 26px ${POL};transition:opacity .4s;pointer-events:none;opacity:0}.tf .voile.on{opacity:1}
-@media (max-height:560px){.tf .ecr{padding-top:12px}.tf .eff{grid-template-columns:repeat(6,1fr);max-width:760px}.tf .eff button{min-height:48px;font-size:18px;gap:4px}.tf .eff svg{width:32px}.tf .note{bottom:76px}.tf .aide{top:12px}.tf .msg{font-size:46px;top:34%}}`;
+@media (max-height:560px){.tf .ecr{padding-top:12px}.tf .eff{grid-template-columns:repeat(6,1fr);max-width:760px}.tf .eff button{min-height:48px;font-size:18px;gap:4px}.tf .eff svg{width:32px}.tf .note{bottom:76px}.tf .aide{top:12px;left:auto;right:68px;transform:none;max-width:calc(100% - 330px)}.tf .msg{font-size:46px;top:34%}}`;
 
 /* ---------- sons, tous fabriqués ici (rien de grave) ---------- */
 function audio(on){let c=null,m=null,buf=null,mus=null;const A={on,mu:true,
@@ -53,7 +53,7 @@ export function ouvrir(o={}){
  <div class="bas off"><div class="eff" role="group" aria-label="Choix de l'effet">${Object.keys(EFFETS).map(k=>`<button type="button" data-ef="${k}" aria-pressed="${k=="droit"}">${icone(k)}${EFFETS[k].n}</button>`).join("")}</div></div><div class="ecr" hidden></div><div class="voile on">🎾 Le court arrive…</div>`;document.body.append(el);
  const $=s=>el.querySelector(s),vue=$(".vue"),bas=$(".bas"),ecr=$(".ecr"),sco=$(".sco"),msg=$(".msg"),note=$(".note"),aide=$(".aide"),voile=$(".voile"),quoi=$(".quoi"),bMus=$(".mus"),ov=document.documentElement.style.overflow;document.documentElement.style.overflow="hidden";
  const son=audio(o.son!==false);son.mu=o.musique!==false;const calme=matchMedia("(prefers-reduced-motion:reduce)").matches;
- const J={n:0,e:"menu",tv:0,tps:1,ef:"droit",vis:{x:0,z:-5.6},vu:o.vu||0,lobs:o.lobs||0,q:[2,1.6,1.25,1],qi:0,leger:!!o.leger,rec:0};let ren,post=null,M=null,R=null,P=[],bal=null,vC=new T.Vector3(),vL=new T.Vector3(),raz=true;
+ const J={n:0,e:"menu",tv:0,tps:1,ef:"droit",vis:{x:0,z:-5.6},dep:o.dep||0,vu:o.vu||0,lobs:o.lobs||0,q:[2,1.6,1.25,1],qi:0,leger:!!o.leger,rec:0};let ren,post=null,M=null,R=null,P=[],bal=null,vC=new T.Vector3(),vL=new T.Vector3(),raz=true;
  const finir=()=>{if(J.mort)return;J.mort=true;cancelAnimationFrame(J.raf);removeEventListener("resize",taille);removeEventListener("keydown",touche);document.removeEventListener("visibilitychange",vis);clearTimeout(J.tm);clearTimeout(J.tn);if(M)M.jeter();if(ren){if(post)post.jeter();ren.dispose();ren.forceContextLoss()}son.fin();el.remove();st.remove();document.documentElement.style.overflow=ov;o.ferme&&o.ferme()};
  try{ren=new T.WebGLRenderer({canvas:vue,antialias:true,powerPreference:"high-performance"})}catch(e){voile.textContent="Ton téléphone n'arrive pas à afficher la 3D.";voile.style.pointerEvents="auto";voile.onclick=finir;return{finir}}
  ren.toneMapping=T.NeutralToneMapping;ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFShadowMap;if(!J.leger)post=finition(ren,"#ffe2a8");
@@ -67,7 +67,7 @@ export function ouvrir(o={}){
  function reglerMus(){son.mu=!son.mu;if(son.mu&&J.e!="menu")son.musique(MATCHS[J.n].air);else if(!son.mu)son.muette();noteMus();o.surMusique&&o.surMusique(son.mu)}
 
  /* ---------- la scène ---------- */
- let cercle,cible,chemin,chute,part,ombre;
+ let dest,cercle,cible,chemin,chute,part,ombre;
  const plat=(g,c,op=.95,dt=false)=>new T.Mesh(g,new T.MeshBasicMaterial({color:c,transparent:true,opacity:op,depthTest:dt,depthWrite:false,fog:false,toneMapped:false,side:T.DoubleSide}));
  function monter(n){const m=MATCHS[n];if(M)M.jeter();J.n=n;M=construireCourt(ren,m.sol,{leger:J.leger,img:J.img});ren.toneMappingExposure=COURTS[m.sol].expo;if(post)post.teinte(COURTS[m.sol].halo);const sc=M.scene;
   P=[acteur(o.joueur||{},1),acteur(m.tenue,-1)];P.forEach(p=>sc.add(p.g));bal=ballon();bal.scale.setScalar(RB);sc.add(bal);
@@ -75,6 +75,7 @@ export function ouvrir(o={}){
   cercle=plat(new T.RingGeometry(.9,1,48),"#ffd400");cercle.renderOrder=8;cercle.visible=false;sc.add(cercle);
   cible=new T.Group();cible.add(plat(new T.RingGeometry(.44,.56,40).rotateX(-Math.PI/2),"#ffd400"),plat(new T.CircleGeometry(.12,20).rotateX(-Math.PI/2),"#ffd400"));cible.children.forEach(c=>c.renderOrder=6);cible.visible=false;sc.add(cible);
   chute=plat(new T.RingGeometry(.34,.46,36).rotateX(-Math.PI/2),"#ffffff",.8,true);chute.position.y=.02;chute.visible=false;chute.renderOrder=3;sc.add(chute);
+  dest=plat(new T.RingGeometry(.2,.3,30).rotateX(-Math.PI/2),"#6fd0ff",.95,true);dest.visible=false;dest.renderOrder=4;sc.add(dest);
   chemin=new T.InstancedMesh(new T.SphereGeometry(1,8,6),new T.MeshBasicMaterial({color:"#ffffff",transparent:true,opacity:.85,depthWrite:false,fog:false,toneMapped:false}),24);chemin.frustumCulled=false;chemin.count=0;chemin.renderOrder=5;sc.add(chemin);
   ombre=plat(new T.CircleGeometry(.17,20).rotateX(-Math.PI/2),"#000000",.4,true);ombre.position.y=.012;ombre.renderOrder=2;sc.add(ombre);
   const N=300,g=new T.BufferGeometry();g.setAttribute("position",new T.BufferAttribute(new Float32Array(N*3).fill(-99),3));g.setAttribute("color",new T.BufferAttribute(new Float32Array(N*3),3));part=new T.Points(g,new T.PointsMaterial({size:.12,vertexColors:true}));part.frustumCulled=false;part.userData={v:Array.from({length:N},()=>[0,0,0,0,0]),i:0};sc.add(part);raz=true}
@@ -87,7 +88,7 @@ export function ouvrir(o={}){
   if(n=="frappe"){if(R.A[d.i].g)R.A[d.i].g.y=b.y;if(demo)return;son.frappe(d.k,d.q);if(d.i==0){if(d.serv){aider("");o.servi=1}else{
      J.vu++;if(d.k=="retourne"){J.lobs++;o.lobVu&&o.lobVu(J.lobs)}else if(J.vu==3||J.vu==1)o.frappeVue&&o.frappeVue(J.vu);aider("");
      const nom=d.k=="retourne"?"RETOURNÉ":d.k=="tete"?"TÊTE":"PIED";if(d.q>.8){son.parfait();noter(d.k=="retourne"?"RETOURNÉ PARFAIT !":nom+" PARFAIT"+(d.k=="tete"?"E !":" !"),"#ffd400",d.k=="retourne"?1300:850);eclat(b.x,b.y,b.z,d.k=="retourne"?70:34,["#ffd400","#ffffff"],3.4,6,.6)}
-     else if(d.quand=="tot")noter("Trop tôt !","#ffb08a");else if(d.quand=="tard")noter("Un peu tard !","#ffb08a");else noter(d.k=="retourne"?"RETOURNÉ !":"Bien !");if(d.k=="retourne"){M.fete(.7);son.applaudir(.5)}}}
+     else if(d.quand=="tot")noter("Trop tôt !","#ffb08a");else if(d.quand=="tard")noter("Un peu tard !","#ffb08a");else noter(d.k=="retourne"?"RETOURNÉ !":"Bien !");if(d.k=="retourne"){M.fete(1);son.applaudir(.8);eclat(b.x,b.y,b.z,60,["#ff5a1f","#ffb01f","#fff0a0"],4,3,.8)}}}
    else if(d.k=="retourne"){noter("Retourné de "+m.nom+" !","#ffd0c2",1000)}}
   else if(n=="lob"){if(!demo)dire("LOB !","",700)}
   else if(n=="rebond"){if(!demo&&d.v>1)son.rebond(d.v);if(d.reb==1&&d.v>2)eclat(b.x,.05,b.z,9,POUSSE[m.sol],1.5,9,.35)}
@@ -96,7 +97,7 @@ export function ouvrir(o={}){
   else if(n=="point"){if(demo)return;const moi=d.i==0,mot=d.mot=="filet"?"Filet !":d.mot=="dehors"?"Dehors !":moi?"Gagné !":"Raté !";score();
    let s=d.jeu?`Jeu pour ${moi?"toi":m.nom} !`:moi?"Point pour toi":`Point pour ${m.nom}`;if(!d.jeu&&R.pts[0]==3&&R.pts[1]==3)s="40 à 40 : point décisif !";dire(moi&&d.echange>7?"QUEL POINT !":mot,s,1700);J.gagnePt=d.i;
    if(moi){son.applaudir(d.echange>5?1:.7);son.joie(d.jeu?4:2);M.fete(d.jeu?1:.75)}else{son.oh();M.oooh(.7);son.applaudir(.35)}}
-  else if(n=="service"){J.gagnePt=null;if(demo)return;score();if(d.i==0){J.vis={x:0,z:-5.6};aider(!o.servi||R.jeux[0]+R.jeux[1]==0&&R.pts[0]+R.pts[1]==0?"À toi de servir ! Glisse ton doigt pour viser, puis lâche.":"")}else aider("");const bp=[0,1].find(i=>R.jeux[i]==R.but-1&&R.pts[i]==3);if(bp!=null&&!(R.pts[0]==3&&R.pts[1]==3))dire("BALLE DE MATCH",bp==0?"pour toi !":"pour "+m.nom,1200)}
+  else if(n=="service"){J.gagnePt=null;if(demo)return;score();if(d.i==0){J.vis={x:0,z:-5.6};aider(!o.servi||R.jeux[0]+R.jeux[1]==0&&R.pts[0]+R.pts[1]==0?"À toi de servir ! Touche le côté d'en face, là où tu veux envoyer le ballon.":"")}else aider("");const bp=[0,1].find(i=>R.jeux[i]==R.but-1&&R.pts[i]==3);if(bp!=null&&!(R.pts[0]==3&&R.pts[1]==3))dire("BALLE DE MATCH",bp==0?"pour toi !":"pour "+m.nom,1200)}
   else if(n=="fin"){if(demo)return;J.e="fini";J.fin=2.6;bas.classList.add("off");aider("");if(d.i==0){J.fete=1;son.joie(5);son.applaudir(1);dire("VICTOIRE !","",2300)}else dire("Match perdu","",2000)}}
  function score(){const m=MATCHS[J.n],[a,b]=R.pts;sco.firstElementChild.innerHTML=[["Toi",0,a],[m.nom,1,b]].map(([n,i,p])=>`<tr><td><i>${R.sert==i?"⚽":""}</i> ${n}</td><td>${R.jeux[i]}</td><td>${nomPts(p)}</td></tr>`).join("")}
 
@@ -104,10 +105,10 @@ export function ouvrir(o={}){
  function fondu(f,k){voile.classList.add("on");J.gele=true;const at=k?imageCiel(k):Promise.resolve(J.img);setTimeout(async()=>{J.img=await Promise.race([at,new Promise(ok=>setTimeout(()=>ok(null),7000))]);if(J.mort)return;f();ren.compile(M.scene,cam);J.gele=false;J.der=0;requestAnimationFrame(()=>voile.classList.remove("on"))},420)}
  function nouvelle(demo){R=partie({niveau:demo?1:J.n,sol:MATCHS[J.n].sol,ev:(n,d)=>{if(R||n!="service")evt(n,d)}});J.bot=null;J.fete=0;J.gagnePt=null;J.tps=1}
  function menu(){J.e="menu";J.pau=false;nouvelle(true);bMus.hidden=sco.hidden=true;bas.classList.add("off");aider("");msg.classList.remove("on");ecr.hidden=false;const S=o.records||{};
-  ecr.innerHTML=`<div class="pan"><h2>🎾 Tennis foot</h2><p>Du tennis sans raquette : tu frappes avec ton pied ou ta tête ! Choisis ton adversaire, le premier à 2 jeux gagne.</p>${MATCHS.map((p,i)=>`<button class="par" type="button" data-p="${i}"><span>${p.ico}</span><span><b>${p.nom}</b><small>${p.lieu}</small></span><i>${S[p.id]?"🏆 ":""}${p.niv}</i></button>`).join("")}</div>`}
+  ecr.innerHTML=`<div class="pan"><h2>🎾 Tennis foot</h2><p>Du tennis sans raquette : touche ton côté pour courir, et le côté d'en face pour tirer. Choisis ton adversaire, le premier à 2 jeux gagne.</p>${MATCHS.map((p,i)=>`<button class="par" type="button" data-p="${i}"><span>${p.ico}</span><span><b>${p.nom}</b><small>${p.lieu}</small></span><i>${S[p.id]?"🏆 ":""}${p.niv}</i></button>`).join("")}</div>`}
  function lancer(n){J.n=n;son.pret();fondu(()=>{ecr.hidden=true;monter(n);J.e="jeu";J.pau=false;J.t0=J.tv;nouvelle(false);bMus.hidden=sco.hidden=false;bas.classList.remove("off");score();evt("service",{i:0});dire(MATCHS[n].lieu,"Toi contre "+MATCHS[n].nom,1900);son.musique(MATCHS[n].air);o.parti&&o.parti()},MATCHS[n].sol)}
  function resultat(){const w=R.fin==0,m=MATCHS[J.n],r=o.fin?o.fin({id:m.id,n:J.n,gagne:w,jeux:R.jeux.slice(),parfaits:R.parfaits,retournes:R.retournes,long:R.long}):{};J.e="bilan";sco.hidden=true;ecr.hidden=false;
-  ecr.innerHTML=`<div class="pan"><h2>${w?"🏆 Tu as battu "+m.nom+" !":m.nom+" a gagné"}</h2><p>${w?J.n<2?"Bravo ! Essaie maintenant contre "+MATCHS[J.n+1].nom+".":"Tu es le champion du tennis foot !":"Regarde bien le cercle : lâche quand il touche le ballon."}</p><table class="bil"><tr><td>Score</td><td>${R.jeux[0]} à ${R.jeux[1]}</td></tr><tr><td>Frappes parfaites</td><td>${R.parfaits}</td></tr><tr><td>Retournés</td><td>${R.retournes}</td></tr><tr><td>Plus long échange</td><td>${R.long} frappes</td></tr></table>${r&&r.html?`<p style="margin-top:12px">${r.html}</p>`:""}${w&&J.n<2?`<button class="cta2" type="button" data-p="${J.n+1}">Jouer contre ${MATCHS[J.n+1].nom}</button><button class="sec2" type="button" data-p="${J.n}">Rejouer</button>`:`<button class="cta2" type="button" data-p="${J.n}">Rejouer</button>`}<button class="sec2" type="button" data-a="menu">Choisir un autre adversaire</button><button class="sec2" type="button" data-a="quitter">Retour à l'appli</button></div>`;ecr.scrollTop=0}
+  ecr.innerHTML=`<div class="pan"><h2>${w?"🏆 Tu as battu "+m.nom+" !":m.nom+" a gagné"}</h2><p>${w?J.n<2?"Bravo ! Essaie maintenant contre "+MATCHS[J.n+1].nom+".":"Tu es le champion du tennis foot !":"Cours jusqu'au rond, puis tire quand le cercle touche le ballon."}</p><table class="bil"><tr><td>Score</td><td>${R.jeux[0]} à ${R.jeux[1]}</td></tr><tr><td>Frappes parfaites</td><td>${R.parfaits}</td></tr><tr><td>Retournés</td><td>${R.retournes}</td></tr><tr><td>Plus long échange</td><td>${R.long} frappes</td></tr></table>${r&&r.html?`<p style="margin-top:12px">${r.html}</p>`:""}${w&&J.n<2?`<button class="cta2" type="button" data-p="${J.n+1}">Jouer contre ${MATCHS[J.n+1].nom}</button><button class="sec2" type="button" data-p="${J.n}">Rejouer</button>`:`<button class="cta2" type="button" data-p="${J.n}">Rejouer</button>`}<button class="sec2" type="button" data-a="menu">Choisir un autre adversaire</button><button class="sec2" type="button" data-a="quitter">Retour à l'appli</button></div>`;ecr.scrollTop=0}
  function pause(){if(J.e=="menu"||J.e=="bilan")return finir();if(J.e=="fini")return;if(J.pau){J.pau=false;J.der=0;son.baisse(false);ecr.hidden=true;return}J.pau=true;lever(true);son.baisse(true);ecr.hidden=false;ecr.innerHTML=`<div class="pan"><h2>Pause</h2><button class="cta2" type="button" data-a="pause">Continuer</button><button class="sec2" type="button" data-a="son">${son.on?"🔊 Sons activés":"🔇 Sons coupés"}</button><button class="sec2" type="button" data-a="menu">Changer d'adversaire</button><button class="sec2" type="button" data-a="quitter">Quitter le jeu</button><p style="font-size:14px;margin:12px 0 0;opacity:.8">Musique jouée avec les instruments de tonejs-instruments (CC BY 3.0).</p></div>`}
 
  /* ---------- la caméra : derrière toi, assez haut pour voir tout le court ---------- */
@@ -118,7 +119,8 @@ export function ouvrir(o={}){
   else{const mz=Math.max(me.z,L-1.2),haut=Math.max(0,b.y-2.6),recul=po?7.4:6.6;aC.set(me.x*(po?.86:.72),(po?5.0:4.1)+haut*.16,mz+recul);aL.set(me.x*(po?.62:.45)+b.x*.1,(po?.35:.75)+haut*.42,(po?-1.6:-1.2)+(mz-L-.5)*.95);
    if(J.zoom>0){aC.set(me.x+(po?2.7:2.6),1.7,me.z+(po?4.4:3.6));aL.set(me.x+.1,po?1.35:1.6,me.z-(po?.35:.9));k=7}
    if(J.tv-J.t0<1.7&&!calme){const f=clamp((J.tv-J.t0)/1.7);aC.lerp(v3.set(7,8,4),(1-f)**2)}}
-  if(raz){vC.copy(aC);vL.copy(aL);raz=false}else{const m=1-Math.exp(-dt*k);vC.lerp(aC,m);vL.lerp(aL,m*1.05)}cam.position.copy(vC);cam.lookAt(vL);if(Math.abs(cam.fov-fov)>.01){cam.fov=fov;cam.updateProjectionMatrix()}cam.updateMatrixWorld()}
+  if(raz){vC.copy(aC);vL.copy(aL);raz=false}else{const m=1-Math.exp(-dt*k);vC.lerp(aC,m);vL.lerp(aL,m*1.05)}/* on remonte l'image pour bien voir (et toucher) l'arrière de ton camp au-dessus des boutons */
+  {const w=el.clientWidth,h=el.clientHeight;cam.setViewOffset(w,h,0,h*(J.e=="jeu"?po?.115:.085:0),w,h)}cam.position.copy(vC);cam.lookAt(vL);if(Math.abs(cam.fov-fov)>.01){cam.fov=fov;cam.updateProjectionMatrix()}cam.updateMatrixWorld()}
 
  /* pendant le menu, les deux joueurs jouent tout seuls */
  function robot(){if(R.e=="fini")return nouvelle(true);if(R.e=="service"&&R.sert==0&&!R.A[0].g&&R.t>R.pause)R.frapper({x:Math.random()*4-2,z:-5.5},"droit");if(R.e=="jeu"&&R.b.par==1&&R.plan&&R.plan!=J.bot&&!R.arme){const p=R.plan,x=p.R||(p.H&&p.tb%1<.5?p.H:p.F);if(x&&R.t>x.t-(p.R?.17:.11)){J.bot=p;R.frapper({x:Math.random()*5-2.5,z:-4.5-Math.random()*2.5},Object.keys(EFFETS)[Math.random()*6|0])}}}
@@ -127,7 +129,7 @@ export function ouvrir(o={}){
  let bx=0,by=1,bz=0;
  function avance(dt){J.tv+=dt;const b=R.b,me=R.A[0],pl=R.plan,vient=R.e=="jeu"&&b.par==1&&pl&&pl.bon;
   /* le bon moment à venir : tête d'abord si le ballon rebondit haut, sinon pied ; retourné sur un lob */
-  let but=null,quel="";if(vient&&!R.arme){if(pl.R){but=pl.R;quel="retourne"}else if(pl.H&&R.t<pl.H.t+.06){but=pl.H;quel="tete"}else if(pl.F&&R.t<pl.F.t+.12){but=pl.F;quel="pied"}}
+  const oc=vient?R.occasion():null,but=oc&&R.t<oc.t+.12?oc:null,quel=but?but.k:"";
   /* ralenti : pendant ton retourné, et pour apprendre les premières fois */
   let tps=1;J.zoom=0;if(J.e=="jeu"&&me.g&&me.g.k=="retourne"&&!calme){const u=R.t-me.g.t;if(u>-.2&&u<.16)tps=.34;if(u>-.2&&u<.42)J.zoom=1}else if(J.e=="jeu"&&but&&but.t-R.t<.75&&(quel=="retourne"?J.lobs<2:J.vu<3))tps=.55;
   J.tps+=(tps-J.tps)*(1-Math.exp(-dt*(tps<J.tps?22:9)));const dj=dt*J.tps;if(J.e=="menu")robot();R.vise=J.doigt?J.vis:false;R.viseEf=J.ef;const n=Math.max(1,Math.ceil(dj*120));for(let i=0;i<n;i++)R.pas(dj/n);
@@ -141,11 +143,14 @@ export function ouvrir(o={}){
   const re=but?but.t-(quel=="retourne"?.16:.1)-R.t:9,CO={tete:"#ffd400",pied:"#5dff9b",retourne:"#ff8a3c"};cercle.visible=cl&&!!but&&re<.85&&re>-.2;if(cercle.visible){const s=RB*1.35+1.15*Math.max(0,re/.85);cercle.position.copy(bal.position);cercle.quaternion.copy(cam.quaternion);cercle.scale.setScalar(s);cercle.material.color.set(Math.abs(re)<.075?"#ffffff":CO[quel]);cercle.material.opacity=clamp((.85-re)*5)}
   quoi.hidden=!cercle.visible;if(!quoi.hidden){quoi.textContent=quel=="retourne"?"RETOURNÉ":quel=="tete"?"TÊTE":"PIED";quoi.style.color=CO[quel];v3.copy(bal.position).project(cam);const w=el.clientWidth;quoi.style.transform=`translate(${clamp((v3.x*.5+.5)*w,70,w-70)}px,${Math.max(100,(-v3.y*.5+.5)*el.clientHeight-46)}px) translate(-50%,-100%)`}
   /* où le ballon va tomber chez toi */
-  chute.visible=!!(cl&&vient&&R.t<pl.tb);if(chute.visible){chute.position.x=pl.x;chute.position.z=pl.z;chute.material.color.set(pl.R?"#ff8a3c":"#ffffff");chute.scale.setScalar(1+.12*Math.sin(J.tv*9))}
+  const la=vient&&!R.arme?pl.R||(but&&!but.volee?but:pl.H&&R.t<pl.H.t?pl.H:pl.F):null;chute.visible=!!(cl&&la);if(chute.visible){chute.position.x=la.x;chute.position.z=la.z+(pl.R?0:la===pl.F||quel=="pied"?.8:.25);const pres=Math.hypot(chute.position.x-me.x,chute.position.z-me.z)<1.3;chute.material.color.set(pres?"#5dff9b":pl.R?"#ff8a3c":"#ffffff");chute.scale.setScalar((pres?1.25:1.7)+.14*Math.sin(J.tv*9))}
+  dest.visible=!!(cl&&R.va&&Math.hypot(R.va.x-me.x,R.va.z-me.z)>.35);if(dest.visible){dest.position.set(R.va.x,.025,R.va.z);dest.scale.setScalar(1+.9*Math.max(0,.25-(J.tv-J.va))*4)}
+  /* un retourné réussi met le feu au ballon */
+  if(b.super&&b.reb<2&&b.main<0&&R.t-b.t0<1.6)eclat(b.x,b.y,b.z,Math.max(2,Math.round(dj*260)),["#ff5a1f","#ffb01f","#fff0a0"],.7,-.6,.35)
   /* ta visée, avec la courbe que fera le ballon */
-  const sert=R.e=="service"&&b.main==0&&!me.g,vise=!!(cl&&(J.doigt||J.clav)&&(sert||vient&&!R.arme));cible.visible=vise;chemin.count=0;if(vise){cible.position.set(J.vis.x,.03,J.vis.z);const p=sert?{x:me.x,y:.82,z:me.z-.8}:but||pl.F||pl.R;if(p){const L_=R.chemin(p,J.vis,sert&&J.ef=="lob"?"droit":J.ef),m=new T.Matrix4();L_.forEach((q,i)=>{const s=.035+.0042*v3.set(...q).distanceTo(cam.position);chemin.setMatrixAt(i,m.makeScale(s,s,s).setPosition(...q))});chemin.count=L_.length-1;chemin.instanceMatrix.needsUpdate=true}}
+  const sert=R.e=="service"&&b.main==0&&!me.g,vise=!!(cl&&(J.doigt||J.clav)&&(sert||vient&&!R.arme));cible.visible=vise;chemin.count=0;if(vise){cible.position.set(J.vis.x,.03,J.vis.z);const p=sert?{x:me.x,y:.82,z:me.z-.8}:but||pl.R||pl.H||pl.F;if(p){const L_=R.chemin(p,J.vis,sert&&J.ef=="lob"?"droit":J.ef),m=new T.Matrix4();L_.forEach((q,i)=>{const s=.035+.0042*v3.set(...q).distanceTo(cam.position);chemin.setMatrixAt(i,m.makeScale(s,s,s).setPosition(...q))});chemin.count=L_.length-1;chemin.instanceMatrix.needsUpdate=true}}
   /* les conseils des premières parties */
-  if(cl&&vient&&!R.arme){if(quel=="retourne"&&J.lobs<2)aider("C'est un lob ! Lâche quand le cercle touche le ballon pour faire un retourné.");else if(quel!="retourne"&&J.vu<3)aider(J.vu==0?"Pose ton doigt pour viser. Lâche quand le cercle touche le ballon !":J.vu==1?"Jaune : ta tête. Vert : ton pied. C'est toi qui choisis !":"Essaie un effet avec les boutons du bas.")}
+  if(cl&&vient&&!R.arme){if(pl.R&&J.lobs<2)aider("C'est un lob ! Cours sous le ballon, puis touche le côté d'en face pour faire un retourné.");else if(!pl.R&&(J.dep<3||J.vu<3))aider(J.dep<3&&!(but&&but.t-R.t<.6&&but.d!=null)&&Math.hypot(chute.position.x-me.x,chute.position.z-me.z)>1.3?"Touche ton côté du court pour courir jusqu'au rond.":"Quand le cercle touche le ballon, touche le côté d'en face, là où tu veux tirer !");else aider("")}
   if(J.e=="fini"){J.fin-=dt;if(J.fete&&Math.random()<dt*5){const w=R.A[0];eclat(w.x+(Math.random()-.5)*4,3.4,w.z+(Math.random()-.5)*4,26,["#ffd400","#e0262f","#ffffff","#2a7de0","#43c463"],3,3,2)}if(J.fin<=0)resultat()}
   eclats(dj);M.vie(dt,J.tv,bal.position)}
  function image(dt){camera(dt);M.vue(cam);if(post&&!J.leger)post.rendre(M.scene,cam,M.soleil);else ren.render(M.scene,cam)}
@@ -154,11 +159,15 @@ export function ouvrir(o={}){
   if(br<.2){J.fm=(J.fm||.016)*.96+br*.04;J.fn=(J.fn||0)+1;if(J.fn>90&&J.fm>.0385){J.fn=0;if(J.qi<J.q.length-1&&J.q[J.qi+1]<(devicePixelRatio||1)+.6){J.qi++;taille()}else if(!J.leger){J.leger=true;o.lent&&o.lent()}}}}
 
  /* ---------- doigts, souris, clavier ---------- */
- const frappe=()=>{if(J.e!="jeu"||J.pau)return;const r=R.frapper(J.vis,J.ef);if(r=="tard")noter("Trop tard !","#ffb08a");else if(r=="loin")noter("Trop loin !","#ffb08a");return r};
- vue.addEventListener("pointerdown",e=>{if(J.e!="jeu"||J.doigt)return;son.pret();J.doigt={id:e.pointerId,x:e.clientX,y:e.clientY};J.vis={x:0,z:-5.6};vue.setPointerCapture&&vue.setPointerCapture(e.pointerId)});
- vue.addEventListener("pointermove",e=>{const d=J.doigt;if(!d||e.pointerId!=d.id)return;const u=Math.min(el.clientWidth,460);J.vis.x=clamp((e.clientX-d.x)/(u*.3),-1,1)*(W-.35);const y=(e.clientY-d.y)/(u*.3);J.vis.z=clamp(-5.6+y*(y>0?3.5:2.1),-L+.45,-2.1)});
- const lever=non=>{const d=J.doigt;J.doigt=null;if(d&&!non)frappe()};
- vue.addEventListener("pointerup",e=>{if(J.doigt&&e.pointerId==J.doigt.id)lever()});vue.addEventListener("pointercancel",e=>{if(J.doigt&&e.pointerId==J.doigt.id)lever(true)});
+ const frappe=()=>{if(J.e!="jeu"||J.pau)return;const r=R.frapper(J.vis,J.ef);if(r=="tard")noter("Trop tard !","#ffb08a");else if(r=="loin")noter("Trop loin, cours !","#ffb08a");return r};
+ /* toucher ton côté du court = courir là ; toucher le côté d'en face = envoyer le ballon là (au moment où on lâche) */
+ const dir=new T.Vector3();
+ const lieu=e=>{const q=vue.getBoundingClientRect();dir.set((e.clientX-q.left)/q.width*2-1,1-(e.clientY-q.top)/q.height*2,.5).unproject(cam).sub(cam.position).normalize();const k=dir.y<-.02?-cam.position.y/dir.y:60;return{x:cam.position.x+dir.x*k,z:cam.position.z+dir.z*k}};
+ const viser=l=>{J.vis={x:clamp(l.x,-W+.35,W-.35),z:clamp(l.z,-L+.45,-2.1)}},courir=l=>{R.aller(l.x,l.z);J.va=J.tv};
+ vue.addEventListener("pointerdown",e=>{if(J.e!="jeu"||J.pau)return;const l=lieu(e);son.pret();vue.setPointerCapture&&vue.setPointerCapture(e.pointerId);if(l.z>0){J.pied=e.pointerId;courir(l);if(J.dep<4){J.dep++;o.depVu&&o.depVu(J.dep)}}else if(!J.doigt){J.doigt={id:e.pointerId};viser(l)}});
+ vue.addEventListener("pointermove",e=>{if(J.e!="jeu"||J.pau)return;if(J.doigt&&e.pointerId==J.doigt.id)viser(lieu(e));else if(e.pointerId==J.pied&&e.buttons){const l=lieu(e);l.z=Math.max(.9,l.z);courir(l)}});
+ const lever=non=>{const d=J.doigt;J.doigt=null;J.pied=null;if(d&&!non)frappe()};
+ vue.addEventListener("pointerup",e=>{if(J.doigt&&e.pointerId==J.doigt.id)lever();else if(e.pointerId==J.pied)J.pied=null});vue.addEventListener("pointercancel",e=>{if(J.doigt&&e.pointerId==J.doigt.id)lever(true);else if(e.pointerId==J.pied)J.pied=null});
  const effet=k=>{J.ef=k;el.querySelectorAll("[data-ef]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ef==k))};
  /* l'effet se choisit dès que le doigt se pose, même pendant que l'autre doigt vise */
  bas.addEventListener("pointerdown",e=>{const b=e.target.closest("[data-ef]");if(b){son.pret();effet(b.dataset.ef)}});

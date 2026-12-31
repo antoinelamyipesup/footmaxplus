@@ -3,7 +3,7 @@ import * as T from "../golf/three.min.js";
 import{fuse,mat,hasard,bruit,TEMPS,espece,plante,imgFeuilles,tex,toile}from"../golf/monde.js?v=5";
 import{creerPublic,REGARD,FETE}from"../kart/public.js?v=9";
 import{cielImage}from"../kart/mondes.js?v=9";
-import{L,W,FILET}from"./regles.js?v=1";
+import{L,W,FILET}from"./regles.js?v=3";
 const TAU=Math.PI*2,lerp=(a,b,t)=>a+(b-a)*t,FX=W+5.4,FZ=L+6.4,POL="'Barlow Condensed','Arial Narrow',Arial,sans-serif";
 const Lam=o=>new T.MeshLambertMaterial(o),Bas=o=>new T.MeshBasicMaterial({toneMapped:false,...o});
 const B=(x,y,z,a,b,c,col,rx=0,ry=0,rz=0)=>[new T.BoxGeometry(1,1,1),col,mat(x,y,z,a,b,c,rx,ry,rz)];

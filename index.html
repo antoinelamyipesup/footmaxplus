@@ -2629,16 +2629,16 @@ function renderKart(){const r=kSv().r||{},L=KNM.filter(g=>r[g[0]]);$("#jkart").i
 
 /* ---------- 🎾 Tennis foot ---------- */
 /* Le match en 3D est rangé dans le dossier tennis/ (regles.js = règles et réglages, court.js = décors, gestes.js = gestes des joueurs, tennis.js = jeu). Il n'est chargé que quand on appuie sur Jouer.
-   Sauvegarde fmtennis : r = victoires par adversaire, n = matchs finis, w = victoires, ret = retournés réussis, vu et lb = frappes et lobs déjà vus (pour les conseils du début), so et mu = sons et musique (0 = coupés), lent = 2 si décor allégé. */
+   Sauvegarde fmtennis : r = victoires par adversaire, n = matchs finis, w = victoires, ret = retournés réussis, vu, lb et dp = frappes, lobs et déplacements déjà vus (pour les conseils du début), so et mu = sons et musique (0 = coupés), lent = 2 si décor allégé. */
 let tJeu=null,tLoad=false;const tSv=()=>LSJ("fmtennis",{}),tMaj=f=>{const q=tSv();f(q);LSS("fmtennis",q);return q},TNM=[["tom","🌱","Tom"],["nina","🌅","Nina"],["viktor","🌆","Viktor"]];
 async function tGo(){if(tLoad||tJeu)return;tLoad=true;const b=$("#tnGo");if(b){b.disabled=true;b.textContent="Chargement…"}
- try{const m=await import("./tennis/tennis.js?v=2");if(jg!="ten"||$("#v-jeux").hidden)return;const v=tSv(),f=CLUBS.find(c=>c[0]==FAV),sh=f&&/^#[0-9a-f]{6}$/i.test(f[2])?f[2]:"#ffd400",li=jLum(sh)>.6,[co,ch]=JHR[jMe.h]||JHR[0],rec=v.r||{};
-  tJeu=m.ouvrir({son:v.so!==0,surSon:x=>tMaj(q=>q.so=x?1:0),musique:v.mu!==0,surMusique:x=>tMaj(q=>q.mu=x?1:0),vu:v.vu||0,lobs:v.lb||0,frappeVue:n=>tMaj(q=>q.vu=n),lobVu:n=>tMaj(q=>{q.lb=n;q.ret=(q.ret||0)+1}),leger:v.lent==2,lent:()=>tMaj(q=>q.lent=2),records:rec,joueur:{peau:JSK[jMe.sk]||JSK[1],coupe:co,cheveux:ch,num:jMe.n,maillot:sh,encre:li?"#111":"#fff",short:li?"#14234b":"#ffffff"},
+ try{const m=await import("./tennis/tennis.js?v=3");if(jg!="ten"||$("#v-jeux").hidden)return;const v=tSv(),f=CLUBS.find(c=>c[0]==FAV),sh=f&&/^#[0-9a-f]{6}$/i.test(f[2])?f[2]:"#ffd400",li=jLum(sh)>.6,[co,ch]=JHR[jMe.h]||JHR[0],rec=v.r||{};
+  tJeu=m.ouvrir({son:v.so!==0,surSon:x=>tMaj(q=>q.so=x?1:0),musique:v.mu!==0,surMusique:x=>tMaj(q=>q.mu=x?1:0),vu:v.vu||0,lobs:v.lb||0,dep:v.dp||0,depVu:n=>tMaj(q=>q.dp=n),frappeVue:n=>tMaj(q=>q.vu=n),lobVu:n=>tMaj(q=>{q.lb=n;q.ret=(q.ret||0)+1}),leger:v.lent==2,lent:()=>tMaj(q=>q.lent=2),records:rec,joueur:{peau:JSK[jMe.sk]||JSK[1],coupe:co,cheveux:ch,num:jMe.n,maillot:sh,encre:li?"#111":"#fff",short:li?"#14234b":"#ffffff"},
    fin({id,n,gagne,parfaits,retournes}){if(gagne)rec[id]=(rec[id]||0)+1;tMaj(q=>{q.r=rec;q.n=(q.n||0)+1;if(gagne)q.w=(q.w||0)+1});badgeCheck();return{html:kGain((gagne?[20,30,45][n]:8)+Math.min(15,parfaits)+retournes*2,gagne?[1,1,2][n]:0)}},
    ferme(){tJeu=null;badgeCheck();if(jg=="ten")renderTen()}})}
  catch(e){const n=$("#tnEr");if(n)n.textContent="Le jeu n'a pas pu se charger. Vérifie ta connexion et réessaie."}finally{tLoad=false;if(b){b.disabled=false;b.textContent="Jouer"}}}
 addEventListener("hashchange",()=>{if(tJeu)tJeu.finir()});
-function renderTen(){const r=tSv().r||{},L=TNM.filter(g=>r[g[0]]);$("#jten").innerHTML=`<div class="jgb" style="background:#fff"><img src="tennis/affiche.jpg" width="880" height="620" alt="Un joueur fait un retourné sur un court de tennis" style="display:block;width:100%;height:auto"><div class="jgc" style="max-width:none;box-shadow:none;animation:none;border-radius:0"><b class="jgtt">🎾 Tennis foot</b><p>Du tennis sans raquette : frappe avec ton pied ou ta tête, choisis ton effet, et réponds aux lobs avec un retourné !</p>${L.length?`<p>${L.map(g=>`${g[1]} Victoires contre ${g[2]} : <b>${r[g[0]]}</b>`).join("<br>")}</p>`:""}<p id="tnEr" role="status"></p><div class="cbtns"><button class="cta" id="tnGo" type="button">Jouer</button></div></div></div>`;$("#tnGo").onclick=tGo}
+function renderTen(){const r=tSv().r||{},L=TNM.filter(g=>r[g[0]]);$("#jten").innerHTML=`<div class="jgb" style="background:#fff"><img src="tennis/affiche.jpg" width="880" height="620" alt="Un joueur fait un retourné sur un court de tennis" style="display:block;width:100%;height:auto"><div class="jgc" style="max-width:none;box-shadow:none;animation:none;border-radius:0"><b class="jgtt">🎾 Tennis foot</b><p>Du tennis sans raquette : touche ton côté du court pour courir, le côté d'en face pour tirer. Choisis ton effet, et réponds aux lobs avec un retourné surpuissant !</p>${L.length?`<p>${L.map(g=>`${g[1]} Victoires contre ${g[2]} : <b>${r[g[0]]}</b>`).join("<br>")}</p>`:""}<p id="tnEr" role="status"></p><div class="cbtns"><button class="cta" id="tnGo" type="button">Jouer</button></div></div></div>`;$("#tnGo").onclick=tGo}
 
 /* ---------- 🧤 Duel au gardien ---------- */
 /* Le jeu en 3D est rangé dans le dossier duel/ (gestes.js = règles et réglages, corps.js = poses, objets.js = accessoires, stade.js = décor, duel.js = jeu). Il n'est chargé que quand on appuie sur Jouer.
@@ -2797,7 +2797,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 </script>
 <script>
 /* Mise à jour automatique (appli sur l'écran d'accueil) */
-var APPV="2026-12-31.3";
+var APPV="2026-12-31.4";
 /* les boutons ronds (thème, son) se poussent quand on fait défiler, puis reviennent */
 (()=>{let t=0,y=scrollY;addEventListener("scroll",()=>{if(Math.abs(scrollY-y)<8)return;y=scrollY;document.body.classList.add("fabh");clearTimeout(t);t=setTimeout(()=>document.body.classList.remove("fabh"),800)},{passive:true})})();
 (function(){let busy=false,last=0;async function chk(){const now=Date.now();if(busy||now-last<30000||!/^https?:/.test(location.protocol))return;busy=true;last=now;
